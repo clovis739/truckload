@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Eye, ExternalLink, Heart, ShoppingBag, Star, Tag } from "lucide-react";
 import { requireStaff } from "@/lib/auth";
+import { inventoryScope } from "@/lib/admin-scope";
 import { db } from "@/lib/db";
 import { money, pctOfRetail } from "@/lib/format";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -20,9 +21,9 @@ export const metadata = { title: "Edit lot" };
 export default async function EditLotPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ photoError?: string }> }) {
   const { id } = await params;
   const { photoError } = await searchParams;
-  const { seller } = await requireStaff("lots", `/dashboard/lots/${id}`);
+  const { user, seller } = await requireStaff("lots", `/dashboard/lots/${id}`);
   const [lot, options] = await Promise.all([
-    db.lot.findFirst({ where: { id, sellerId: seller.id }, include: { manifest: true, _count: { select: { favorites: true, orderItems: true } } } }),
+    db.lot.findFirst({ where: { id, ...inventoryScope(user.role, seller.id) }, include: { manifest: true, _count: { select: { favorites: true, orderItems: true } } } }),
     lotFormOptions(),
   ]);
   if (!lot) notFound();

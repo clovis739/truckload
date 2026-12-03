@@ -1,7 +1,7 @@
 import { lotCover } from "@/lib/lotImages";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { requireUser } from "@/lib/auth";
+import { getShopper, isPlaceholderEmail } from "@/lib/guest";
 import { getCart } from "@/lib/cart";
 import { CheckoutForm } from "./CheckoutForm";
 import { PrevIcon } from "@/components/Icons";
@@ -14,19 +14,23 @@ import { getI18n } from "@/i18n/server";
 import { db } from "@/lib/db";
 import { findBlockingOrder } from "@/lib/order-placement";
 import { ExistingOrderNotice } from "@/components/checkout/ExistingOrderNotice";
+import { WhatsAppOrder } from "@/components/checkout/WhatsAppOrder";
+import { whatsappOrderHref } from "@/lib/whatsapp-order";
+import { requestSiteUrl } from "@/lib/site-url";
 
 export const generateMetadata = () => privateMetadataT("Checkout");
 
 export default async function CheckoutPage() {
-  const user = await requireUser("/checkout");
+  const [{ t, lh, locale }, business, siteUrl, shopper] = await Promise.all([getI18n(), getSetting("business"), requestSiteUrl(), getShopper()]);
+  const contactHref = whatsappOrderHref(business.whatsapp, [], siteUrl, locale);
+  // No account needed: guests check out with the cart this browser built (see src/lib/guest.ts).
+  if (!shopper) redirect(lh("/cart"));
+  const { user, isGuest } = shopper;
   const blockingOrder = await findBlockingOrder(db, user.id);
-  if (blockingOrder) return <ExistingOrderNotice order={blockingOrder} />;
-  const { t, lh } = await getI18n();
+  if (blockingOrder) return <><ExistingOrderNotice order={blockingOrder} /><div className="container-pp max-w-2xl"><WhatsAppOrder href={contactHref} /></div></>;
   const [cart, checkout] = await Promise.all([getCart(user.id), getSetting("checkout")]);
   if (cart.items.length === 0 || cart.minimumsUnmet.length > 0 || cart.unavailable.length > 0) redirect(lh("/cart"));
 
-  const pickupSellers = [...new Set(cart.items.filter((i) => i.lot.seller.pickup).map((i) => i.lot.sellerId))];
-  const allPickup = [...new Set(cart.items.map((i) => i.lot.sellerId))].every((id) => pickupSellers.includes(id));
 
   return (
     <div className="container-pp py-8">
@@ -49,6 +53,7 @@ export default async function CheckoutPage() {
           {t("Secure checkout")}
         </p>
       </div>
+      <WhatsAppOrder href={whatsappOrderHref(business.whatsapp, cart.items.map(item => ({ title: item.lot.title, slug: item.lot.slug, quantity: item.quantity, unitCents: item.unitCents })), siteUrl, locale)} />
       <CheckoutForm
         items={cart.items.map((i) => ({
           id: i.id,
@@ -69,10 +74,11 @@ export default async function CheckoutPage() {
         discountCents={cart.discountCents}
         promoCode={cart.promo?.ok ? cart.promoCode : ""}
         discountLabel={cart.discountLabel}
-        pickupAvailable={allPickup}
+        pickupAvailable={false}
         net30Approved={user.certStatus === "APPROVED"}
         taxExempt={user.certStatus === "APPROVED"}
-        email={user.email}
+        email={isPlaceholderEmail(user.email) ? "" : user.email}
+        guest={isGuest}
         config={{
           paymentTitle: checkout.paymentTitle,
           methods: checkout.paymentMethods.filter((m) => m.enabled).map(({ id, name, description, icon, logo }) => ({ id, name, description, icon, logo })),
@@ -80,7 +86,7 @@ export default async function CheckoutPage() {
           customFields: checkout.customFields,
         }}
         defaults={{
-          shipName: user.businessName ?? user.name,
+          shipName: user.businessName ?? (isGuest && user.name === "Guest" ? "" : user.name),
           shipAddress: user.shipAddress ?? "",
           shipCity: user.shipCity ?? "",
           shipRegion: user.shipRegion ?? "",

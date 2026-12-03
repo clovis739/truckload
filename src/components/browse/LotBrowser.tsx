@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Search, X } from "lucide-react";
 import type { Prisma } from "@prisma/client";
 import { getBrowseProducts } from "@/lib/storefront-products";
-import { brandCounts, getCatalog } from "@/lib/catalog";
+import { brandCounts, categoryImage, getCatalog } from "@/lib/catalog";
 import { groupCategories } from "@/lib/taxonomy";
 import { Pager, pageParam } from "@/components/ui/Pager";
 import { LotCard } from "@/components/LotCard";
@@ -14,6 +14,7 @@ import { LISTING_COPY, localizeListingCopy, type ListingKey } from "@/content/li
 import { ListingGuide } from "@/components/content/ListingGuide";
 import { CI } from "@/lib/dbText";
 import { getI18n } from "@/i18n/server";
+import { PageHero } from "@/components/content/PageHero";
 
 export type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -36,6 +37,9 @@ function one(v: string | string[] | undefined) {
  * The shared product grid used by /lots, /new, the category and the lot-size pages.
  * `fixed` pins filters for a landing page (e.g. size=PALLET) and hides that facet.
  */
+/** Hero background per lot size (a stock photo key); everything else uses the warehouse shot. */
+const HERO_BG: Record<string, string> = { PALLET: "woodenPallets", TRUCKLOAD: "freightTruck", CASE: "boxLot" };
+
 export async function LotBrowser({
   sp,
   basePath = "/lots",
@@ -138,22 +142,27 @@ export async function LotBrowser({
   const base = activeSub ? t(activeSub.name) : activeCat ? t(activeCat.name) : q ? t("Results for “{q}”", { q }) : t("All lots");
   const title = heading ? t(heading) : brand ? (activeSub || activeCat ? `${brand} · ${base}` : t("{brand} lots", { brand })) : base;
   const action = lh(basePath);
-  const chip = (on: boolean) => `inline-flex min-h-8 items-center rounded-full px-3 py-1 text-xs font-medium ${on ? " bg-ink text-white" : " bg-white "}`;
+  const chip = (on: boolean) => `inline-flex min-h-9 items-center rounded-full border px-4 py-1.5 text-[13px] font-medium transition-colors ${on ? "border-navy bg-navy text-white" : "border-line bg-white text-ink hover:border-signal hover:text-signal-dark"}`;
   // The page lead describes the unfiltered page; a category or search view shows the category blurb instead.
   const lead = intro ? t(intro) : (activeCat || q ? undefined : copy?.lead ? t(copy.lead) : undefined);
   const activeFilters = Object.entries(current).filter(([k, v]) => v && !["sort", "page"].includes(k));
 
   return (
-    <div className="container-pp py-6 sm:py-8">
-      <nav className="mb-2 break-words text-xs text-muted"><Link href={lh("/")} className="hover:underline">{t("Home")}</Link> / {title}</nav>
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="break-words font-display text-2xl font-bold sm:text-3xl">{title}</h1>
-          <p className="text-sm text-muted">
-            <span className="font-semibold text-ink">{t(total === 1 ? "{n} lot" : "{n} lots", { n: total.toLocaleString() })}</span>
-            {lead ? ` · ${lead}` : activeCat ? ` · ${t(activeCat.blurb)}` : ""}
-          </p>
-        </div>
+    <>
+    <PageHero
+      bg={activeCat ? categoryImage(activeCat, true) : HERO_BG[fixed.size ?? size] ?? "warehouseBoxes"}
+      size="sm"
+      breadcrumb={<><Link href={lh("/")}>{t("Home")}</Link> / {title}</>}
+      title={title}
+      subtitle={
+        <>
+          <span className="font-semibold text-white">{t(total === 1 ? "{n} lot" : "{n} lots", { n: total.toLocaleString() })}</span>
+          {lead ? ` · ${lead}` : activeCat ? ` · ${t(activeCat.blurb)}` : ""}
+        </>
+      }
+    />
+    <div className="container-pp py-8 sm:py-10">
+      <div className="mb-6 flex flex-wrap items-end justify-end gap-4">
         <form action={action} className="flex w-full items-center gap-2 sm:w-auto">
           {hidden(["sort"])}
           <label htmlFor="sort" className="shrink-0 text-sm text-muted">{t("Sort")}</label>
@@ -164,10 +173,13 @@ export async function LotBrowser({
         </form>
       </div>
 
-      <form action={action} className="mb-5 flex max-w-2xl gap-2">
+      <form action={action} className="mb-5">
+        <label htmlFor="lot-search" className="mb-2 block text-[13px] font-medium text-ink">{t("Search inventory")}</label>
+        <div className="flex gap-2">
         {hidden(["q"])}
-        <input name="q" type="search" defaultValue={q} placeholder={t("Search by product, brand or SKU")} className="input rounded-full" aria-label={t("Search lots")} />
-        <button className="btn-primary shrink-0 px-4 sm:px-5" aria-label={t("Search")}><Search aria-hidden className="h-4 w-4" /><span className="hidden sm:inline">{t("Search")}</span></button>
+        <input name="q" type="search" defaultValue={q} placeholder={t("Search by product, brand or SKU")} className="input h-[52px] rounded-lg text-base" id="lot-search" />
+        <button className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-lg bg-signal px-5 text-sm font-semibold text-white transition-colors hover:bg-signal-dark sm:px-8" aria-label={t("Search")}><Search aria-hidden className="h-4 w-4 sm:hidden" /><span className="hidden sm:inline">{t("Search")}</span></button>
+        </div>
       </form>
 
       {!fixed.size && (
@@ -183,7 +195,7 @@ export async function LotBrowser({
         <div className="mb-6 flex flex-wrap items-center gap-2 text-xs">
           <span className="text-muted">{t("Filters")}:</span>
           {activeFilters.map(([k, v]) => (
-            <Link key={k} href={href({ [k]: null, ...(k === "category" ? { sub: null } : {}) })} className="inline-flex max-w-full items-center gap-1 rounded-full bg-sand px-3 py-1.5 font-semibold hover:bg-line">
+            <Link key={k} href={href({ [k]: null, ...(k === "category" ? { sub: null } : {}) })} className="inline-flex max-w-full items-center gap-1 rounded-full bg-tint px-3 py-1.5 font-medium text-signal-dark hover:bg-[#cddcf8]">
               {k === "min" ? `≥ $${v}` : k === "max" ? `≤ $${v}` : k === "sold" ? t("Incl. sold out") : k === "category" ? t(activeCat?.name ?? v) : k === "sub" ? t(activeSub?.name ?? v) : t(CONDITIONS[v]?.label ?? LOT_SIZES[v]?.plural ?? v)}
               <X aria-hidden className="h-3.5 w-3.5 shrink-0" />
             </Link>
@@ -198,14 +210,14 @@ export async function LotBrowser({
             <div>
               <h3 className="label">{t("Category")}</h3>
               <ul className="space-y-0.5 text-sm">
-                <li><Link href={href({ category: null, sub: null, brand: null })} className={`block rounded-lg px-2 py-1.5 hover:bg-sand ${!category ? "bg-sand font-semibold" : ""}`}>{t("All categories")}</Link></li>
+                <li><Link href={href({ category: null, sub: null, brand: null })} className={`block rounded-lg px-2 py-1.5 hover:bg-sand ${!category ? "bg-tint font-semibold text-signal-dark" : ""}`}>{t("All categories")}</Link></li>
                 {catGroups.map((g) => (
                   <li key={g.group}>
                     {catGroups.length > 1 && <p className="mt-3 px-2 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted">{t(g.group)}</p>}
                     <ul className="space-y-0.5">
                 {g.items.map((c) => (
                   <li key={c.id}>
-                    <Link href={href({ category: c.slug, sub: null, brand: null })} className={`flex items-baseline justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-sand ${category === c.slug && !sub ? "bg-sand font-semibold" : ""}`}>
+                    <Link href={href({ category: c.slug, sub: null, brand: null })} className={`flex items-baseline justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-sand ${category === c.slug && !sub ? "bg-tint font-semibold text-signal-dark" : ""}`}>
                       <span className="min-w-0">{t(c.name)}</span>
                       <span className="shrink-0 text-[11px] tabular-nums text-muted">{c.lotCount}</span>
                     </Link>
@@ -279,7 +291,7 @@ export async function LotBrowser({
               <Link href={action} className="btn-primary mt-5">{t("Reset filters")}</Link>
             </div>
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
               {lots.map((l, i) => <LotCard key={l.id} lot={l} priority={i < 2} />)}
             </div>
           )}
@@ -288,5 +300,6 @@ export async function LotBrowser({
       </div>
       {copy && <ListingGuide copy={copy} />}
     </div>
+    </>
   );
 }

@@ -126,7 +126,7 @@ export default async function CustomerDetail({ params }: { params: Promise<{ id:
             </dl>
           </Card>
 
-          <Card title="Resale certificate" description="Approval unlocks Net 30 terms and verified pricing.">
+          <Card title="Resale certificate" description="Approval enables tax-exempt checkout where the certificate applies.">
             {c.certStatus === "NONE" ? (
               <p className="text-sm text-muted">No certificate submitted yet.</p>
             ) : (

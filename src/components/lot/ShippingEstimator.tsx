@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { estimateShipments, MODE_LABEL, validZip, type ShipLine } from "@/lib/shipping";
 import { useI18n } from "@/i18n/client";
 import { translateShipNote } from "@/i18n/config";
@@ -10,16 +9,16 @@ function usd(c: number) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(c / 100);
 }
 
-export function ShippingEstimator({ line, defaultZip, pickup }: { line: ShipLine; defaultZip?: string | null; pickup: boolean }) {
-  const { t, lh } = useI18n();
+/** Delivery-only estimate (there is no warehouse pickup). `pickup` is accepted for older callers and ignored. */
+export function ShippingEstimator({ line, defaultZip }: { line: ShipLine; defaultZip?: string | null; pickup?: boolean }) {
+  const { t } = useI18n();
   const [zip, setZip] = useState(defaultZip ?? "");
   const [dock, setDock] = useState(false);
   const [residential, setResidential] = useState(false);
-  const [method, setMethod] = useState<"FREIGHT" | "PICKUP">("FREIGHT");
   const ok = validZip(zip);
   const est = useMemo(
-    () => (ok || method === "PICKUP" ? estimateShipments([line], { toZip: zip, method, liftgate: !dock, residential }, line.priceCents)[0] : null),
-    [ok, zip, method, dock, residential, line],
+    () => (ok ? estimateShipments([line], { toZip: zip, method: "FREIGHT", liftgate: !dock, residential }, line.priceCents)[0] : null),
+    [ok, zip, dock, residential, line],
   );
 
   return (
@@ -28,16 +27,7 @@ export function ShippingEstimator({ line, defaultZip, pickup }: { line: ShipLine
         <p className="font-display font-bold">{t("Estimate shipping")}</p>
         <span className="min-w-0 truncate text-xs text-muted">{t("From {place}", { place: line.shipsFrom })}</span>
       </div>
-      {pickup && (
-        <div className="grid grid-cols-2 gap-1 rounded-lg bg-sand p-1 text-xs font-semibold">
-          {(["FREIGHT", "PICKUP"] as const).map((m) => (
-            <button key={m} type="button" onClick={() => setMethod(m)} className={`min-h-9 rounded-md py-1.5 ${method === m ?"bg-white":"text-muted"}`}>
-              {t(m === "FREIGHT" ? "Deliver" : "Pickup by appt.")}
-            </button>
-          ))}
-        </div>
-      )}
-      {method === "FREIGHT" && (
+      {(
         <>
           <input value={zip} onChange={(e) => setZip(e.target.value)} placeholder={t("Delivery ZIP code")} inputMode="numeric" maxLength={10} className="input" aria-label={t("Delivery ZIP code")} />
           {line.lotSize !== "CASE" && (
@@ -60,12 +50,6 @@ export function ShippingEstimator({ line, defaultZip, pickup }: { line: ShipLine
         </div>
       ) : (
         <p className="text-xs text-muted">{t("Enter a 5-digit ZIP to see an estimate. Final freight is confirmed at checkout.")}</p>
-      )}
-      {!pickup && (
-        <p className="text-xs text-muted">
-          {t("Warehouse pickup in {place} is by appointment only.", { place: line.shipsFrom })}{" "}
-          <Link href={lh("/contact?topic=pickup")} className="font-semibold text-signal-dark underline-offset-2 hover:underline">{t("Request it through Contact")}</Link> {t("before checkout.")}
-        </p>
       )}
     </div>
   );

@@ -4,13 +4,14 @@ import { LotCard } from "@/components/LotCard";
 import { pageMetadata } from "@/lib/seo";
 import { Pager, pageCount, pageParam } from "@/components/ui/Pager";
 import { getI18n } from "@/i18n/server";
+import { PageHero } from "@/components/content/PageHero";
 
 const PER_PAGE = 24;
 
 export const generateMetadata = () => pageMetadata({
   title: "New liquidation pallet arrivals (last 14 days)",
   description:
-    "Every liquidation lot listed in the last 14 days, grouped by day: fixed-price pallets, truckloads and case packs, each manifested and graded by our warehouse team.",
+    "Every liquidation lot listed in the last 14 days, grouped by day: fixed-price pallets, truckloads and case packs, each manifested and graded by our team.",
   path: "/new",
 });
 export const dynamic = "force-dynamic";
@@ -37,9 +38,9 @@ export default async function NewArrivals({ searchParams }: { searchParams: Prom
   }
 
   return (
+    <>
+    <PageHero bg="boxesOnPallets" size="sm" title={t("New arrivals")} subtitle={t("{n} lots listed in the last 14 days. Fresh lots sell fastest — check back daily.", { n: total })} />
     <div className="container-pp py-10">
-      <h1 className="font-display text-3xl font-bold">{t("New arrivals")}</h1>
-      <p className="mb-8 text-muted">{t("{n} lots listed in the last 14 days. Fresh lots sell fastest — check back daily.", { n: total })}</p>
 
       {[...groups.entries()].map(([label, items]) => (
         <section key={label} className="mb-12">
@@ -50,5 +51,6 @@ export default async function NewArrivals({ searchParams }: { searchParams: Prom
       <Pager base="/new" page={page} perPage={PER_PAGE} total={total} className="-mt-2" />
       {lots.length === 0 && <p className="card p-6 sm:p-10 text-center text-muted">{t("Nothing new in the last two weeks.")} <Link href={lh("/lots")} className="font-semibold text-signal-dark">{t("Browse all lots")}</Link></p>}
     </div>
+    </>
   );
 }

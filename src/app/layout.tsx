@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { NetworkStatus } from "@/components/states/NetworkStatus";
@@ -25,18 +25,17 @@ import { getSetting, getSettings } from "@/lib/settings";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });
 
 /** Root metadata defaults come from Admin → Site → SEO (`seo` settings); brand name from the business profile. */
 export async function generateMetadata(): Promise<Metadata> {
   const [{ seo, business }, { locale, t }] = await Promise.all([getSettings(), getI18n()]);
-  return siteMetadata(seo, business.name || SITE_NAME, await requestSiteUrl(), locale, (x) => t(x));
+  return siteMetadata(seo, business.name || SITE_NAME, await requestSiteUrl(), locale, (x) => t(x), business.socialLinks);
 }
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fbf8f1",
+  themeColor: "#ffffff",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -49,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [locale, dict] = await Promise.all([getLocale(), getClientDictionary()]);
   const chatKey = isStaffViewer ? "" : (business.smartsuppKey || process.env.NEXT_PUBLIC_SMARTSUPP_KEY || "").trim();
   return (
-    <html lang={LOCALE_TAG[locale]} className={`${inter.variable} ${grotesk.variable}`}>
+    <html lang={LOCALE_TAG[locale]} className={inter.variable}>
       <body className="min-h-screen bg-paper">
         {gaId && <GoogleAnalytics id={gaId} />}
         <I18nProvider locale={locale} dict={dict}>
@@ -70,7 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <NetworkStatus />
         </BrandProvider>
         </I18nProvider>
-        {chatKey && <LiveChat chatKey={chatKey} />}
+        {chatKey && <LiveChat chatKey={chatKey} locale={locale} />}
         <SiteJsonLd />
       </body>
     </html>

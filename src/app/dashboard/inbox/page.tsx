@@ -64,7 +64,7 @@ async function Certificates({ canCustomers }: { canCustomers: boolean }) {
   ]);
   return (
     <div className="space-y-6">
-      <Card title={`Waiting for review (${pending.length})`} description="Approving unlocks Net 30 terms and the verified badge. Add a note to explain a rejection." padded={false}>
+      <Card title={`Waiting for review (${pending.length})`} description="Approving enables tax-exempt checkout where the certificate applies. Add a note to explain a rejection." padded={false}>
         {pending.length === 0 ? (
           <EmptyState icon={BadgeCheck} compact title="Nothing to review" description="New certificate submissions will appear here." />
         ) : (

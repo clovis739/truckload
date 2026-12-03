@@ -1,4 +1,5 @@
-export const WAREHOUSE_ADDRESS = '1150 Corrugated Way, Columbus, OH 43201, USA';
+/** There is no warehouse yet: lots and the store record show the country only (no street address, no pickup). */
+export const WAREHOUSE_ADDRESS = 'United States';
 
 /** Replace supplier fulfillment locations while preserving surrounding product details. */
 export function withWarehouseAddress(text: string, address: string) {

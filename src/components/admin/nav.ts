@@ -1,28 +1,11 @@
 import {
-  Activity,
   BarChart3,
   Boxes,
-  Building2,
   FileText,
-  FolderTree,
-  Home,
-  Image as ImageIcon,
-  Inbox,
-  Languages,
-  CreditCard,
-  Info,
-  Mail,
-  MessageCircle,
   LayoutDashboard,
-  Megaphone,
-  Menu as MenuIcon,
-  PlusCircle,
-  Search,
   Settings2,
   ShoppingBag,
-  Store,
   TicketPercent,
-  UserCog,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -35,89 +18,198 @@ export const NAV_COOKIE = "pp_admin_nav";
 export type BadgeKey = "inbox" | "orders";
 export type NavBadges = Partial<Record<BadgeKey, number>>;
 
-export type AdminNavItem = {
+/** "owner" = ADMIN role only; omitted = any staff. */
+type NavPerm = Perm | "owner";
+
+export type AdminNavLink = {
   href: string;
   label: string;
-  icon: LucideIcon;
-  /** Required permission; omitted = any staff. "owner" = ADMIN role only. */
-  perm?: Perm | "owner";
+  perm?: NavPerm;
   badge?: BadgeKey;
   /** Match only the exact path (not sub-paths). */
   exact?: boolean;
+  /** Extra path prefixes that count as this link (e.g. lot edit pages under "All products"). */
+  also?: string[];
 };
-export type AdminNavGroup = { label?: string; items: AdminNavItem[] };
+
+/** A top-level section of the sidebar (WooCommerce style): an icon, a landing page and its sub-pages. */
+export type AdminNavSection = AdminNavLink & { icon: LucideIcon; children: AdminNavLink[] };
 
 /**
- * Admin sidebar. Add new sections here (keep hrefs under /dashboard). Items the user lacks the
- * permission for are hidden; the page itself must still guard with requireStaff(perm).
+ * Admin sidebar, laid out like WooCommerce: Dashboard, Orders, Products, Customers, Coupons, Reports,
+ * Content, Settings. Keep hrefs under /dashboard. Links the user lacks the permission for are hidden; the
+ * page itself must still guard with requireStaff(perm).
  */
-export const ADMIN_NAV: AdminNavGroup[] = [
-  { items: [{ href: "/dashboard", label: "Overview", icon: LayoutDashboard, exact: true }] },
+export const ADMIN_NAV: AdminNavSection[] = [
   {
-    label: "Sales",
-    items: [
-      { href: "/dashboard/orders", label: "Orders", icon: ShoppingBag, perm: "orders", badge: "orders" },
-      { href: "/dashboard/customers", label: "Customers", icon: Users, perm: "customers" },
-      { href: "/dashboard/promotions", label: "Promotions", icon: TicketPercent, perm: "promotions" },
+    href: "/dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    exact: true,
+    also: ["/dashboard/inbox"],
+    badge: "inbox",
+    children: [
+      { href: "/dashboard", label: "Home", exact: true },
+      { href: "/dashboard/inbox", label: "Inbox", perm: "inbox", badge: "inbox" },
     ],
   },
   {
-    label: "Catalog",
-    items: [
-      { href: "/dashboard/lots", label: "Lots", icon: Boxes, perm: "lots" },
-      { href: "/dashboard/new", label: "New lot", icon: PlusCircle, perm: "lots" },
-      { href: "/dashboard/categories", label: "Categories & brands", icon: FolderTree, perm: "lots" },
+    href: "/dashboard/orders",
+    label: "Orders",
+    icon: ShoppingBag,
+    perm: "orders",
+    badge: "orders",
+    children: [
+      { href: "/dashboard/orders", label: "All orders", perm: "orders" },
+      { href: "/dashboard/orders?status=UNPAID", label: "Awaiting payment", perm: "orders" },
+      { href: "/dashboard/orders?status=PENDING", label: "To confirm", perm: "orders", badge: "orders" },
+      { href: "/dashboard/orders?status=CONFIRMED", label: "To ship", perm: "orders" },
     ],
   },
   {
+    href: "/dashboard/lots",
+    label: "Products",
+    icon: Boxes,
+    perm: "lots",
+    also: ["/dashboard/new", "/dashboard/categories"],
+    children: [
+      { href: "/dashboard/lots", label: "All products", perm: "lots" },
+      { href: "/dashboard/new", label: "Add new", perm: "lots" },
+      { href: "/dashboard/categories", label: "Categories", perm: "lots", exact: true, also: ["/dashboard/categories/new"] },
+      { href: "/dashboard/categories/brands", label: "Brands", perm: "lots" },
+      { href: "/dashboard/lots?stock=low", label: "Low stock", perm: "lots" },
+    ],
+  },
+  {
+    href: "/dashboard/customers",
+    label: "Customers",
+    icon: Users,
+    perm: "customers",
+    children: [
+      { href: "/dashboard/customers", label: "All customers", perm: "customers" },
+      { href: "/dashboard/inbox?tab=certs", label: "Resale certificates", perm: "inbox" },
+    ],
+  },
+  {
+    href: "/dashboard/promotions",
+    label: "Coupons",
+    icon: TicketPercent,
+    perm: "promotions",
+    children: [
+      { href: "/dashboard/promotions", label: "All coupons", perm: "promotions" },
+      { href: "/dashboard/promotions#new", label: "Add coupon", perm: "promotions" },
+    ],
+  },
+  {
+    href: "/dashboard/analytics",
+    label: "Reports",
+    icon: BarChart3,
+    perm: "analytics",
+    also: ["/dashboard/activity"],
+    children: [
+      { href: "/dashboard/analytics", label: "Sales & traffic", perm: "analytics" },
+      { href: "/dashboard/activity", label: "Activity log", perm: "activity" },
+    ],
+  },
+  {
+    href: "/dashboard/content",
     label: "Content",
-    items: [
-      { href: "/dashboard/content", label: "Pages & posts", icon: FileText, perm: "content" },
-      { href: "/dashboard/media", label: "Media", icon: ImageIcon, perm: "media" },
+    icon: FileText,
+    perm: "content",
+    also: ["/dashboard/media"],
+    children: [
+      { href: "/dashboard/content", label: "Pages & posts", perm: "content" },
+      { href: "/dashboard/content/new", label: "Add new", perm: "content" },
+      { href: "/dashboard/media", label: "Media", perm: "media" },
     ],
   },
   {
-    label: "Site",
-    items: [
-      { href: "/dashboard/site", label: "Site settings", icon: Settings2, perm: "site", exact: true },
-      { href: "/dashboard/site/business", label: "Business profile", icon: Building2, perm: "site" },
-      { href: "/dashboard/site/navigation", label: "Navigation", icon: MenuIcon, perm: "site" },
-      { href: "/dashboard/site/announcement", label: "Announcement bar", icon: Megaphone, perm: "site" },
-      { href: "/dashboard/site/homepage", label: "Homepage", icon: Home, perm: "site" },
-      { href: "/dashboard/site/about", label: "About page", icon: Info, perm: "site" },
-      { href: "/dashboard/site/contact", label: "Contact page", icon: Mail, perm: "site" },
-      { href: "/dashboard/site/checkout", label: "Checkout", icon: CreditCard, perm: "site" },
-      { href: "/dashboard/site/whatsapp-groups", label: "WhatsApp groups", icon: MessageCircle, perm: "site" },
-      { href: "/dashboard/site/seo", label: "SEO defaults", icon: Search, perm: "site" },
-      { href: "/dashboard/site/translations", label: "Translations", icon: Languages, perm: "site" },
-      // Commerce-owned page (minimum order, pickup at checkout, store bio). Name/location moved to Business profile.
-      { href: "/dashboard/settings", label: "Store settings", icon: Store, perm: "owner" },
+    href: "/dashboard/site",
+    label: "Settings",
+    icon: Settings2,
+    perm: "site",
+    also: ["/dashboard/settings", "/dashboard/staff"],
+    children: [
+      { href: "/dashboard/site", label: "Overview", perm: "site", exact: true },
+      // Commerce-owned page (minimum order, store bio). Name/location live in Business profile.
+      { href: "/dashboard/settings", label: "General", perm: "owner" },
+      { href: "/dashboard/site/business", label: "Business profile", perm: "site" },
+      { href: "/dashboard/site/checkout", label: "Payments & checkout", perm: "site" },
+      { href: "/dashboard/site/whatsapp-groups", label: "WhatsApp & chat", perm: "site" },
+      { href: "/dashboard/site/homepage", label: "Homepage", perm: "site" },
+      { href: "/dashboard/site/about", label: "About page", perm: "site" },
+      { href: "/dashboard/site/contact", label: "Contact page", perm: "site" },
+      { href: "/dashboard/site/faqs", label: "FAQs", perm: "site" },
+      { href: "/dashboard/site/navigation", label: "Menus", perm: "site" },
+      { href: "/dashboard/site/announcement", label: "Announcement bar", perm: "site" },
+      { href: "/dashboard/site/seo", label: "SEO", perm: "site" },
+      { href: "/dashboard/site/translations", label: "Translations", perm: "site" },
+      { href: "/dashboard/staff", label: "Staff & roles", perm: "staff" },
     ],
   },
-  {
-    label: "Insights",
-    items: [
-      { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3, perm: "analytics" },
-      { href: "/dashboard/activity", label: "Activity log", icon: Activity, perm: "activity" },
-    ],
-  },
-  { label: "Team", items: [{ href: "/dashboard/staff", label: "Staff", icon: UserCog, perm: "staff" }] },
-  { items: [{ href: "/dashboard/inbox", label: "Inbox", icon: Inbox, perm: "inbox", badge: "inbox" }] },
 ];
 
-export function navAllowed(item: AdminNavItem, role: string, perms: readonly Perm[]) {
+export function navAllowed(item: { perm?: NavPerm }, role: string, perms: readonly Perm[]) {
   if (!item.perm) return true;
   if (item.perm === "owner") return role === "ADMIN";
   return perms.includes(item.perm);
 }
 
-export function isActive(item: AdminNavItem, path: string) {
-  return item.exact ? path === item.href : path === item.href || path.startsWith(`${item.href}/`);
+/**
+ * Sections (and their children) this user may open. A section whose own page is off-limits still shows
+ * when one of its children is allowed, landing on that child (e.g. a staff member with only "staff").
+ */
+export function visibleNav(role: string, perms: readonly Perm[]): AdminNavSection[] {
+  const out: AdminNavSection[] = [];
+  for (const s of ADMIN_NAV) {
+    const children = s.children.filter((c) => navAllowed(c, role, perms));
+    if (!children.length) continue;
+    const ok = navAllowed(s, role, perms);
+    out.push({ ...s, href: ok ? s.href : children[0].href.split(/[?#]/)[0], children });
+  }
+  return out;
 }
 
-/** Label of the nav item matching the current path (longest match), for the top bar. */
+const pathOf = (href: string) => href.split(/[?#]/)[0];
+const under = (path: string, prefix: string) => path === prefix || path.startsWith(`${prefix}/`);
+
+/** Whether the section is the one being viewed. */
+export function sectionActive(s: AdminNavSection, path: string) {
+  if (s.exact ? path === s.href : under(path, s.href)) return true;
+  return (s.also ?? []).some((p) => under(path, p)) || s.children.some((c) => under(path, pathOf(c.href)) && pathOf(c.href) !== "/dashboard");
+}
+
+/**
+ * Which child link of a section matches the current URL. Query-string children (e.g. ?status=PENDING)
+ * win when their params match; otherwise the longest matching path.
+ */
+export function activeChild(s: AdminNavSection, path: string, search: URLSearchParams): string | undefined {
+  let best: { href: string; score: number } | undefined;
+  for (const c of s.children) {
+    const [cp, rest = ""] = c.href.split("?");
+    const p = cp.split("#")[0];
+    const pathOk = c.exact ? path === p : under(path, p) || (c.also ?? []).some((a) => under(path, a));
+    if (!pathOk || c.href.includes("#")) continue;
+    const want = new URLSearchParams(rest.split("#")[0]);
+    let paramsOk = true;
+    want.forEach((v, k) => {
+      if (search.get(k) !== v) paramsOk = false;
+    });
+    if (!paramsOk) continue;
+    // A bare list link shouldn't light up while a filtered child matches the same page.
+    const score = p.length * 10 + [...want.keys()].length * 1000 + (path === p ? 1 : 0);
+    if (!best || score > best.score) best = { href: c.href, score };
+  }
+  return best?.href;
+}
+
+/** Label of the page being viewed, for the phone top bar. */
 export function currentNavLabel(path: string) {
-  let best: AdminNavItem | undefined;
-  for (const g of ADMIN_NAV) for (const i of g.items) if (isActive(i, path) || path.startsWith(`${i.href}/`)) if (!best || i.href.length > best.href.length) best = i;
-  return best?.label ?? "Admin";
+  for (const s of ADMIN_NAV) {
+    if (!sectionActive(s, path)) continue;
+    const child = activeChild(s, path, new URLSearchParams());
+    const c = s.children.find((x) => x.href === child);
+    return c && c.label !== "Home" && !c.label.startsWith("All ") && c.label !== "Overview" ? c.label : s.label;
+  }
+  return "Admin";
 }

@@ -216,9 +216,9 @@ export const contactSchema = z.object({
   formTitle: str,
   bodyLabel: str.min(1, "Enter a label for the message box"),
   submitLabel: str.min(1, "Enter the button text"),
-  /** Shown above the form when someone comes from a "Book a pickup" link (/contact?topic=pickup). */
+  /** Legacy: pickup is no longer offered, so these stay empty (kept so older saved settings still validate). */
   pickupNotice: str,
-  pickupSubmitLabel: str.min(1, "Enter the button text"),
+  pickupSubmitLabel: str,
   photosTitle: str,
   showMap: z.boolean(),
   mapTitle: str,
@@ -230,8 +230,6 @@ export type ContactSettings = z.infer<typeof contactSchema>;
 
 // ---------- checkout (payment methods + fields) ----------
 
-/** Built-in methods with special handling at checkout: CARD (card form), WIRE (bank details), NET30 (verified resellers only). */
-export const BUILTIN_PAYMENT_IDS = ["CARD", "WIRE", "NET30"] as const;
 /** Generic icons an admin can pick for a payment method (brand logos are uploaded as images instead). */
 export const PAYMENT_ICONS = ["card", "bank", "transfer", "phone", "wallet", "cash", "invoice", "zap"] as const;
 export type PaymentIcon = (typeof PAYMENT_ICONS)[number];
@@ -263,6 +261,8 @@ const customField = z.object({
 export type CheckoutCustomField = z.infer<typeof customField>;
 
 export const checkoutSettingsSchema = z.object({
+  /** Marks checkout settings saved after the Zelle/Chime defaults update. Later admin additions are preserved. */
+  paymentMethodsVersion: z.literal(2).default(2),
   paymentTitle: str.min(1, "Enter a heading"),
   paymentMethods: z.array(paymentMethod).min(1, "Keep at least one payment method").max(12, "Up to 12 payment methods"),
   fields: z.object({ phone: fieldSetting, poNumber: fieldSetting, notes: fieldSetting }),
@@ -356,7 +356,7 @@ export const DEFAULTS: SettingsMap = {
   business: {
     name: "PalletPort",
     logoAccent: "Port",
-    tagline: "Manifested liquidation pallets, truckloads and case packs direct from our warehouse",
+    tagline: "Truckload and pallet liquidation deals, manifested and shipped across the US",
     email: "",
     salesEmail: "",
     phone: "",
@@ -366,8 +366,8 @@ export const DEFAULTS: SettingsMap = {
     addressRegion: "OH",
     addressPostal: "",
     country: "US",
-    hours: "Monday–Friday, 8am–6pm ET",
-    pickupNote: "Warehouse pickup is by appointment only. There's no walk-in store.",
+    hours: "",
+    pickupNote: "",
     socialLinks: [],
   },
   navigation: {
@@ -417,8 +417,7 @@ export const DEFAULTS: SettingsMap = {
           { label: "About", href: "/about" },
           { label: "Blog", href: "/blog" },
           { label: "Market reports", href: "/reports" },
-          { label: "Warehouse Days", href: "/events" },
-          { label: "Columbus, Ohio pallets", href: "/liquidation-pallets-columbus-ohio" },
+          { label: "Lot drops", href: "/events" },
           { label: "Affiliates", href: "/affiliates" },
           { label: "Help center", href: "/help" },
           { label: "Contact", href: "/contact" },
@@ -426,7 +425,7 @@ export const DEFAULTS: SettingsMap = {
       },
     ],
     footerBlurb:
-      "Liquidation pallets sold direct from our own warehouse. Shipped by LTL, truckload or parcel. Warehouse pickup by appointment only.",
+      "Truckload and pallet liquidation deals at fixed prices. Shipped by LTL, truckload or parcel across the US.",
     legalLinks: [
       { label: "Terms", href: "/legal/terms" },
       { label: "Privacy", href: "/legal/privacy" },
@@ -440,14 +439,14 @@ export const DEFAULTS: SettingsMap = {
   },
   announcement: {
     enabled: false,
-    text: "Fixed prices on every lot · $100 shipping per order · Net 30 for verified resellers",
+    text: "Fixed prices on every lot · $100 shipping per order · Order on WhatsApp",
     mobileText: "Fixed prices · $100 shipping per order",
     href: "/how-to-buy",
     linkLabel: "How ordering works",
     tone: "info",
   },
   home: {
-    heroEyebrow: "Liquidation pallets, direct from our warehouse",
+    heroEyebrow: "Truckload & pallet liquidation deals",
     heroTitle: "Shop returns & overstock by the case, pallet or truckload.",
     heroSubtitle: "Lots from retailers and distributors at fixed prices. Add to cart, check out, and we ship dock to door.",
     heroSearchPlaceholder: "Search lots — try “air fryer”, “power tools”, “truckload”",
@@ -484,9 +483,9 @@ export const DEFAULTS: SettingsMap = {
       blog: { enabled: true, title: "From The Loading Dock", subtitle: "" },
     },
     howItWorksSteps: [
-      { title: "Register your business", text: "Free account. Add a resale certificate to unlock Net 30 and tax-exempt buying." },
+      { title: "Find your lot", text: "Browse by category, condition and lot size. No account needed to buy: check out as a guest." },
       { title: "Add to cart & check out", text: "Check the lot details, pick a quantity and pay the listed price. No bidding, no waiting." },
-      { title: "Pay & receive", text: "Pay by card, wire/ACH or Net 30. Lots ship by LTL, truckload or parcel. Pickup is by appointment only." },
+      { title: "Pay & receive", text: "Pay with the methods available at checkout. Lots ship by LTL, truckload or parcel." },
     ],
     howItWorksCta: { label: "How ordering works", href: "/how-to-buy" },
   },
@@ -494,7 +493,7 @@ export const DEFAULTS: SettingsMap = {
     heroEyebrow: "About PalletPort",
     heroTitle: "Pallets sorted, graded and sold by us.",
     heroIntro:
-      "{name} buys returns and overstock from retailers, sorts and grades every load in our {location} warehouse, and sells it straight to resellers — by the case, the pallet or the truckload. No middlemen, no third-party sellers.",
+      "{name} buys returns and overstock from retailers, grades and manifests every load, and sells it straight to resellers — by the case, the pallet or the truckload. No middlemen, no third-party sellers.",
     heroPhotos: [],
     // Warehouse with forklift and pallet racking. Photo: AFINIS Group on Unsplash (free under the Unsplash License).
     heroBg: "https://images.unsplash.com/photo-1689942010216-dc412bb1e7a9",
@@ -523,7 +522,7 @@ export const DEFAULTS: SettingsMap = {
       cards: [
         { title: "Clear lot details", text: "Lot pages show the condition, price and contents, plus a full manifest of SKUs, quantities and retail values where we have one.", href: "/blog/how-to-read-a-manifest" },
         { title: "Clear condition grades", text: "New, shelf pull, customer return, mixed or salvage — labelled on every lot.", href: "/how-it-works#conditions" },
-        { title: "Freight up front", text: "Estimate shipping by ZIP on the lot page before you order, or book a weekday pickup visit.", href: "/blog/ltl-freight-101" },
+        { title: "Freight up front", text: "Estimate shipping by ZIP on the lot page before you order. Shipping is $100 flat per order.", href: "/blog/ltl-freight-101" },
         { title: "Buyer protection", text: "15-day returns (60 days for orders placed November 1 through December 31 each year) with written approval when an order doesn't match its listing.", href: "/legal/returns-and-disputes" },
       ],
     },
@@ -532,9 +531,9 @@ export const DEFAULTS: SettingsMap = {
       eyebrow: "Our advantages",
       title: "Why resellers choose PalletPort",
       cards: [
-        { title: "Buy with confidence", text: "Every pallet is sorted and graded by our own team — one company, one standard, one point of contact.", href: "/how-it-works", cta: "Inside our warehouse" },
+        { title: "Buy with confidence", text: "Every pallet is sorted and graded by our own team — one company, one standard, one point of contact.", href: "/how-it-works", cta: "How it works" },
         { title: "No hidden fees", text: "You see the price, freight estimate and payment terms before you commit. The price on the page is the price you pay.", href: "/how-to-buy", cta: "How buying works" },
-        { title: "Scale with ease", text: "Start with a single case pack and grow to weekly truckloads — plus Net 30 terms once your business is verified.", href: "/truckloads", cta: "Shop truckloads" },
+        { title: "Scale with ease", text: "Start with a single case pack and grow to weekly truckloads with support from our team.", href: "/truckloads", cta: "Shop truckloads" },
       ],
     },
     thanks: {
@@ -555,11 +554,11 @@ export const DEFAULTS: SettingsMap = {
       items: [
         {
           q: "What is a liquidation pallet?",
-          a: "A pallet of customer returns, shelf pulls or overstock that a retailer or distributor couldn't sell through normal channels. We buy these loads, sort and manifest them in our {location} warehouse, and sell them by the case, pallet or truckload.",
+          a: "A pallet of customer returns, shelf pulls or overstock that a retailer or distributor couldn't sell through normal channels. We buy these loads, grade and manifest them, and sell them by the case, pallet or truckload.",
         },
         {
           q: "Who am I buying from?",
-          a: "From us. {name} sells only its own inventory from its own warehouse. There are no third-party sellers on the site.",
+          a: "From us. {name} sells only its own inventory. There are no third-party sellers on the site.",
         },
         {
           q: "Do I know what's in a lot before I buy?",
@@ -574,8 +573,8 @@ export const DEFAULTS: SettingsMap = {
           a: "Pallets ship by LTL freight, truckloads on a full trailer and case packs by parcel. Enter your ZIP on any lot page for a freight estimate. The final amount is confirmed at checkout.",
         },
         {
-          q: "Can I pick up from the warehouse?",
-          a: "Pickup is by appointment: book a weekday visit from the lot page. There's no walk-in store.",
+          q: "Can I pick up my order?",
+          a: "No. Every order ships to your address by LTL freight, full truckload or parcel, for a flat $100 per order.",
         },
         {
           q: "What if a lot doesn't match its manifest?",
@@ -590,7 +589,7 @@ export const DEFAULTS: SettingsMap = {
       items: [
         {
           q: "Where are you based?",
-          a: "Our warehouse is in {location}. Every lot on the site is received, sorted, manifested and wrapped there before it ships.",
+          a: "We sell online and ship across the United States. Every lot is graded and manifested before it's listed.",
         },
         {
           q: "Do you sell other people's pallets?",
@@ -605,12 +604,12 @@ export const DEFAULTS: SettingsMap = {
           a: "Any business that resells: bin stores, discount and dollar stores, online and marketplace resellers, flea-market vendors, repair shops and exporters, buying anything from a single case pack to full truckloads.",
         },
         {
-          q: "Can I buy tax-exempt or on terms?",
-          a: "Yes. Add a resale certificate to your account to buy tax-exempt. Verified resellers can also apply for Net 30 terms.",
+          q: "Can I buy tax-exempt?",
+          a: "Add a resale certificate to your account for tax-exempt buying where it applies. Choose an available payment method at checkout.",
         },
         {
-          q: "Can I visit the warehouse?",
-          a: "There's no walk-in store, but you can book a weekday pickup visit from any lot page (at least 45 hours ahead).",
+          q: "Can I visit you?",
+          a: "We're online only, so there are no visits or appointments. Message us on WhatsApp or through the contact form and we'll reply within one business day.",
         },
       ],
     },
@@ -639,38 +638,38 @@ export const DEFAULTS: SettingsMap = {
     },
   },
   contact: {
-    seoTitle: "Contact our warehouse team",
+    seoTitle: "Contact our sales team",
     seoDescription:
-      "Questions about a lot, an order, bulk buying or a warehouse pickup appointment? Send our warehouse team a message. We reply within one business day.",
+      "Questions about a lot, an order or bulk truckload buying? Send our team a message. We reply within one business day.",
     title: "Contact us",
-    intro: "Questions about a lot, an order, bulk buying or a pickup appointment? Our warehouse team replies within one business day.",
+    intro: "Questions about a lot, an order or bulk truckload buying? Our team replies within one business day.",
     tips: [
       { label: "Order issue?", text: "Include your order number (for example PP-XXXX) so we can find it quickly.", linkLabel: "", href: "" },
       { label: "Quick answers:", text: "", linkLabel: "Help center", href: "/help" },
     ],
-    showPickup: true,
-    showHours: true,
+    showPickup: false,
+    showHours: false,
     directTitle: "Reach us directly",
     formTitle: "",
     bodyLabel: "How can we help?",
     submitLabel: "Send message",
     pickupNotice:
-      "Requesting a pickup appointment. Include the lot or order number, the vehicle you'll bring and a few days and times that suit you. Please don't travel until we've confirmed.",
-    pickupSubmitLabel: "Request pickup appointment",
-    photosTitle: "Our warehouse",
-    showMap: true,
-    mapTitle: "Find our warehouse",
-    mapNote: "Pickup is by appointment only. Please book before you travel.",
+      "",
+    pickupSubmitLabel: "",
+    photosTitle: "Our team",
+    showMap: false,
+    mapTitle: "",
+    mapNote: "",
     showReviews: true,
     reviewsTitle: "What buyers say on Google",
   },
   checkout: {
+    paymentMethodsVersion: 2,
     paymentTitle: "Payment",
     paymentMethods: [
-      { id: "WIRE", enabled: true, name: "Bank transfer", description: "We email bank details and an invoice. Ships once funds clear (1–2 business days).", instructions: "We'll email you our bank details and an invoice. Your order ships once the funds clear.", icon: "transfer", logo: "" },
       { id: "ZELLE", enabled: true, name: "Zelle", description: "Pay from your bank app. We email the details after you order.", instructions: "We'll email you our Zelle details. Include your order number in the memo. Your order ships once payment arrives.", icon: "bank", logo: "" },
-      { id: "APPLE_PAY", enabled: true, name: "Apple Pay", description: "Pay from your iPhone. We email the details after you order.", instructions: "We'll email you how to pay with Apple Pay. Include your order number with the payment. Your order ships once payment arrives.", icon: "phone", logo: "" },
       { id: "CHIME", enabled: true, name: "Chime", description: "Pay from your Chime account. We email the details after you order.", instructions: "We'll email you our Chime details. Include your order number with the payment. Your order ships once payment arrives.", icon: "wallet", logo: "" },
+      { id: "WIRE", enabled: true, name: "Wire transfer", description: "Send a domestic or international bank wire. We email our bank details after you order.", instructions: "We'll email you our bank wire details (bank name, account and routing numbers, and SWIFT code for international wires). Use your order number as the wire reference. Your order ships once the funds arrive.", icon: "transfer", logo: "" },
     ],
     fields: {
       phone: { show: true, required: false, label: "Delivery contact phone", placeholder: "" },
@@ -696,7 +695,7 @@ export const DEFAULTS: SettingsMap = {
     defaultTitle: "PalletPort — Wholesale liquidation pallets & truckloads",
     titleTemplate: "%s · PalletPort",
     defaultDescription:
-      "Buy manifested liquidation pallets, truckloads and case packs at fixed prices — customer returns, shelf pulls and overstock sold direct from our own warehouse.",
+      "Buy manifested liquidation pallets, truckloads and case packs at fixed prices — customer returns, shelf pulls and overstock shipped across the US.",
     ogImage: "",
   },
 };

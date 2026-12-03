@@ -8,7 +8,7 @@ import { db } from "@/lib/db";
 import { getPublicLot, getRelatedCards } from "@/lib/storefront-products";
 import { getSession } from "@/lib/auth";
 import { LotCard } from "@/components/LotCard";
-import { SubmitButton } from "@/components/SubmitButton";
+import { LotPurchaseActions } from "@/components/lot/LotPurchaseActions";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { Stars } from "@/components/Stars";
 import { ConditionBadge } from "@/components/ConditionBadge";
@@ -17,14 +17,12 @@ import { lotImages } from "@/lib/lotImages";
 import { ShippingEstimator } from "@/components/lot/ShippingEstimator";
 import { ManifestTable } from "@/components/lot/ManifestTable";
 import { CopyLink } from "@/components/lot/CopyLink";
-import { Select } from "@/components/ui/Select";
-import { VisitBooking } from "@/components/lot/VisitBooking";
-import { bookedVisitTimes } from "@/lib/visits-server";
-import { addToCart } from "@/app/actions/cart";
-import { GaEvent, GaOnSubmit } from "@/components/analytics/GaEvent";
+import { GaEvent } from "@/components/analytics/GaEvent";
 import { gaMoney, type GaItem } from "@/lib/analytics";
 import { NextIcon } from "@/components/Icons";
 import { getI18n } from "@/i18n/server";
+import { getSetting } from "@/lib/settings";
+import { requestSiteUrl } from "@/lib/site-url";
 import { Check, Star, MessageCircle } from "lucide-react";
 import {
   CONDITIONS,
@@ -98,7 +96,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 const SECTIONS = [
   ["overview", "Overview"],
   ["manifest", "Manifest"],
-  ["shipping", "Shipping & pickup"],
+  ["shipping", "Shipping"],
   ["terms", "Payment & terms"],
   ["reviews", "Reviews"],
 ] as const;
@@ -111,13 +109,12 @@ export default async function LotPage({ params }: { params: Params }) {
   if (!lot || lot.status === "DRAFT") notFound();
   const { t, lh } = await getI18n();
 
-  const session = await getSession();
-  const [saved, reviews, me, related, booked] = await Promise.all([
+  const [session, business, siteUrl] = await Promise.all([getSession(), getSetting("business"), requestSiteUrl()]);
+  const [saved, reviews, me, related] = await Promise.all([
     session ? db.favorite.findUnique({ where: { userId_lotId: { userId: session.userId, lotId: lot.id } } }) : null,
     db.review.findMany({ where: { sellerId: lot.sellerId }, include: { user: { select: { businessName: true, name: true } } }, orderBy: { createdAt: "desc" }, take: 3 }),
     session ? db.user.findUnique({ where: { id: session.userId }, select: { shipPostal: true } }) : null,
     getRelatedCards(lot.categoryId, lot.id),
-    bookedVisitTimes(),
   ]);
 
   const buyPrice = purchasePrice(lot);
@@ -162,7 +159,7 @@ export default async function LotPage({ params }: { params: Params }) {
   };
 
   return (
-    <div className="container-pp py-6">
+    <div className="container-pp py-8 sm:py-10">
       <JsonLd data={[productJsonLd(lot, lot.seller.name), breadcrumbJsonLd(crumbs)].filter((item): item is NonNullable<typeof item> => item !== null)} />
       <GaEvent name="view_item" params={{ currency: "USD", value: gaItem.price, items: [gaItem] }} />
       <nav className="mb-4 text-xs text-muted">
@@ -182,8 +179,9 @@ export default async function LotPage({ params }: { params: Params }) {
             <span className="font-mono text-muted">{t("Lot #{n}", { n: lotNo })}</span>
             <span className="text-muted">· {t(lot.views === 0 ? "{n} view" : "{n} views", { n: lot.views + 1 })}</span>
           </div>
-          <h1 className="break-words font-display text-2xl font-bold leading-tight sm:text-3xl">{lot.title}</h1>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mb-1 text-[13px] text-muted">{lot.brand || lot.seller.name}</p>
+          <h1 className="break-words text-3xl font-bold leading-[1.15] tracking-[-0.025em] text-ink sm:text-4xl">{lot.title}</h1>
+          <p className="mt-2 text-[15px] font-light text-muted">
             {lot.units > 0 ? `${t("{n} units", { n: lot.units.toLocaleString() })} · ` : ""}{lot.msrpCents > 0 ? `${t("{price} est. retail", { price: money(lot.msrpCents) })} · ` : ""}FOB: {lot.shipsFrom}
           </p>
         </div>
@@ -199,22 +197,25 @@ export default async function LotPage({ params }: { params: Params }) {
           <LotGallery images={lotImages(lot)} />
 
           {/* Key facts */}
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-line text-sm sm:grid-cols-3 lg:grid-cols-4">
-            {facts.map(([k, v]) => (
-              <div key={k} className="bg-white p-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">{k}</dt>
-                <dd className="truncate font-semibold" title={v}>{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="rounded-xl border border-line bg-sand p-5 sm:p-6">
+            <h2 className="mb-4 text-base font-semibold text-ink">{t("Lot details")}</h2>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-3">
+              {facts.map(([k, v]) => (
+                <div key={k} className="min-w-0">
+                  <dt className="text-[10px] font-medium uppercase tracking-[0.08em] text-muted">{k}</dt>
+                  <dd className="mt-0.5 truncate font-semibold text-ink" title={v}>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
 
         {/* Right column: sticky purchase box */}
         <aside className="min-w-0 space-y-4 md:grid md:grid-cols-2 md:items-start md:gap-4 md:space-y-0 lg:col-start-2 lg:block lg:space-y-4 lg:row-span-2 lg:row-start-1 lg:self-start lg:[@media(min-height:560px)]:sticky lg:[@media(min-height:560px)]:top-[148px] lg:[@media(min-height:560px)]:max-h-[calc(100dvh-164px)] lg:[@media(min-height:560px)]:overflow-y-auto lg:[@media(min-height:560px)]:overscroll-contain">
           <div className="card space-y-4 p-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t("Price")}</p>
-              <p className="font-display text-3xl font-bold sm:text-4xl">{money(lot.priceCents)}</p>
+              <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-muted">{t("Price")}</p>
+              <p className="mt-1 text-3xl font-bold tracking-[-0.02em] text-ink tabular-nums sm:text-4xl">{money(lot.priceCents)}</p>
               {compareAtPrice(lot) > 0 && <p className="mt-1 text-sm text-muted">{t("Original price")} <span className="line-through">{money(compareAtPrice(lot))}</span></p>}
               <p className="break-words text-sm text-muted">
                 {perUnit !== null ? <>{money(perUnit, { cents: true })} {t("per unit")} ·{" "}</> : null}
@@ -223,32 +224,9 @@ export default async function LotPage({ params }: { params: Params }) {
             </div>
 
             {buyPrice !== null ? (
-              <form action={addToCart} className="space-y-3 pt-2">
-                <input type="hidden" name="lotId" value={lot.id} />
-                <GaOnSubmit name="add_to_cart" params={{ currency: "USD", items: [gaItem] }} />
-                {lot.available > 1 && (
-                  <label className="flex items-center justify-between text-sm">
-                    <span>{t("Quantity")}</span>
-                    <Select name="quantity" className="input w-24 shrink-0 py-2">
-                      {Array.from({ length: Math.min(lot.available, 20) }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
-                    </Select>
-                  </label>
-                )}
-                <SubmitButton name="intent" value="cart" className="btn-primary w-full py-3" pendingText={t("Adding…")}>{t("Add to cart")}</SubmitButton>
-                <SubmitButton name="intent" value="buy" className="btn-dark w-full py-3" pendingText={t("Going to checkout…")}>{t("Buy now")}</SubmitButton>
-              </form>
+              <LotPurchaseActions lot={{ id: lot.id, slug: lot.slug, title: lot.title, available: lot.available, unitCents: buyPrice }} gaItem={gaItem} whatsapp={business.whatsapp} siteUrl={siteUrl} />
             ) : null}
-            {buyPrice !== null ? (
-              <div className="space-y-1.5">
-                <p className="pt-1 text-center text-xs font-semibold uppercase tracking-wider text-muted">{t("or collect it yourself")}</p>
-                <VisitBooking
-                  lot={{ slug: lot.slug, title: lot.title, priceCents: lot.priceCents, available: lot.available }}
-                  booked={booked}
-                  signedIn={!!session}
-                  location={lot.shipsFrom}
-                />
-              </div>
-            ) : buyPrice === null ? (
+            {buyPrice === null ? (
               <div className="space-y-2">
                 <p className="rounded-lg bg-sand p-3 text-center text-sm font-semibold">{t("This lot has sold out.")}</p>
                 <Link href={lh(`/c/${lot.category.slug}`)} className="btn-ghost w-full py-2.5 text-sm">{t("Shop similar {name}", { name: t(lot.category.name) })}</Link>
@@ -259,7 +237,7 @@ export default async function LotPage({ params }: { params: Params }) {
               {lot.manifest.length > 0 && <li className="flex items-start gap-2"><Check aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-moss" /><span>{t("Full manifest — {skus} SKUs, {units} units", { skus: lot.manifest.length, units: lot.units.toLocaleString() })}</span></li>}
               {lot.msrpCents > 0 && <li className="flex items-start gap-2"><Check aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-moss" /><span>{t("Est. retail {price} ({pct}% of retail)", { price: money(lot.msrpCents), pct })}</span></li>}
               <li className="flex items-start gap-2"><Check aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-moss" /><span>{t("Sold & shipped by {name}", { name: lot.seller.name })} · <Star aria-hidden className="inline-block h-[1em] w-[1em] fill-signal align-[-0.125em] text-signal" /> {lot.seller.rating.toFixed(1)}</span></li>
-              <li className="flex items-start gap-2"><Check aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-moss" /><span>{t("Pay by card, wire/ACH or Net 30")}</span></li>
+              <li className="flex items-start gap-2"><Check aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-moss" /><span>{t("Pay with the methods available at checkout")}</span></li>
             </ul>
           </div>
 
@@ -284,34 +262,34 @@ export default async function LotPage({ params }: { params: Params }) {
           {/* Section nav */}
           <nav aria-label={t("On this page")} className="-mx-1 flex gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {SECTIONS.filter(([id]) => id !== "manifest" || lot.manifest.length > 0).map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="shrink-0 rounded-full bg-sand px-3.5 py-1.5 text-sm font-semibold text-ink transition-colors hover:bg-signal hover:text-white focus-visible:bg-signal focus-visible:text-white focus-visible:outline-none">{t(label)}</a>
+              <a key={id} href={`#${id}`} className="shrink-0 rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium text-ink transition-colors hover:border-navy hover:bg-navy hover:text-white focus-visible:bg-navy focus-visible:text-white focus-visible:outline-none">{t(label)}</a>
             ))}
           </nav>
 
           <section id="overview" className="scroll-mt-24 space-y-4">
-            <h2 className="font-display text-xl font-bold">{t("Overview")}</h2>
+            <h2 className="text-2xl font-bold tracking-[-0.02em]">{t("Overview")}</h2>
             <p className="whitespace-pre-line leading-relaxed text-ink/85">{lot.description}</p>
             {(lot.msrpCents > 0 || lot.manifest.length > 0) && <div className="grid gap-3 sm:grid-cols-3">
               {lot.msrpCents > 0 && <>
-              <div className="rounded-xl bg-sand/60 p-4">
+              <div className="rounded-xl border border-line bg-sand p-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t("Price vs. retail")}</p>
-                <p className="font-display text-2xl font-bold">{pct}%</p>
+                <p className="text-2xl font-bold tracking-[-0.02em]">{pct}%</p>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white"><div className="h-full bg-signal" style={{ width: `${Math.min(100, pct)}%` }} /></div>
               </div>
-              <div className="rounded-xl bg-sand/60 p-4">
+              <div className="rounded-xl border border-line bg-sand p-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t("Top 3 lines")}</p>
-                <p className="font-display text-2xl font-bold">{topShare}%</p>
+                <p className="text-2xl font-bold tracking-[-0.02em]">{topShare}%</p>
                 <p className="text-xs text-muted">{t("of the lot's retail value")}</p>
               </div>
               </>}
               {lot.manifest.length > 0 &&
-              <div className="rounded-xl bg-sand/60 p-4">
+              <div className="rounded-xl border border-line bg-sand p-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t("Distinct items")}</p>
-                <p className="font-display text-2xl font-bold">{lot.manifest.length}</p>
+                <p className="text-2xl font-bold tracking-[-0.02em]">{lot.manifest.length}</p>
                 <p className="text-xs text-muted">{t("SKUs on the manifest")}</p>
               </div>}
             </div>}
-            <div className="rounded-xl bg-white p-4 text-sm">
+            <div className="rounded-xl border border-line bg-white p-4 text-sm">
               <p className="font-semibold">{t("Condition")}: {lot.sourceCondition || t(CONDITIONS[lot.condition]?.label ?? "")}</p>
               {!lot.externalSku && <p className="mt-1 text-ink/75">{t(CONDITIONS[lot.condition]?.note ?? "")} {t("Lots are sold as-is according to this grade.")}</p>}
               {lot.externalSku && <p className="mt-1 text-ink/75">{t("Product assortment and packaging may vary. Review the description and photos before ordering.")}</p>}
@@ -321,7 +299,7 @@ export default async function LotPage({ params }: { params: Params }) {
                 <p className="mb-2 text-sm font-semibold">{t("Highest-value items")}</p>
                 <ul className="grid gap-2 sm:grid-cols-3">
                   {top.map((m) => (
-                    <li key={m.id} className="rounded-xl bg-white p-3 text-sm">
+                    <li key={m.id} className="rounded-xl border border-line bg-white p-3 text-sm">
                       <p className="line-clamp-1 font-medium">{m.name}</p>
                       <p className="text-xs text-muted">{m.qty} × {money(m.unitMsrpCents)}</p>
                     </li>
@@ -332,13 +310,13 @@ export default async function LotPage({ params }: { params: Params }) {
           </section>
 
           {lot.manifest.length > 0 && <section id="manifest" className="scroll-mt-24">
-            <h2 className="mb-3 font-display text-xl font-bold">{t("Manifest")}</h2>
+            <h2 className="mb-3 text-2xl font-bold tracking-[-0.02em]">{t("Manifest")}</h2>
             <ManifestTable rows={lot.manifest} csvHref={`/lots/${lot.slug}/manifest.csv`} />
-            <p className="mt-2 text-xs text-muted">{t("Manifests are prepared by our warehouse team. Small count variances are normal; see the Return & Refund Policy if something doesn't match.")}</p>
+            <p className="mt-2 text-xs text-muted">{t("Manifests are prepared by our team. Small count variances are normal; see the Return & Refund Policy if something doesn't match.")}</p>
           </section>}
 
           <section id="shipping" className="scroll-mt-24 space-y-3">
-            <h2 className="font-display text-xl font-bold">{t("Shipping & pickup")}</h2>
+            <h2 className="text-2xl font-bold tracking-[-0.02em]">{t("Shipping")}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="card p-4 text-sm">
                 <p className="font-semibold">{t(lot.lotSize === "CASE" ? "Parcel delivery" : lot.lotSize === "TRUCKLOAD" ? "Full truckload" : "LTL freight")}</p>
@@ -353,27 +331,23 @@ export default async function LotPage({ params }: { params: Params }) {
                 </p>
               </div>
               <div className="card p-4 text-sm">
-                <p className="font-semibold">{t("Warehouse pickup by appointment")}</p>
-                <p className="mt-1 text-ink/75">
-                  {t("Collect from our warehouse in {place}, Monday to Friday.", { place: lot.shipsFrom })}{" "}
-                  {t("Use")} <strong>{t("Warehouse pickup · book a visit")}</strong>{" "}
-                  {t("above to choose a 50-minute visit at least 45 hours ahead. Orders of $600 or more pay a refundable 35% deposit to confirm; smaller orders pay in full. There's no walk-in store.")}
-                </p>
+                <p className="font-semibold">{t("Flat $100 shipping")}</p>
+                <p className="mt-1 text-ink/75">{t("One $100 fee per order, however many lots you buy. Tracking appears on your order page once it ships.")}</p>
               </div>
             </div>
             <p className="text-xs text-muted">{t("Shipping is $100 per order, including liftgate and residential delivery where applicable. Inspect pallets and note any damage on the delivery receipt before signing.")}</p>
           </section>
 
           <section id="terms" className="scroll-mt-24 space-y-3">
-            <h2 className="font-display text-xl font-bold">{t("Payment & terms")}</h2>
+            <h2 className="text-2xl font-bold tracking-[-0.02em]">{t("Payment & terms")}</h2>
             <ul className="grid gap-2 text-sm sm:grid-cols-2">
               {[
-                ["Payment", "Card, wire/ACH, or Net 30 for verified resellers."],
+                ["Payment", "Choose an available payment method at checkout. We confirm payment before shipping."],
                 ["Checkout", "Pay the listed price plus freight. We confirm and prepare your order within one business day."],
                 ["Sales tax", "Charged where applicable unless a valid resale certificate is on file."],
                 ["Returns", "15-day returns (60 days for orders placed November 1 through December 31 each year) with written approval. Sold per the condition grade; see the Return & Refund Policy."],
               ].map(([h, d]) => (
-                <li key={h} className="rounded-xl bg-white p-4">
+                <li key={h} className="rounded-xl border border-line bg-white p-4">
                   <p className="font-semibold">{t(h)}</p>
                   <p className="text-ink/75">{t(d)}</p>
                 </li>
@@ -386,7 +360,7 @@ export default async function LotPage({ params }: { params: Params }) {
             <div className="card p-5">
               <p className="font-display text-lg font-bold">{t("Questions about this lot?")}</p>
               <p className="mt-1 text-sm text-ink/75">
-                {t("Ask our warehouse team about photos, testing, freight or a pickup appointment. Quote lot #{lot} and we'll reply within one business day.", { lot: lotNo })}
+                {t("Ask our team about photos, testing or freight. Quote lot #{lot} and we'll reply within one business day.", { lot: lotNo })}
               </p>
               <p className="mt-3 flex items-center gap-1 text-xs text-muted">
                 <Stars value={lot.seller.rating} /> {lot.seller.rating.toFixed(1)} {t(lot.seller._count.reviews === 1 ? "from {n} customer review" : "from {n} customer reviews", { n: lot.seller._count.reviews })}
@@ -394,7 +368,7 @@ export default async function LotPage({ params }: { params: Params }) {
               <Link href={lh(`/contact?lot=${lotNo}`)} className="btn-ghost mt-4 py-2 text-xs"><MessageCircle aria-hidden className="h-3.5 w-3.5" /> {t("Ask a question")}</Link>
             </div>
             <div className="space-y-3">
-              <h2 className="font-display text-xl font-bold">{t("Customer reviews")}</h2>
+              <h2 className="text-2xl font-bold tracking-[-0.02em]">{t("Customer reviews")}</h2>
               {reviews.length === 0 && <p className="text-sm text-muted">{t("No reviews yet.")}</p>}
               {reviews.map((r) => (
                 <div key={r.id} className="card p-4">

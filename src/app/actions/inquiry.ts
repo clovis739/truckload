@@ -3,8 +3,7 @@
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { LIMITS, clientIp, rateLimit } from "@/lib/rateLimit";
-import { emailConfigured, sendEmail } from "@/lib/email";
-import { inquiryEmailHtml } from "@/lib/email-layout";
+import { notifyInquiry } from "@/lib/status-email";
 
 export type InquiryState = { error?: string; ok?: string } | undefined;
 
@@ -23,18 +22,8 @@ export async function submitInquiry(_: InquiryState, formData: FormData): Promis
   const parsed = schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const inquiry = await db.inquiry.create({ data: parsed.data });
-  if (emailConfigured() && process.env.EMAIL_TO) {
-    try {
-      await sendEmail({
-        to: process.env.EMAIL_TO,
-        replyTo: parsed.data.email,
-        subject: `PalletPort: new ${parsed.data.topic.toLowerCase()} inquiry`,
-        text: `Topic: ${parsed.data.topic}\nName: ${parsed.data.name}\nEmail: ${parsed.data.email}\nCompany: ${parsed.data.company}\n\n${parsed.data.body}`,
-        html: inquiryEmailHtml({ topic: parsed.data.topic, name: parsed.data.name, email: parsed.data.email, company: parsed.data.company, body: parsed.data.body }),
-        idempotencyKey: `inquiry/${inquiry.id}`,
-      });
-    } catch { console.warn("Inquiry saved, but its email notification could not be sent."); }
-  }
+  // Store team notification + automatic reply to the sender (a welcome note for newsletter sign-ups).
+  await notifyInquiry({ id: inquiry.id, ...parsed.data });
   return {
     ok: parsed.data.topic === "NEWSLETTER" ? "You're on the list. Watch your inbox on Mondays." : "Thanks — we'll be in touch within one business day.",
   };

@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { requireStaff } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 import { isStaff } from "@/lib/permissions";
+import { newPasswordResetToken } from "@/lib/password-reset";
 
 /** Customer management for staff with the "customers" permission. See /dashboard/customers/[id]. */
 
@@ -85,8 +86,9 @@ export async function createResetLink(_: CustomerState, formData: FormData): Pro
   const expires = new Date(Date.now() + RESET_HOURS * 3600 * 1000);
   // Invalidate older unused links so only the newest one works.
   await db.passwordReset.updateMany({ where: { userId: id, usedAt: null }, data: { expiresAt: new Date() } });
-  const reset = await db.passwordReset.create({ data: { userId: id, expiresAt: expires } });
+  const { token, tokenHash } = newPasswordResetToken();
+  await db.passwordReset.create({ data: { token: tokenHash, userId: id, expiresAt: expires } });
   const origin = await requestSiteUrl();
   await logAudit(user, "customer.reset", target.email, `link valid ${RESET_HOURS}h`);
-  return { ok: "Reset link created", link: `${origin}/reset-password/${reset.token}`, expiresAt: expires.toISOString(), savedAt: Date.now() };
+  return { ok: "Reset link created", link: `${origin}/reset-password/${token}`, expiresAt: expires.toISOString(), savedAt: Date.now() };
 }

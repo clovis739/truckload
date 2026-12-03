@@ -1,4 +1,5 @@
 import type { Article } from "./types";
+import { REMEX_POSTS } from "./remex-blog";
 
 export const BLOG_CATEGORIES = ["Buying guides", "Industry insights", "Market reports", "Reseller stories"];
 
@@ -9,6 +10,7 @@ export const AUTHORS: Record<string, { name: string; role: string; bio: string }
 };
 
 export const POSTS: Article[] = [
+  ...REMEX_POSTS,
   {
     slug: "are-liquidation-pallets-worth-it", category: "Buying guides", date: "2026-10-30", readMins: 8, hue: 150, author: "team",
     tags: ["Getting started", "Risk", "Profit"],
@@ -134,7 +136,7 @@ export const POSTS: Article[] = [
         "Season. Seasonal goods are cheapest just after their season ends.",
       ] },
       { h: "Costs to add on top of the price", list: [
-        "Shipping. On PalletPort delivery is a flat $100 per order, whether you buy one case pack or several pallets. Warehouse pickup by appointment is free.",
+        "Shipping. On PalletPort delivery is a flat $100 per order, whether you buy one case pack or several pallets.",
         "Sales tax, where it applies to your order.",
         "Equipment. Full truckloads need a loading dock and forklift; pallets need a pallet jack or liftgate delivery.",
         "Your time and costs to sort, test, list and sell the items.",
@@ -148,7 +150,7 @@ export const POSTS: Article[] = [
       { h: "FAQ", faq: [
         { q: "How much does a pallet of liquidation merchandise cost?", a: "On PalletPort in October 2026, the middle half of pallets were priced between about $350 and $1,000, with a median of about $565. Prices depend on size, condition and category." },
         { q: "How much does a truckload of liquidation cost?", a: "On PalletPort in October 2026, the middle half of truckloads were priced between about $5,200 and $12,000, with a median of about $8,500." },
-        { q: "How much is shipping on a liquidation pallet?", a: "On PalletPort, delivery is a flat $100 per order within our supported delivery area, and warehouse pickup by appointment is free." },
+        { q: "How much is shipping on a liquidation pallet?", a: "On PalletPort, delivery is a flat $100 per order within our supported delivery area." },
         { q: "Why are customer return pallets cheaper?", a: "Because they're untested and some items will be damaged, incomplete or unsellable. The lower price reflects that risk and the extra time you'll spend testing and sorting." },
       ] },
     ],
@@ -215,7 +217,7 @@ export const POSTS: Article[] = [
       { h: "What a liquidation manifest is", p: [
         "When a retailer or manufacturer clears returns, overstock or shelf pulls, the goods are counted and listed before they're sold. That list is the manifest. It tells you what was put on the pallet or truck, so you can price a lot before you commit to it.",
         "A manifest describes contents. It doesn't tell you condition item by item, and it doesn't tell you what anything will resell for. Condition comes from the lot's grade (see [what the condition grades mean](/help/condition-grades)). Resale value comes from your own research. Treat the manifest as the starting point for that research.",
-        "On PalletPort, manifests are prepared by our own warehouse team for lots we sort and ship from our own dock. Small count variances can happen with any manifest, which is why the dispute rules further down use a threshold rather than a single-unit test.",
+        "On PalletPort, manifests are prepared by our own team for every lot we list. Small count variances can happen with any manifest, which is why the dispute rules further down use a threshold rather than a single-unit test.",
       ] },
       { h: "Each manifest column, explained", p: ["Column names vary between sellers, but most manifests carry the same five pieces of information."], list: [
         "SKU or UPC. The item code. A SKU is a retailer's or seller's internal code; a UPC is the barcode number printed on retail packaging. A UPC is the most reliable way to find the exact product online. A SKU helps you match lines within a lot and across lots.",
@@ -311,7 +313,7 @@ export const POSTS: Article[] = [
       { h: "Compare lots on landed cost, not headline price", p: ["Add the freight estimate for your ZIP to the lot price, then divide by the units you expect to sell. A cheaper pallet with fewer sellable units can cost you more per item than a pricier one."] },
       { h: "Save lots to compare them", p: ["Save several similar lots and compare their manifests side by side before you order. There's always another pallet."] },
       { h: "Check 'Recently sold'", p: ["Sold-out lots show what similar mixes and grades sold for. Use them as a benchmark for what a fair price looks like in a category."] },
-      { h: "Combine lots in one order", p: ["Everything ships from one warehouse, so lots in the same cart can ship together. Adding them to one order before checkout can lower freight per pallet."] },
+      { h: "Combine lots in one order", p: ["Lots in the same cart can ship together. Adding them to one order before checkout can lower freight per pallet."] },
     ],
   },
   {
@@ -369,12 +371,11 @@ export const POSTS: Article[] = [
       ] },
       { h: "How PalletPort shows freight before you buy", p: [
         "Every lot page has an Estimate shipping box. Enter your delivery ZIP, tick Loading dock if you have one (otherwise the estimate includes liftgate delivery), and tick Residential if it applies. The estimate shows the shipping mode, our flat $100 shipping fee per order, and an approximate transit time. Liftgate and residential delivery are included where applicable.",
-        "At checkout, freight is calculated again for your whole cart using the same ZIP and delivery options. Everything we sell ships from our own warehouse, so all the lots in one order travel together as one shipment. Final freight is confirmed at checkout.",
-        "Want to collect instead? Use “Warehouse pickup · book a visit” on any lot page to book a weekday visit at our Columbus-area warehouse. Bring a truck or trailer sized for your pallets.",
+        "At checkout, freight is calculated again for your whole cart using the same ZIP and delivery options. All the lots in one order travel together as one shipment. Final freight is confirmed at checkout.",
       ] },
       { h: "How to lower freight cost per unit", list: [
         "Combine purchases into one order. Our $100 shipping fee applies once per order, regardless of how many pallets or case packs you buy.",
-        "Combine lots in one order. Because everything ships from one warehouse, lots in the same cart ship together as one shipment. Add them before you check out rather than placing separate orders.",
+        "Combine lots in one order. Lots in the same cart ship together as one shipment. Add them before you check out rather than placing separate orders.",
         "Tell us whether you have a loading dock and whether the address is residential so we can arrange the right delivery equipment. These options do not add to our $100 shipping fee.",
         "Favour dense, high-unit lots. Freight follows weight and space, so a lot with more sellable units per pallet spreads the cost further. Check the units and weight in the lot's key facts.",
         "Move up to a truckload when volume allows. Once you're buying many pallets at a time, a full truckload can cost less per pallet than several LTL shipments.",
@@ -388,7 +389,6 @@ export const POSTS: Article[] = [
         { q: "Do I need a loading dock to receive a pallet?", a: "No. Without a dock, choose liftgate delivery and the carrier lowers the pallet to the ground. You'll need a pallet jack and a firm, level surface to move it. Full truckloads do require a dock and a forklift." },
         { q: "Can pallets be delivered to a home address?", a: "Yes, by liftgate truck, with a residential surcharge and often an appointment. Tick Residential in the estimator or at checkout so your quote includes it." },
         { q: "What should I do if a pallet arrives damaged?", a: "Note the damage on the delivery receipt before you sign, take photos, and contact us within 15 days of delivery with your order number and the freight paperwork. Transit damage is claimed with the carrier, as set out in our Return & Refund Policy." },
-        { q: "Can I pick up my order at your warehouse?", a: "Yes, by appointment. Book a warehouse visit from any lot page: pick a weekday (Monday to Friday) and a 50-minute time at least 45 hours ahead. Orders of $600 or more pay a refundable 35% deposit to confirm; smaller orders pay in full. There's no walk-in store." },
       ] },
     ],
   },
@@ -623,7 +623,7 @@ export const POSTS: Article[] = [
       { h: "Keep your sourcing consistent", p: [
         "Shoppers notice when the bins get thin or the mix changes. Buying the same grades and categories on a regular schedule keeps restock days predictable for you and for them.",
         "Order the pallets you need every week at the same time each week, so restock days stay predictable. Add extra lots when the price fits your numbers. Our [how to order](/how-to-buy) page explains checkout, payment and delivery.",
-        "Track every lot: units received, units sold, units pulled and revenue per pallet. After a few weeks you'll know which lot types and categories earn their place in your bins. If you have a resale certificate, add it under Account to unlock Net 30 terms and tax-exempt checkout where it applies.",
+        "Track every lot: units received, units sold, units pulled and revenue per pallet. After a few weeks you'll know which lot types and categories earn their place in your bins. If you have a resale certificate, add it under Account for tax-exempt checkout where it applies.",
       ] },
       { h: "FAQ", faq: [
         { q: "How much does it cost to start a bin store?", a: "It depends on your city, space and build-out. Budget for lease costs, fixtures, several weeks of inventory and freight, a POS system, equipment, licences and insurance, marketing, and a cash reserve. Get local quotes for each category rather than relying on a national figure." },

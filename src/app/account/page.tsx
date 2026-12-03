@@ -4,6 +4,7 @@ import { ActionForm } from "@/components/forms/ActionForm";
 import { BUSINESS_TYPES } from "@/lib/format";
 import { AccountShell } from "./AccountNav";
 import { Select } from "@/components/ui/Select";
+import { CountrySelect } from "@/components/CountrySelect";
 import { privateMetadataT } from "@/lib/seo";
 import { getT } from "@/i18n/server";
 
@@ -34,7 +35,7 @@ export default async function AccountPage() {
             <div><label className="label" htmlFor="shipCity">{t("City")}</label><input id="shipCity" name="shipCity" defaultValue={u.shipCity ?? ""} className="input" /></div>
             <div><label className="label" htmlFor="shipRegion">{t("State / region")}</label><input id="shipRegion" name="shipRegion" defaultValue={u.shipRegion ?? ""} className="input" /></div>
             <div><label className="label" htmlFor="shipPostal">{t("Postal code")}</label><input id="shipPostal" name="shipPostal" defaultValue={u.shipPostal ?? ""} className="input" /></div>
-            <div><label className="label" htmlFor="shipCountry">{t("Country")}</label><input id="shipCountry" name="shipCountry" defaultValue={u.shipCountry ?? "United States"} className="input" /></div>
+            <div><label className="label" htmlFor="shipCountry">{t("Country")}</label><CountrySelect defaultValue={u.shipCountry ?? "United States"} /></div>
           </div>
           <p className="break-all text-xs text-muted">{t("Signed in as {email}", { email: u.email })}</p>
         </ActionForm>

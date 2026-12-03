@@ -1,0 +1,1218 @@
+{
+  "fetchedAt": "2026-12-03T03:42:44.535Z",
+  "total": 19,
+  "products": [
+    {
+      "supplier": "Liquidation4Sale",
+      "externalSku": "L4S-TL-1",
+      "slug": "l4s-premium-bin-store-truckload",
+      "url": "https://www.liquidation4sale.com/product/premium-bin-store-truckload",
+      "title": "Premium BIN Store Truckload",
+      "description": "A bin-store assortment spanning household goods, consumer electronics, toys, gadgets and health/beauty merchandise. Food is excluded. Goods are described as predominantly new or like new and packed in four-foot gaylords. The listed configuration is 26 pallets, approximately 200–300 items per pallet and 5,200–7,800 items per load. The supplier positions this assortment for bin-store starting prices around $12–$15; that is a resale suggestion, not a return guarantee.\n\nPublished load specifications\nLoad Type: Full Truckload (53')\nPallet Count: 26 Pallets (4ft Gaylords)\nUnit Count: 5,200-7,800 Units\nCondition: Mostly NEW or LIKE NEW\nSource: Mixed Retailers\nSupplier-estimated cost per Piece: $2.25 - $3.50\nRetail Value Per Piece: $20 - $200\nFOB Location: TX\nSupplier-estimated retail value: $82,500+\nAdvertised configuration: 26 Pallets / 5,200-7,800 Units\n\nFulfillment and verification\nFOB: TX\nFreight is separate from the listed merchandise price. Confirm the assigned origin, available allocation and freight quote before purchase. Published quantities and per-item values are estimates, not guaranteed counts or earnings. Itemized manifest: not supplied with the public listing. Actual measured weight is not published.",
+      "specifications": {
+        "Load Type": "Full Truckload (53')",
+        "Pallet Count": "26 Pallets (4ft Gaylords)",
+        "Unit Count": "5,200-7,800 Units",
+        "Condition": "Mostly NEW or LIKE NEW",
+        "Source": "Mixed Retailers",
+        "Your Cost Per Piece": "$2.25 - $3.50",
+        "Retail Value Per Piece": "$20 - $200",
+        "FOB Location": "TX"
+      },
+      "categorySlug": "general-merchandise",
+      "priceCents": 1650000,
+      "condition": "MIXED",
+      "conditionText": "Mostly NEW or LIKE NEW",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 26,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "TX",
+      "delivery": "FOB TX; freight quoted separately. Confirm origin for the allocated load.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/9e15decf644cd0cf204b1b25.jpg",
+        "/images/products/cbd7b54d0973c7d9270720a8.jpg",
+        "/images/products/e304c18af79671e0ef58fcb7.jpg",
+        "/images/products/7b9d6e4274faf2de31c3d07b.jpg",
+        "/images/products/8c73f1a7f2e19f59bf8efe86.jpg",
+        "/images/products/17dd62de96d09fb10e97f8ce.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-bin-store-main.jpg",
+          "src": "/images/products/9e15decf644cd0cf204b1b25.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-bin-store-pallets.jpg",
+          "src": "/images/products/cbd7b54d0973c7d9270720a8.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-bin-store-contents.jpg",
+          "src": "/images/products/e304c18af79671e0ef58fcb7.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-bin-store-electronics.jpg",
+          "src": "/images/products/7b9d6e4274faf2de31c3d07b.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-bin-store-housewares.jpg",
+          "src": "/images/products/8c73f1a7f2e19f59bf8efe86.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-bin-store-variety.jpg",
+          "src": "/images/products/17dd62de96d09fb10e97f8ce.jpg",
+          "width": 800,
+          "height": 600
+        }
+      ],
+      "missing": [
+        "Exact unit count",
+        "Measured weight",
+        "Allocation-specific manifest"
+      ],
+      "sourceDetails": {
+        "source": "Mixed Retailers",
+        "advertisedUnits": "26 Pallets / 5,200-7,800 Units",
+        "estimatedRetailValue": "$82,500+"
+      }
+    },
+    {
+      "supplier": "Liquidation4Sale",
+      "externalSku": "L4S-TL-2",
+      "slug": "l4s-target-electronics-truckload",
+      "url": "https://www.liquidation4sale.com/product/target-electronics-truckload",
+      "title": "TGT Electronics Truckload",
+      "description": "A Target-origin mixed electronics and small-appliance load. Listed assortment examples include headphones, soundbars, televisions, gaming consoles, connected-home devices, blenders, slow cookers, toasters, vacuum cleaners and electronic toys. The source describes tested customer returns in their original packaging from Target distribution centers. The allocation is advertised at 24–26 pallets with 1,400–1,600 items. Testing and packaging statements are supplier descriptions and should be confirmed for the assigned load.\n\nPublished load specifications\nLoad Type: Full Truckload (53')\nPallet Count: 24-26 Pallets\nUnit Count: 1,400-1,600 Items\nCondition: Clean Customer Returns - Tested\nSource: Target\nSupplier-estimated cost per Item: ~$12\nRetail Value Per Item: $25-$500\nFOB Location: NC or TX\nSupplier-estimated retail value: $72,000+\nAdvertised configuration: 24-26 Pallets / 1,400-1,600 Items\n\nFulfillment and verification\nFOB: NC or TX\nFreight is separate from the listed merchandise price. Confirm the assigned origin, available allocation and freight quote before purchase. Published quantities and per-item values are estimates, not guaranteed counts or earnings. Itemized manifest: not supplied with the public listing. Actual measured weight is not published.",
+      "specifications": {
+        "Load Type": "Full Truckload (53')",
+        "Pallet Count": "24-26 Pallets",
+        "Unit Count": "1,400-1,600 Items",
+        "Condition": "Clean Customer Returns - Tested",
+        "Source": "Target",
+        "Your Cost Per Item": "~$12",
+        "Retail Value Per Item": "$25-$500",
+        "FOB Location": "NC or TX"
+      },
+      "categorySlug": "electronics",
+      "priceCents": 1799500,
+      "condition": "CUSTOMER_RETURN",
+      "conditionText": "Clean Customer Returns",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "NC or TX",
+      "delivery": "FOB NC or TX; freight quoted separately. Confirm origin for the allocated load.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/e65f1650078aaf9cf9e2b972.jpg",
+        "/images/products/47415b6c88a7ddafe60e13ee.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-target-electronics-main.jpg",
+          "src": "/images/products/e65f1650078aaf9cf9e2b972.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-target-electronics-pallets.jpg",
+          "src": "/images/products/e65f1650078aaf9cf9e2b972.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-target-gm-warehouse.jpg",
+          "src": "/images/products/47415b6c88a7ddafe60e13ee.jpg",
+          "width": 800,
+          "height": 600
+        }
+      ],
+      "missing": [
+        "Exact unit count",
+        "Measured weight",
+        "Allocation-specific manifest"
+      ],
+      "sourceDetails": {
+        "source": "Target",
+        "advertisedUnits": "24-26 Pallets / 1,400-1,600 Items",
+        "estimatedRetailValue": "$72,000+"
+      }
+    },
+    {
+      "supplier": "Liquidation4Sale",
+      "externalSku": "L4S-TL-3",
+      "slug": "l4s-ecom-undeliverables-smalls-short-truckload",
+      "url": "https://www.liquidation4sale.com/product/ecom-undeliverables-smalls-short-truckload",
+      "title": "Ecom Undeliverables SMALLS Short Truckload",
+      "description": "A shorter e-commerce load focused on small undeliverable packages. The advertised configuration is 18–20 pallets containing more than 10,000 items across general merchandise, electronics accessories, beauty and clothing accessories. The assortment is unmanifested, so an exact item list and uniform product mix are not available. It is offered for bin-store operators and online resale businesses.\n\nPublished load specifications\nLoad Type: Short Truckload\nPallet Count: 18-20 Pallets\nUnit Count: 10,000+ Units\nCondition: Undeliverable\nSource: Mixed E-commerce\nSupplier-estimated cost per Piece: ~$1.30\nFOB Location: TX\nSupplier-estimated retail value: $65,000+\nAdvertised configuration: 18-20 Pallets / 10,000+ Units\n\nFulfillment and verification\nFOB: TX\nFreight is separate from the listed merchandise price. Confirm the assigned origin, available allocation and freight quote before purchase. Published quantities and per-item values are estimates, not guaranteed counts or earnings. Itemized manifest: not supplied with the public listing. Actual measured weight is not published.",
+      "specifications": {
+        "Load Type": "Short Truckload",
+        "Pallet Count": "18-20 Pallets",
+        "Unit Count": "10,000+ Units",
+        "Condition": "Undeliverable",
+        "Source": "Mixed E-commerce",
+        "Your Cost Per Piece": "~$1.30",
+        "FOB Location": "TX"
+      },
+      "categorySlug": "general-merchandise",
+      "priceCents": 1300000,
+      "condition": "MIXED",
+      "conditionText": "Undeliverable Smalls",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "TX",
+      "delivery": "FOB TX; freight quoted separately. Confirm origin for the allocated load.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/9e5525e20da1dd4a85584e15.jpg",
+        "/images/products/6de101d4ed385f2504d8265f.jpg",
+        "/images/products/48f76f54a045fdda31c061fd.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-ecom-smalls-short.jpg",
+          "src": "/images/products/9e5525e20da1dd4a85584e15.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-ecom-smalls-packages.jpg",
+          "src": "/images/products/6de101d4ed385f2504d8265f.jpg",
+          "width": 1200,
+          "height": 1129
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-ecom-monster-boxes.jpg",
+          "src": "/images/products/48f76f54a045fdda31c061fd.jpg",
+          "width": 4000,
+          "height": 3000
+        }
+      ],
+      "missing": [
+        "Exact unit count",
+        "Measured weight",
+        "Allocation-specific manifest"
+      ],
+      "sourceDetails": {
+        "source": "E-commerce",
+        "advertisedUnits": "18-20 Pallets / 10,000+ Units",
+        "estimatedRetailValue": "$65,000+"
+      }
+    },
+    {
+      "supplier": "Liquidation4Sale",
+      "externalSku": "L4S-TL-7",
+      "slug": "l4s-amazon-mediums-truckload",
+      "url": "https://www.liquidation4sale.com/product/amazon-mediums-truckload",
+      "title": "AMZ MEDIUMS Truckload",
+      "description": "An Amazon customer-return load of medium-size products packed in medium-size cartons. The supplier lists household goods, electronics, toys, sports merchandise and other general merchandise as assortment examples. The configuration is 26 pallets, approximately 50–60 products per pallet and 1,300–1,560 products per load. Medium-size packaging is intended to make handling and sorting more manageable; the actual mix varies.\n\nPublished load specifications\nLoad Type: Full Truckload (53')\nPallet Count: 26 Pallets\nUnit Count: 1,300-1,560 Units\nCondition: Customer Returns\nSource: Amazon\nSupplier-estimated cost per Piece: $5.45-$6.55\nItems Per Pallet: 50-60\nFOB Location: TX\nSupplier-estimated retail value: $42,500+\nAdvertised configuration: 26 Pallets / 1,300-1,560 Units\n\nFulfillment and verification\nFOB: TX\nFreight is separate from the listed merchandise price. Confirm the assigned origin, available allocation and freight quote before purchase. Published quantities and per-item values are estimates, not guaranteed counts or earnings. Itemized manifest: not supplied with the public listing. Actual measured weight is not published.",
+      "specifications": {
+        "Load Type": "Full Truckload (53')",
+        "Pallet Count": "26 Pallets",
+        "Unit Count": "1,300-1,560 Units",
+        "Condition": "Customer Returns",
+        "Source": "Amazon",
+        "Your Cost Per Piece": "$5.45-$6.55",
+        "Items Per Pallet": "50-60",
+        "FOB Location": "TX"
+      },
+      "categorySlug": "general-merchandise",
+      "priceCents": 850000,
+      "condition": "CUSTOMER_RETURN",
+      "conditionText": "Customer Returns",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 26,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "TX",
+      "delivery": "FOB TX; freight quoted separately. Confirm origin for the allocated load.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/f169e3b8cfb8029a0bbb35a4.jpg",
+        "/images/products/75da2b1e7a0bf3ce4ac2f3c3.jpg",
+        "/images/products/f01e79249f74ba20fde4d5b0.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-amz-mediums-main.jpg",
+          "src": "/images/products/f169e3b8cfb8029a0bbb35a4.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-amz-mediums-monster.jpg",
+          "src": "/images/products/75da2b1e7a0bf3ce4ac2f3c3.jpg",
+          "width": 600,
+          "height": 800
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-salvage-main.jpg",
+          "src": "/images/products/f01e79249f74ba20fde4d5b0.jpg",
+          "width": 800,
+          "height": 600
+        }
+      ],
+      "missing": [
+        "Exact unit count",
+        "Measured weight",
+        "Allocation-specific manifest"
+      ],
+      "sourceDetails": {
+        "source": "Amazon",
+        "advertisedUnits": "26 Pallets / 1,300-1,560 Units",
+        "estimatedRetailValue": "$42,500+"
+      }
+    },
+    {
+      "supplier": "Liquidation4Sale",
+      "externalSku": "L4S-TL-8",
+      "slug": "l4s-lowes-gm-truckload",
+      "url": "https://www.liquidation4sale.com/product/lowes-gm-truckload",
+      "title": "LWS GM Truckload",
+      "description": "A Lowe’s-origin home-improvement return load. Assortment examples include hand and power tools, power equipment, hardware, lighting, electrical components, plumbing supplies, outdoor merchandise and garden products. The advertised load contains 26 pallets and more than 800 items in mixed-return condition. Suggested resale channels include contractors, hardware stores and home-improvement resellers.\n\nPublished load specifications\nLoad Type: Full Truckload (53')\nPallet Count: 26 Pallets\nUnit Count: 800+ Units\nCondition: Mixed Returns\nSource: Lowe's\nSupplier-estimated cost per Piece: ~$6.90\nRetail Value Per Piece: $15-$300\nFOB Location: NC\nSupplier-estimated retail value: $27,500+\nAdvertised configuration: 26 Pallets / 800+ Units\n\nFulfillment and verification\nFOB: NC\nFreight is separate from the listed merchandise price. Confirm the assigned origin, available allocation and freight quote before purchase. Published quantities and per-item values are estimates, not guaranteed counts or earnings. Itemized manifest: not supplied with the public listing. Actual measured weight is not published.",
+      "specifications": {
+        "Load Type": "Full Truckload (53')",
+        "Pallet Count": "26 Pallets",
+        "Unit Count": "800+ Units",
+        "Condition": "Mixed Returns",
+        "Source": "Lowe's",
+        "Your Cost Per Piece": "~$6.90",
+        "Retail Value Per Piece": "$15-$300",
+        "FOB Location": "NC"
+      },
+      "categorySlug": "tools-hardware",
+      "priceCents": 550000,
+      "condition": "CUSTOMER_RETURN",
+      "conditionText": "Mixed Returns",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 26,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "NC",
+      "delivery": "FOB NC; freight quoted separately. Confirm origin for the allocated load.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/e1b4e360c4bfc55ab1ddade2.jpg",
+        "/images/products/748966d443906067fdfcffdf.jpg",
+        "/images/products/47415b6c88a7ddafe60e13ee.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-lowes-gm-main.jpg",
+          "src": "/images/products/e1b4e360c4bfc55ab1ddade2.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-target-gm-xl.jpg",
+          "src": "/images/products/748966d443906067fdfcffdf.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-target-gm-warehouse.jpg",
+          "src": "/images/products/47415b6c88a7ddafe60e13ee.jpg",
+          "width": 800,
+          "height": 600
+        }
+      ],
+      "missing": [
+        "Exact unit count",
+        "Measured weight",
+        "Allocation-specific manifest"
+      ],
+      "sourceDetails": {
+        "source": "Lowe's",
+        "advertisedUnits": "26 Pallets / 800+ Units",
+        "estimatedRetailValue": "$27,500+"
+      }
+    },
+    {
+      "supplier": "Liquidation4Sale",
+      "externalSku": "L4S-TL-19",
+      "slug": "l4s-amazon-lpn-hpc-tall-truckload",
+      "url": "https://www.liquidation4sale.com/product/amazon-lpn-hpc-tall-truckload",
+      "title": "AMZ LPN HPC Manifested Truckload",
+      "description": "An Amazon LPN health and personal-care load advertised as manifested and supplied as raw, unprocessed returns. The listed configuration is 26 tall pallets with more than 7,000 items. Assortment examples include premium beauty merchandise, vitamins, supplements, personal-care products, skin care and hair care; food is excluded. A manifest is described by the supplier, but no downloadable allocation-specific file was supplied with this public listing. Request that document and verify dates, restrictions and condition before ordering; recovery outcomes are not guaranteed.\n\nPublished load specifications\nLoad Type: Full Truckload (53') Tall\nPallet Count: 26 Pallets\nUnit Count: 7,000+ Units\nCondition: RAW LPN Returns\nSource: Amazon\nSupplier-estimated cost per Piece: ~$3.70\nFOB Location: TX\nSupplier-estimated retail value: $130,000+\nAdvertised configuration: 26 Pallets / 7,000+ Units\n\nFulfillment and verification\nFOB: TX\nFreight is separate from the listed merchandise price. Confirm the assigned origin, available allocation and freight quote before purchase. Published quantities and per-item values are estimates, not guaranteed counts or earnings. Allocation manifest: request the supplier-described itemized file; none was publicly downloadable. Actual measured weight is not published.",
+      "specifications": {
+        "Load Type": "Full Truckload (53') Tall",
+        "Pallet Count": "26 Pallets",
+        "Unit Count": "7,000+ Units",
+        "Condition": "RAW LPN Returns",
+        "Source": "Amazon",
+        "Your Cost Per Piece": "~$3.70",
+        "FOB Location": "TX"
+      },
+      "categorySlug": "health-beauty",
+      "priceCents": 2599500,
+      "condition": "CUSTOMER_RETURN",
+      "conditionText": "RAW LPN Returns",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 26,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "TX",
+      "delivery": "FOB TX; freight quoted separately. Confirm origin for the allocated load.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/ba18578c8b8f8aa5e550909a.jpg",
+        "/images/products/c2ec0861a211d668cb79039b.jpg",
+        "/images/products/fe161711e6b956eabc8f5fae.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-amz-lpn-hpc-manifested.jpg",
+          "src": "/images/products/ba18578c8b8f8aa5e550909a.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-amz-lpn-hpc-main.jpg",
+          "src": "/images/products/c2ec0861a211d668cb79039b.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-hpc-display.jpg",
+          "src": "/images/products/fe161711e6b956eabc8f5fae.jpg",
+          "width": 1200,
+          "height": 1600
+        }
+      ],
+      "missing": [
+        "Exact unit count",
+        "Measured weight",
+        "Allocation-specific manifest"
+      ],
+      "sourceDetails": {
+        "source": "Amazon",
+        "advertisedUnits": "26 Pallets / 7,000+ Units",
+        "estimatedRetailValue": "$130,000+"
+      }
+    },
+    {
+      "supplier": "Liquidation4Sale",
+      "externalSku": "L4S-TL-22",
+      "slug": "l4s-amazon-lpn-shoes-truckload",
+      "url": "https://www.liquidation4sale.com/product/amazon-lpn-shoes-truckload",
+      "title": "AMZ LPN SHOES Truckload",
+      "description": "An Amazon LPN footwear return load supplied without prior processing. The assortment may include athletic, casual, dress and specialty footwear from named brands carried by Amazon. The advertised configuration is 26 pallets and more than 2,700 pairs. Sizes, brand proportions and the condition of individual pairs can vary; no recovery-rate or resale-value guarantee is implied.\n\nPublished load specifications\nLoad Type: Full Truckload (53')\nPallet Count: 26 Pallets\nUnit Count: 2,700+ Pairs\nCondition: RAW LPN Returns\nSource: Amazon\nSupplier-estimated cost per Pair: ~$8.40\nRetail Value Per Pair: $30-$200\nFOB Location: TX\nSupplier-estimated retail value: $113,400+\nAdvertised configuration: 26 Pallets / 2,700+ Pairs\n\nFulfillment and verification\nFOB: TX\nFreight is separate from the listed merchandise price. Confirm the assigned origin, available allocation and freight quote before purchase. Published quantities and per-item values are estimates, not guaranteed counts or earnings. Itemized manifest: not supplied with the public listing. Actual measured weight is not published.",
+      "specifications": {
+        "Load Type": "Full Truckload (53')",
+        "Pallet Count": "26 Pallets",
+        "Unit Count": "2,700+ Pairs",
+        "Condition": "RAW LPN Returns",
+        "Source": "Amazon",
+        "Your Cost Per Pair": "~$8.40",
+        "Retail Value Per Pair": "$30-$200",
+        "FOB Location": "TX"
+      },
+      "categorySlug": "shoes",
+      "priceCents": 2268000,
+      "condition": "CUSTOMER_RETURN",
+      "conditionText": "RAW LPN Returns",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 26,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "TX",
+      "delivery": "FOB TX; freight quoted separately. Confirm origin for the allocated load.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/80f322e2c56a88297aa6838b.png",
+        "/images/products/2bc3b43b94279858128a5b2b.jpg",
+        "/images/products/b0769e7111f50b4fa39475ce.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-amz-lpn-shoes.jpg",
+          "src": "/images/products/80f322e2c56a88297aa6838b.png",
+          "width": 800,
+          "height": 590
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-amz-lpn-electronics.jpg",
+          "src": "/images/products/2bc3b43b94279858128a5b2b.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-shoes-display.jpg",
+          "src": "/images/products/b0769e7111f50b4fa39475ce.jpg",
+          "width": 800,
+          "height": 600
+        }
+      ],
+      "missing": [
+        "Exact unit count",
+        "Measured weight",
+        "Allocation-specific manifest"
+      ],
+      "sourceDetails": {
+        "source": "Amazon",
+        "advertisedUnits": "26 Pallets / 2,700+ Pairs",
+        "estimatedRetailValue": "$113,400+"
+      }
+    },
+    {
+      "supplier": "Liquidation4Sale",
+      "externalSku": "L4S-TL-26",
+      "slug": "l4s-best-buy-electronics-truckload",
+      "url": "https://www.liquidation4sale.com/product/best-buy-electronics-truckload",
+      "title": "Best Buy Small Appliances + Electronics Truckload",
+      "description": "A Best Buy-origin load combining consumer electronics and small appliances. Advertised assortment examples include televisions, monitors, laptop and desktop computers, gaming consoles, audio equipment and smart-home products. The supplier describes distribution-channel customer returns totaling 24 pallets and more than 500 items. The actual allocation, accessories and operating condition need to be confirmed before purchase.\n\nPublished load specifications\nLoad Type: Full Truckload (53')\nPallet Count: 24 Pallets\nUnit Count: 500+ Units\nCondition: Customer Returns\nSource: Best Buy\nSupplier-estimated cost per Piece: ~$30\nRetail Value Per Piece: $100-$2000\nFOB Location: TX\nSupplier-estimated retail value: $75,000+\nAdvertised configuration: 24 Pallets / 500+ Units\n\nFulfillment and verification\nFOB: TX\nFreight is separate from the listed merchandise price. Confirm the assigned origin, available allocation and freight quote before purchase. Published quantities and per-item values are estimates, not guaranteed counts or earnings. Itemized manifest: not supplied with the public listing. Actual measured weight is not published.",
+      "specifications": {
+        "Load Type": "Full Truckload (53')",
+        "Pallet Count": "24 Pallets",
+        "Unit Count": "500+ Units",
+        "Condition": "Customer Returns",
+        "Source": "Best Buy",
+        "Your Cost Per Piece": "~$30",
+        "Retail Value Per Piece": "$100-$2000",
+        "FOB Location": "TX"
+      },
+      "categorySlug": "electronics",
+      "priceCents": 1500000,
+      "condition": "CUSTOMER_RETURN",
+      "conditionText": "Customer Returns",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 24,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "TX",
+      "delivery": "FOB TX; freight quoted separately. Confirm origin for the allocated load.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/1496d66cdac85aa9c1484b64.jpg",
+        "/images/products/e65f1650078aaf9cf9e2b972.jpg",
+        "/images/products/47415b6c88a7ddafe60e13ee.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-bestbuy-electronics.jpg",
+          "src": "/images/products/1496d66cdac85aa9c1484b64.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-target-electronics-main.jpg",
+          "src": "/images/products/e65f1650078aaf9cf9e2b972.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "sourceUrl": "https://www.liquidation4sale.com/products/truckload-target-gm-warehouse.jpg",
+          "src": "/images/products/47415b6c88a7ddafe60e13ee.jpg",
+          "width": 800,
+          "height": 600
+        }
+      ],
+      "missing": [
+        "Exact unit count",
+        "Measured weight",
+        "Allocation-specific manifest"
+      ],
+      "sourceDetails": {
+        "source": "Best Buy",
+        "advertisedUnits": "24 Pallets / 500+ Units",
+        "estimatedRetailValue": "$75,000+"
+      }
+    },
+    {
+      "supplier": "Orotex",
+      "externalSku": "OROTEX-TL-DRESS-SHIRTS",
+      "slug": "orotex-dress-shirts-truckload",
+      "url": "https://orotexliquidation.com/truckload/mens-dress-shirts/",
+      "title": "Name Brand Men’s Dress Shirts — Full Truckload",
+      "description": "A truckload-equivalent allocation of new men’s dress shirts with retail tags, offered for wholesale distribution, retail resale and export. The source gives 650 pieces per pallet but does not publish a complete load count or the number of pallets. Potential brands named by the supplier include Calvin Klein, Tommy Hilfiger, Ralph Lauren, Kenneth Cole, Michael Kors, DKNY and Van Heusen; their inclusion in an allocation is not guaranteed. Minimum purchase for this offer is one truckload.\n\nPublished load specifications\nMerchandise: Men’s dress shirts\nCondition: Surplus / new; new with tags\nQuantity per pallet: 650 pieces\nLoad type: Full load / truckload equivalent\nMinimum purchase: 1 truckload\nTotal load quantity: Not published\nPallet count: Not published\nShipping origin: Hialeah, Florida (Miami area)\nShipping terms: EXW / Ex Works\nTruckload price: Quote required; no complete-load price published\n\nShipping and ordering details\nEXW (Ex Works), Hialeah, Florida. Freight is not included. Domestic U.S. and international export transport are offered; transport, special handling, duties, customs clearance and destination charges are the purchaser’s responsibility. Confirm terms for the allocation.\n\nAvailability and documentation\nImages are examples and may differ from the stock assigned to an order. Inventory changes quickly; confirm current stock, pallet configuration, exact quantities, pricing, allocation-specific photographs or videos and any available manifest before purchase. No itemized manifest or measured weight is publicly supplied. This listing remains a draft until an administrator enters a confirmed full-truckload selling price.",
+      "specifications": {
+        "Merchandise": "Men’s dress shirts",
+        "Condition": "Surplus / new; new with tags",
+        "Quantity per pallet": "650 pieces",
+        "Load type": "Full load / truckload equivalent",
+        "Minimum purchase": "1 truckload",
+        "Total load quantity": "Not published",
+        "Pallet count": "Not published",
+        "Shipping origin": "Hialeah, Florida (Miami area)",
+        "Shipping terms": "EXW / Ex Works",
+        "Truckload price": "Quote required; no complete-load price published"
+      },
+      "categorySlug": "apparel",
+      "priceCents": 0,
+      "condition": "NEW",
+      "conditionText": "Surplus / new; new with tags",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "Hialeah, Florida",
+      "delivery": "EXW (Ex Works), Hialeah, Florida. Freight is not included. Domestic U.S. and international export transport are offered; transport, special handling, duties, customs clearance and destination charges are the purchaser’s responsibility. Confirm terms for the allocation.",
+      "brand": "",
+      "available": 0,
+      "status": "DRAFT",
+      "images": [
+        "/images/products/bc962101aa204bb72af2e6bf.jpg",
+        "/images/products/ab05bcfa82bccf98963c9fa3.jpg",
+        "/images/products/1f193f4c882acf109b548d81.jpg",
+        "/images/products/8fb6ce9677580655f065d7fa.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2025/05/High-Quality-Dress-Shirts-Truckload-Mens-Warehouse.jpg",
+          "src": "/images/products/bc962101aa204bb72af2e6bf.jpg",
+          "width": 1080,
+          "height": 1080
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2025/05/6-men-warehouse-wholesale-dress-shirts.jpg",
+          "src": "/images/products/ab05bcfa82bccf98963c9fa3.jpg",
+          "width": 600,
+          "height": 1067
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2025/05/3-men-warehouse-wholesale-dress-shirts.jpg",
+          "src": "/images/products/1f193f4c882acf109b548d81.jpg",
+          "width": 600,
+          "height": 1067
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2025/05/7-men-warehouse-wholesale-dress-shirts.jpg",
+          "src": "/images/products/8fb6ce9677580655f065d7fa.jpg",
+          "width": 600,
+          "height": 1067
+        }
+      ],
+      "missing": [
+        "Confirmed truckload price",
+        "Total load quantity",
+        "Pallet count",
+        "Measured weight",
+        "Allocation manifest",
+        "Current allocation availability"
+      ]
+    },
+    {
+      "supplier": "Orotex",
+      "externalSku": "OROTEX-TL-LVS-SPECIAL",
+      "slug": "orotex-jeans-truckload",
+      "url": "https://orotexliquidation.com/clothing/jeans/lvs-mens-jeans-special-edition/",
+      "title": "LVS Special Edition Men’s Jeans — Truckload Allocation",
+      "description": "A special-edition men’s denim assortment offered in pallet and truckload quantities. The supplier describes one model across the assortment with assorted sizes and fits. The page identifies the brand only as LVS or an American denim brand; the exact manufacturer must be confirmed. It lists 500 pairs per pallet and a minimum purchase of one pallet, while the total truckload configuration is not published. Intended resale channels include clothing and denim stores, flea markets, online resale and export, including Latin American and Caribbean markets.\n\nPublished load specifications\nMerchandise: Men’s denim jeans\nCondition: Overstock / brand-new inventory\nQuantity per pallet: 500 pairs\nAssortment: Single model / special edition; assorted sizes and fits\nAvailable formats: Pallets and truckload allocations\nSupplier minimum: 1 pallet; truckload configuration requires confirmation\nTotal truckload quantity: Not published\nPallet count: Not published\nShipping origin: Hialeah, Florida (Miami area)\nShipping terms: EXW / Ex Works\nTruckload price: Quote required\n\nShipping and ordering details\nEXW (Ex Works), Hialeah, Florida. Freight is not included. Domestic U.S. and international export transport are offered; transport, special handling, duties, customs clearance and destination charges are the purchaser’s responsibility. Confirm terms for the allocation.\n\nAvailability and documentation\nImages are examples and may differ from the stock assigned to an order. Inventory changes quickly; confirm current stock, pallet configuration, exact quantities, pricing, allocation-specific photographs or videos and any available manifest before purchase. No itemized manifest or measured weight is publicly supplied. This listing remains a draft until an administrator enters a confirmed full-truckload selling price.",
+      "specifications": {
+        "Merchandise": "Men’s denim jeans",
+        "Condition": "Overstock / brand-new inventory",
+        "Quantity per pallet": "500 pairs",
+        "Assortment": "Single model / special edition; assorted sizes and fits",
+        "Available formats": "Pallets and truckload allocations",
+        "Supplier minimum": "1 pallet; truckload configuration requires confirmation",
+        "Total truckload quantity": "Not published",
+        "Pallet count": "Not published",
+        "Shipping origin": "Hialeah, Florida (Miami area)",
+        "Shipping terms": "EXW / Ex Works",
+        "Truckload price": "Quote required"
+      },
+      "categorySlug": "apparel",
+      "priceCents": 0,
+      "condition": "NEW",
+      "conditionText": "Overstock / brand-new inventory",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "Hialeah, Florida",
+      "delivery": "EXW (Ex Works), Hialeah, Florida. Freight is not included. Domestic U.S. and international export transport are offered; transport, special handling, duties, customs clearance and destination charges are the purchaser’s responsibility. Confirm terms for the allocation.",
+      "brand": "",
+      "available": 0,
+      "status": "DRAFT",
+      "images": [
+        "/images/products/68875a2831f792ad4d5a56df.webp"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/11/Levis-Mens-Jeans-–-Special-Edition-.webp",
+          "src": "/images/products/68875a2831f792ad4d5a56df.webp",
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "missing": [
+        "Confirmed truckload price",
+        "Total load quantity",
+        "Pallet count",
+        "Measured weight",
+        "Allocation manifest",
+        "Current allocation availability"
+      ]
+    },
+    {
+      "supplier": "Orotex",
+      "externalSku": "OROTEX-TL-FAMILY-APPAREL",
+      "slug": "orotex-family-truckload",
+      "url": "https://orotexliquidation.com/clothing/walmart-mixed-family-clothing-lot/",
+      "title": "Mixed Family Clothing — Truckload Allocation",
+      "description": "A mixed adult and children’s apparel program sourced from a major U.S. retail chain. Merchandise is described as new overstock with original retail tags, in assorted sizes, styles, colors, designs and seasonal categories. The supplier offers pallet and truckload quantities, listing approximately 1,000 pieces per pallet. The description quotes $2 per piece and $2,000 for that pallet-size lot; these are reference prices for the 1,000-piece configuration, not a full-truckload price. The minimum is one pallet. The number of pallets and total quantity for a truckload allocation must be confirmed. Suitable resale channels described include family clothing stores, discount outlets, online sellers, flea markets, bin stores and exporters.\n\nPublished load specifications\nMerchandise: Mixed adult and children’s clothing\nCondition: Overstock; new with retail tags\nQuantity per pallet: Approximately 1,000 pieces\nAvailable formats: Pallets and truckload allocations\nSupplier minimum: 1 pallet\nReference price per piece: $2.00 for the advertised pallet-size lot\nReference pallet price: $2,000 for 1,000 pieces; not a truckload quote\nTotal truckload quantity: Not published\nPallet count: Not published\nShipping origin: Hialeah, Florida (Miami area)\nShipping terms: EXW / Ex Works\nTruckload price: Quote required\n\nShipping and ordering details\nEXW (Ex Works), Hialeah, Florida. Freight is not included. Domestic U.S. and international export transport are offered; transport, special handling, duties, customs clearance and destination charges are the purchaser’s responsibility. Confirm terms for the allocation.\n\nAvailability and documentation\nImages are examples and may differ from the stock assigned to an order. Inventory changes quickly; confirm current stock, pallet configuration, exact quantities, pricing, allocation-specific photographs or videos and any available manifest before purchase. No itemized manifest or measured weight is publicly supplied. This listing remains a draft until an administrator enters a confirmed full-truckload selling price.",
+      "specifications": {
+        "Merchandise": "Mixed adult and children’s clothing",
+        "Condition": "Overstock; new with retail tags",
+        "Quantity per pallet": "Approximately 1,000 pieces",
+        "Available formats": "Pallets and truckload allocations",
+        "Supplier minimum": "1 pallet",
+        "Reference price per piece": "$2.00 for the advertised pallet-size lot",
+        "Reference pallet price": "$2,000 for 1,000 pieces; not a truckload quote",
+        "Total truckload quantity": "Not published",
+        "Pallet count": "Not published",
+        "Shipping origin": "Hialeah, Florida (Miami area)",
+        "Shipping terms": "EXW / Ex Works",
+        "Truckload price": "Quote required"
+      },
+      "categorySlug": "apparel",
+      "priceCents": 0,
+      "condition": "NEW",
+      "conditionText": "Overstock; new with retail tags",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "Hialeah, Florida",
+      "delivery": "EXW (Ex Works), Hialeah, Florida. Freight is not included. Domestic U.S. and international export transport are offered; transport, special handling, duties, customs clearance and destination charges are the purchaser’s responsibility. Confirm terms for the allocation.",
+      "brand": "",
+      "available": 0,
+      "status": "DRAFT",
+      "images": [
+        "/images/products/a83022cc1186997113f27ca6.jpg",
+        "/images/products/feb4d938016b0a24c77d9044.webp",
+        "/images/products/74108e688f69a6a7c34ce74c.webp",
+        "/images/products/ad45fe08aec77120cccda14a.webp",
+        "/images/products/944d701b4115a92935c164de.webp",
+        "/images/products/089bf4683ad40f04724c853f.webp",
+        "/images/products/284539a6871dad20ec1c5696.webp",
+        "/images/products/31d355517bed49bd54eda232.webp",
+        "/images/products/37e8f2603a34c5f17ed9cff0.webp",
+        "/images/products/f91ed5da2092736a4f62b251.webp"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/06/Walmart-Mixed-family-apparel.jpg",
+          "src": "/images/products/a83022cc1186997113f27ca6.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/06/6-Walmart-Mixed-Family-Clothing-Lot.webp",
+          "src": "/images/products/feb4d938016b0a24c77d9044.webp",
+          "width": 600,
+          "height": 753
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/06/9-Walmart-Mixed-Family-Clothing-Lot.webp",
+          "src": "/images/products/74108e688f69a6a7c34ce74c.webp",
+          "width": 600,
+          "height": 750
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/06/3-Walmart-Mixed-Family-Clothing-Lot.webp",
+          "src": "/images/products/ad45fe08aec77120cccda14a.webp",
+          "width": 600,
+          "height": 725
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/06/5-Walmart-Mixed-Family-Clothing-Lot.webp",
+          "src": "/images/products/944d701b4115a92935c164de.webp",
+          "width": 600,
+          "height": 480
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/06/2-Walmart-Mixed-Family-Clothing-Lot.webp",
+          "src": "/images/products/089bf4683ad40f04724c853f.webp",
+          "width": 600,
+          "height": 484
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/06/4-Walmart-Mixed-Family-Clothing-Lot.webp",
+          "src": "/images/products/284539a6871dad20ec1c5696.webp",
+          "width": 600,
+          "height": 482
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/06/1-Walmart-Mixed-Family-Clothing-Lot.webp",
+          "src": "/images/products/31d355517bed49bd54eda232.webp",
+          "width": 600,
+          "height": 715
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/06/8-Walmart-Mixed-Family-Clothing-Lot.webp",
+          "src": "/images/products/37e8f2603a34c5f17ed9cff0.webp",
+          "width": 600,
+          "height": 747
+        },
+        {
+          "sourceUrl": "https://orotexliquidation.com/wp-content/uploads/2026/06/7-Walmart-Mixed-Family-Clothing-Lot.webp",
+          "src": "/images/products/f91ed5da2092736a4f62b251.webp",
+          "width": 600,
+          "height": 714
+        }
+      ],
+      "missing": [
+        "Confirmed truckload price",
+        "Total load quantity",
+        "Pallet count",
+        "Measured weight",
+        "Allocation manifest",
+        "Current allocation availability"
+      ]
+    },
+    {
+      "supplier": "Select Liquidation",
+      "externalSku": "SELECT-TL-9774541963540",
+      "slug": "select-whatnot-truckloads",
+      "url": "https://selectliquidation.com/products/whatnot-truckloads",
+      "title": "Whatnot Truckloads",
+      "description": "An Amazon FC and/or LPN program intended for live-auction and Whatnot resale. The listed mix includes small, shippable electronics, general merchandise, cosmetics, health and beauty goods, named-brand clothing and footwear. The advertised load spans approximately 5,000–15,000 items across 24–26 pallets. Item-level condition is not specified beyond the FC/LPN source classification; confirm it for the allocated load.\n\nPublished load specifications\nSource listing: Whatnot Truckloads\nAdvertised quantity/configuration: Each wholesale truckload is made for Whatnot Resellers and contains approximately 5,000-15,000 mixed items over 24-26 Pallets.\nShipping origin: Ohio, Pennsylvania , North Carolina and Kentucky\nOrigin details: Shipped directly from Distribution Centers in Ohio, Pennsylvania , North Carolina and Kentucky\nSupplier condition: Amazon FC and/or Amazon LPN\nSupplier-estimated retail value: $100,000 - $200,000\nListed merchandise price: $18000.00 USD\n\nFulfillment details\nShips from Ohio, Pennsylvania , North Carolina and Kentucky. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.\n\nAvailability and documentation\nThe supplier lists this offer as in stock at capture. Exact allocation quantities, measured weight and an itemized manifest are not publicly supplied. Quantity ranges and estimated retail values are source estimates, not exact counts or guaranteed proceeds. Confirm the actual allocation, current photographs, price and shipping arrangements before ordering.",
+      "specifications": {
+        "Source listing": "Whatnot Truckloads",
+        "Advertised quantity/configuration": "Each wholesale truckload is made for Whatnot Resellers and contains approximately 5,000-15,000 mixed items over 24-26 Pallets.",
+        "Shipping origin": "Ohio, Pennsylvania , North Carolina and Kentucky",
+        "Origin details": "Shipped directly from Distribution Centers in Ohio, Pennsylvania , North Carolina and Kentucky",
+        "Supplier condition": "Amazon FC and/or Amazon LPN",
+        "Supplier-estimated retail value": "$100,000 - $200,000",
+        "Listed merchandise price": "$18000.00 USD"
+      },
+      "categorySlug": "general-merchandise",
+      "priceCents": 1800000,
+      "condition": "MIXED",
+      "conditionText": "Amazon FC and/or Amazon LPN",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "Ohio, Pennsylvania , North Carolina and Kentucky",
+      "delivery": "Ships from Ohio, Pennsylvania , North Carolina and Kentucky. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/2db120bd25c380effe5e42e8.png"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0831/3720/0404/files/Whatnot-truckloads_ab22a127-6a36-4bab-a92b-acb33b2a576a.png?v=1740599069",
+          "src": "/images/products/2db120bd25c380effe5e42e8.png",
+          "width": 500,
+          "height": 500
+        }
+      ],
+      "missing": [
+        "Exact allocation quantity",
+        "Measured weight",
+        "Allocation manifest",
+        "Contractual FOB/EXW terms"
+      ],
+      "sourceDetails": {
+        "source": "Amazon",
+        "originalSku": "",
+        "currency": "USD"
+      }
+    },
+    {
+      "supplier": "Select Liquidation",
+      "externalSku": "SELECT-TL-9091592552724",
+      "slug": "select-mixed-grocery",
+      "url": "https://selectliquidation.com/products/mixed-grocery",
+      "title": "Mixed Grocery Truckload",
+      "description": "A supermarket-sourced mix of shelf-pull grocery merchandise in 24–48 pallets per truckload. Examples include cereal, rice, coffee, granola and protein bars, snacks, beverages, canned goods and other non-perishable foods. Brand examples listed include Nabisco, Nestle, Pepsi, Mars, Ferrero, Kellogg’s and Powerade; no particular brand mix is guaranteed. The source describes both in-date and mixed-date inventory, so this is not a guarantee that every item has the same date status. Item-level dates and the actual assortment must be confirmed.\n\nPublished load specifications\nSource listing: Mixed Grocery\nAdvertised quantity/configuration: Each grocery truckload contains 24-48 pallets.\nShipping origin: Georgia, New Jersey Texas, and North Carolina\nOrigin details: Shipped directly from Distribution Centers in Georgia, New Jersey Texas, and North Carolina\nSupplier condition: Shelf Pulls, In Date, Mixed Date\nSupplier-estimated retail value: $100,000\nListed merchandise price: $16500.00 USD\n\nFulfillment details\nShips from Georgia, New Jersey Texas, and North Carolina. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.\n\nAvailability and documentation\nThe supplier lists this offer as in stock at capture. Exact allocation quantities, measured weight and an itemized manifest are not publicly supplied. Quantity ranges and estimated retail values are source estimates, not exact counts or guaranteed proceeds. Confirm the actual allocation, current photographs, price and shipping arrangements before ordering.",
+      "specifications": {
+        "Source listing": "Mixed Grocery",
+        "Advertised quantity/configuration": "Each grocery truckload contains 24-48 pallets.",
+        "Shipping origin": "Georgia, New Jersey Texas, and North Carolina",
+        "Origin details": "Shipped directly from Distribution Centers in Georgia, New Jersey Texas, and North Carolina",
+        "Supplier condition": "Shelf Pulls, In Date, Mixed Date",
+        "Supplier-estimated retail value": "$100,000",
+        "Listed merchandise price": "$16500.00 USD"
+      },
+      "categorySlug": "grocery-beverages",
+      "priceCents": 1650000,
+      "condition": "SHELF_PULL",
+      "conditionText": "Shelf Pulls, In Date, Mixed Date",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "Georgia, New Jersey Texas, and North Carolina",
+      "delivery": "Ships from Georgia, New Jersey Texas, and North Carolina. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/a38134eba0f13ad04b08f342.jpg",
+        "/images/products/a8cb7a57180100dc4a507c90.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0831/3720/0404/files/grocery-pallets-186345.jpg?v=1717780449",
+          "src": "/images/products/a38134eba0f13ad04b08f342.jpg",
+          "width": 1890,
+          "height": 1890
+        },
+        {
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0831/3720/0404/files/food-pallets-352146.jpg?v=1717780449",
+          "src": "/images/products/a8cb7a57180100dc4a507c90.jpg",
+          "width": 1890,
+          "height": 1890
+        }
+      ],
+      "missing": [
+        "Exact allocation quantity",
+        "Measured weight",
+        "Allocation manifest",
+        "Contractual FOB/EXW terms"
+      ],
+      "sourceDetails": {
+        "source": "Select Liquidation",
+        "originalSku": "",
+        "currency": "USD"
+      }
+    },
+    {
+      "supplier": "Select Liquidation",
+      "externalSku": "SELECT-TL-8844501549332",
+      "slug": "select-walmart-bicycles",
+      "url": "https://selectliquidation.com/products/walmart-bicycles",
+      "title": "Walmart Bicycles Truckload",
+      "description": "A Walmart-origin bicycle return program offered in palletized and floor-loaded configurations. Named examples include Mongoose, Schwinn, Huffy, Roadmaster, Disney, Hello Kitty, Razor and Dynacraft, without a guaranteed allocation of any brand. The source headline estimates 350 bikes, while its narrative gives an average near 300 and a possible shipping capacity up to 450. These are different source estimates rather than an exact count. Confirm the assigned quantity, packaging and item condition. Resale channels mentioned include online sellers, auctions, flea markets and swap meets.\n\nPublished load specifications\nSource listing: Walmart Bicycles\nAdvertised quantity/configuration: Each bicycle truckload contains approximately 350 bikes.\nShipping origin: New York, California, Texas, South Carolina\nOrigin details: New York, California, Texas, South Carolina\nSupplier condition: Returns\nSupplier-estimated retail value: $40,000\nListed merchandise price: $10800.00 USD\n\nFulfillment details\nShips from New York, California, Texas, South Carolina. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.\n\nAvailability and documentation\nThe supplier lists this offer as in stock at capture. Exact allocation quantities, measured weight and an itemized manifest are not publicly supplied. Quantity ranges and estimated retail values are source estimates, not exact counts or guaranteed proceeds. Confirm the actual allocation, current photographs, price and shipping arrangements before ordering.",
+      "specifications": {
+        "Source listing": "Walmart Bicycles",
+        "Advertised quantity/configuration": "Each bicycle truckload contains approximately 350 bikes.",
+        "Shipping origin": "New York, California, Texas, South Carolina",
+        "Origin details": "New York, California, Texas, South Carolina",
+        "Supplier condition": "Returns",
+        "Supplier-estimated retail value": "$40,000",
+        "Listed merchandise price": "$10800.00 USD"
+      },
+      "categorySlug": "sports-outdoors",
+      "priceCents": 1080000,
+      "condition": "CUSTOMER_RETURN",
+      "conditionText": "Returns",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "New York, California, Texas, South Carolina",
+      "delivery": "Ships from New York, California, Texas, South Carolina. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/8d668c42c689703c6b782a14.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0831/3720/0404/files/bike-liquidation-pallets.jpg?v=1699647045",
+          "src": "/images/products/8d668c42c689703c6b782a14.jpg",
+          "width": 1890,
+          "height": 1890
+        }
+      ],
+      "missing": [
+        "Exact allocation quantity",
+        "Measured weight",
+        "Allocation manifest",
+        "Contractual FOB/EXW terms"
+      ],
+      "sourceDetails": {
+        "source": "Walmart",
+        "originalSku": "",
+        "currency": "USD"
+      }
+    },
+    {
+      "supplier": "Select Liquidation",
+      "externalSku": "SELECT-TL-8842201628948",
+      "slug": "select-wayfair-furniture",
+      "url": "https://selectliquidation.com/products/wayfair-furniture",
+      "title": "Wayfair Bulk Truckload",
+      "description": "A Wayfair-origin bulk furniture assortment of returns, overstock, closeouts and liquidation stock. The published configuration is approximately 200–300 items across 24 pallet spaces; pallet spaces should not be read as a confirmed count of physical pallets. Examples span living-room, office, baby/nursery, dining-room and bedroom furniture, sofas, bedroom sets, outdoor/patio products, rugs, headboards, storage, accessories and home decor. Product mix and condition vary with the allocation.\n\nPublished load specifications\nSource listing: Wayfair Bulk\nAdvertised quantity/configuration: Each truckload contains approximately 200-300 mixed items over 24 pallet spaces\nShipping origin: New York, Tennessee, Kansas and New Mexico\nOrigin details: Shipped directly from Wayfair Distribution Centers in New York, Tennessee, Kansas and New Mexico\nSupplier condition: Returns and Overstock\nSupplier-estimated retail value: $70,000-$90,000\nListed merchandise price: $8500.00 USD\n\nFulfillment details\nShips from New York, Tennessee, Kansas and New Mexico. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.\n\nAvailability and documentation\nThe supplier lists this offer as in stock at capture. Exact allocation quantities, measured weight and an itemized manifest are not publicly supplied. Quantity ranges and estimated retail values are source estimates, not exact counts or guaranteed proceeds. Confirm the actual allocation, current photographs, price and shipping arrangements before ordering.",
+      "specifications": {
+        "Source listing": "Wayfair Bulk",
+        "Advertised quantity/configuration": "Each truckload contains approximately 200-300 mixed items over 24 pallet spaces",
+        "Shipping origin": "New York, Tennessee, Kansas and New Mexico",
+        "Origin details": "Shipped directly from Wayfair Distribution Centers in New York, Tennessee, Kansas and New Mexico",
+        "Supplier condition": "Returns and Overstock",
+        "Supplier-estimated retail value": "$70,000-$90,000",
+        "Listed merchandise price": "$8500.00 USD"
+      },
+      "categorySlug": "furniture",
+      "priceCents": 850000,
+      "condition": "MIXED",
+      "conditionText": "Returns and Overstock",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "New York, Tennessee, Kansas and New Mexico",
+      "delivery": "Ships from New York, Tennessee, Kansas and New Mexico. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/7d2b69c858697b4af486730b.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0831/3720/0404/files/wayfair-truckload-liquidations.jpg?v=1699467150",
+          "src": "/images/products/7d2b69c858697b4af486730b.jpg",
+          "width": 1890,
+          "height": 1890
+        }
+      ],
+      "missing": [
+        "Exact allocation quantity",
+        "Measured weight",
+        "Allocation manifest",
+        "Contractual FOB/EXW terms"
+      ],
+      "sourceDetails": {
+        "source": "Wayfair",
+        "originalSku": "",
+        "currency": "USD"
+      }
+    },
+    {
+      "supplier": "Select Liquidation",
+      "externalSku": "SELECT-TL-8816802726164",
+      "slug": "select-wen-tools",
+      "url": "https://selectliquidation.com/products/wen-tools",
+      "title": "WEN Tools Truckload",
+      "description": "A WEN distribution-channel truckload advertised as approximately 800–1,200 tools on 24 pallets. It combines new merchandise with some returns. The published assortment examples include power and hand tools, generators, lawn and garden equipment, saws, drills, shop vacuums, tape measures, door hardware, stud finders, table saws, string trimmers and hedge trimmers. The supplier describes export availability and resale through retail, auctions, discount outlets, flea markets, online channels, nonprofit stores and thrift shops.\n\nPublished load specifications\nSource listing: WEN Tools\nAdvertised quantity/configuration: Each truckload contains approximately 800-1200 mixed tools over 24 Pallets\nShipping origin: Ohio, Indiana and Iowa\nOrigin details: Shipped directly from the WEN Distribution Centers in Ohio, Indiana and Iowa\nSupplier condition: Brand New and some Returns\nSupplier-estimated retail value: $80,000-$150,000\nListed merchandise price: $22500.00 USD\n\nFulfillment details\nShips from Ohio, Indiana and Iowa. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.\n\nAvailability and documentation\nThe supplier lists this offer as in stock at capture. Exact allocation quantities, measured weight and an itemized manifest are not publicly supplied. Quantity ranges and estimated retail values are source estimates, not exact counts or guaranteed proceeds. Confirm the actual allocation, current photographs, price and shipping arrangements before ordering.",
+      "specifications": {
+        "Source listing": "WEN Tools",
+        "Advertised quantity/configuration": "Each truckload contains approximately 800-1200 mixed tools over 24 Pallets",
+        "Shipping origin": "Ohio, Indiana and Iowa",
+        "Origin details": "Shipped directly from the WEN Distribution Centers in Ohio, Indiana and Iowa",
+        "Supplier condition": "Brand New and some Returns",
+        "Supplier-estimated retail value": "$80,000-$150,000",
+        "Listed merchandise price": "$22500.00 USD"
+      },
+      "categorySlug": "tools-hardware",
+      "priceCents": 2250000,
+      "condition": "MIXED",
+      "conditionText": "Brand New and some Returns",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 24,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "Ohio, Indiana and Iowa",
+      "delivery": "Ships from Ohio, Indiana and Iowa. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.",
+      "brand": "WEN",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/d92820509e97c11f0ff6d468.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0831/3720/0404/files/wen-tool-liquidation-pallets.jpg?v=1698618343",
+          "src": "/images/products/d92820509e97c11f0ff6d468.jpg",
+          "width": 1890,
+          "height": 1890
+        }
+      ],
+      "missing": [
+        "Exact allocation quantity",
+        "Measured weight",
+        "Allocation manifest",
+        "Contractual FOB/EXW terms"
+      ],
+      "sourceDetails": {
+        "source": "Select Liquidation",
+        "originalSku": "",
+        "currency": "USD"
+      }
+    },
+    {
+      "supplier": "Select Liquidation",
+      "externalSku": "SELECT-TL-8842231218452",
+      "slug": "select-baby-merchandise",
+      "url": "https://selectliquidation.com/products/baby-merchandise",
+      "title": "Mixed Baby Products Truckload",
+      "description": "An Amazon-origin baby-merchandise return program with approximately 600 mixed items. The summary gives 24–26 pallets, while the narrative describes 24 pallets; confirm the actual allocation before arranging transport. Named brand examples include Graco and BabyNova, alongside other car-seat and stroller manufacturers. The listed assortment may contain strollers, car seats, baby toys, nursery decor, feeding accessories and related baby products. Retail, bin-store, online and flea-market resale channels are mentioned; item suitability and condition must be checked for the specific goods.\n\nPublished load specifications\nSource listing: Mixed Baby Products\nAdvertised quantity/configuration: Each truckload contains approximately 600 mixed items over 24-26 Pallets\nShipping origin: Ohio and Arkansas\nOrigin details: Shipped directly from Amazon Distribution Centers in Ohio and Arkansas\nSupplier condition: Returns\nSupplier-estimated retail value: $60,000\nListed merchandise price: $16000.00 USD\n\nFulfillment details\nShips from Ohio and Arkansas. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.\n\nAvailability and documentation\nThe supplier lists this offer as in stock at capture. Exact allocation quantities, measured weight and an itemized manifest are not publicly supplied. Quantity ranges and estimated retail values are source estimates, not exact counts or guaranteed proceeds. Confirm the actual allocation, current photographs, price and shipping arrangements before ordering.",
+      "specifications": {
+        "Source listing": "Mixed Baby Products",
+        "Advertised quantity/configuration": "Each truckload contains approximately 600 mixed items over 24-26 Pallets",
+        "Shipping origin": "Ohio and Arkansas",
+        "Origin details": "Shipped directly from Amazon Distribution Centers in Ohio and Arkansas",
+        "Supplier condition": "Returns",
+        "Supplier-estimated retail value": "$60,000",
+        "Listed merchandise price": "$16000.00 USD"
+      },
+      "categorySlug": "toys-baby",
+      "priceCents": 1600000,
+      "condition": "CUSTOMER_RETURN",
+      "conditionText": "Returns",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "Ohio and Arkansas",
+      "delivery": "Ships from Ohio and Arkansas. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/8e877606361abf4d72b4b3fa.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0831/3720/0404/files/baby-merchandise-truckload-liquidations.jpg?v=1699468784",
+          "src": "/images/products/8e877606361abf4d72b4b3fa.jpg",
+          "width": 1890,
+          "height": 1890
+        }
+      ],
+      "missing": [
+        "Exact allocation quantity",
+        "Measured weight",
+        "Allocation manifest",
+        "Contractual FOB/EXW terms"
+      ],
+      "sourceDetails": {
+        "source": "Amazon",
+        "originalSku": "",
+        "currency": "USD"
+      }
+    },
+    {
+      "supplier": "Select Liquidation",
+      "externalSku": "SELECT-TL-8816794730772",
+      "slug": "select-kohls-apparel",
+      "url": "https://selectliquidation.com/products/kohls-apparel",
+      "title": "Kohl's Apparel Truckload",
+      "description": "A Kohl’s-origin apparel assortment supplied in case-packed pallets. The advertised allocation varies from approximately 10,000 to 20,000 pieces across 24–36 pallets. Categories include casual and formal wear, sportswear, activewear, children’s clothing and footwear. Examples include dresses, shirts, trousers, jackets, children’s outfits and Nike merchandise, without guaranteeing a particular brand allocation. The summary describes returns and overstock; the narrative additionally mentions clean returns and shelf pulls, so individual condition and packaging should be confirmed.\n\nPublished load specifications\nSource listing: Kohl's Apparel\nAdvertised quantity/configuration: Each Kohl's truckload contains approximately 10,000-20,000 items over 24-36 Pallets. (varies by truckload)\nShipping origin: Maryland and Georgia\nOrigin details: Shipped directly from the Kohl's Distribution Centers in Maryland and Georgia\nSupplier condition: Returns and Overstock\nSupplier-estimated retail value: $100,000-$200,000\nListed merchandise price: $16500.00 USD\n\nFulfillment details\nShips from Maryland and Georgia. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.\n\nAvailability and documentation\nThe supplier lists this offer as in stock at capture. Exact allocation quantities, measured weight and an itemized manifest are not publicly supplied. Quantity ranges and estimated retail values are source estimates, not exact counts or guaranteed proceeds. Confirm the actual allocation, current photographs, price and shipping arrangements before ordering.",
+      "specifications": {
+        "Source listing": "Kohl's Apparel",
+        "Advertised quantity/configuration": "Each Kohl's truckload contains approximately 10,000-20,000 items over 24-36 Pallets. (varies by truckload)",
+        "Shipping origin": "Maryland and Georgia",
+        "Origin details": "Shipped directly from the Kohl's Distribution Centers in Maryland and Georgia",
+        "Supplier condition": "Returns and Overstock",
+        "Supplier-estimated retail value": "$100,000-$200,000",
+        "Listed merchandise price": "$16500.00 USD"
+      },
+      "categorySlug": "apparel",
+      "priceCents": 1650000,
+      "condition": "MIXED",
+      "conditionText": "Returns and Overstock",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "Maryland and Georgia",
+      "delivery": "Ships from Maryland and Georgia. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/a8db8323172bd96d63e2a419.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0831/3720/0404/files/kohl_s-apparel-liquidation-pallets.jpg?v=1698618226",
+          "src": "/images/products/a8db8323172bd96d63e2a419.jpg",
+          "width": 1890,
+          "height": 1890
+        }
+      ],
+      "missing": [
+        "Exact allocation quantity",
+        "Measured weight",
+        "Allocation manifest",
+        "Contractual FOB/EXW terms"
+      ],
+      "sourceDetails": {
+        "source": "Kohl's",
+        "originalSku": "",
+        "currency": "USD"
+      }
+    },
+    {
+      "supplier": "Select Liquidation",
+      "externalSku": "SELECT-TL-8785399808276",
+      "slug": "select-walmart-appliances",
+      "url": "https://selectliquidation.com/products/walmart-appliances",
+      "title": "Walmart Appliances Truckload",
+      "description": "A Walmart-origin appliance program advertised as approximately 900 mixed items across 24–26 pallets, with pallet heights around six to seven feet. The summary describes new and box-damaged merchandise, but the narrative also mentions shelf pulls and returns. Confirm the condition of the actual allocation rather than treating every appliance as new. Product examples include refrigerators, microwaves, ovens, washing machines, dryers, toasters, blenders, coffee makers, air conditioners, heaters and some electronics or technology accessories.\n\nPublished load specifications\nSource listing: Walmart Appliances\nAdvertised quantity/configuration: Each appliance truckload contains approximately 900 mixed items over 24-26 Pallets\nShipping origin: Florida, South Dakota, Nebraska and Maine\nOrigin details: Shipped directly from Walmart Distribution Centers in Florida, South Dakota, Nebraska and Maine\nSupplier condition: Brand New and Box Damage\nSupplier-estimated retail value: $55,000-$70,000\nListed merchandise price: $11800.00 USD\n\nFulfillment details\nShips from Florida, South Dakota, Nebraska and Maine. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.\n\nAvailability and documentation\nThe supplier lists this offer as in stock at capture. Exact allocation quantities, measured weight and an itemized manifest are not publicly supplied. Quantity ranges and estimated retail values are source estimates, not exact counts or guaranteed proceeds. Confirm the actual allocation, current photographs, price and shipping arrangements before ordering.",
+      "specifications": {
+        "Source listing": "Walmart Appliances",
+        "Advertised quantity/configuration": "Each appliance truckload contains approximately 900 mixed items over 24-26 Pallets",
+        "Shipping origin": "Florida, South Dakota, Nebraska and Maine",
+        "Origin details": "Shipped directly from Walmart Distribution Centers in Florida, South Dakota, Nebraska and Maine",
+        "Supplier condition": "Brand New and Box Damage",
+        "Supplier-estimated retail value": "$55,000-$70,000",
+        "Listed merchandise price": "$11800.00 USD"
+      },
+      "categorySlug": "appliances",
+      "priceCents": 1180000,
+      "condition": "MIXED",
+      "conditionText": "Brand New and Box Damage",
+      "lotSize": "TRUCKLOAD",
+      "palletCount": 0,
+      "units": 0,
+      "weightLbs": 0,
+      "shipsFrom": "Florida, South Dakota, Nebraska and Maine",
+      "delivery": "Ships from Florida, South Dakota, Nebraska and Maine. Confirm the assigned distribution center and freight arrangements before purchase. The product description identifies origins but does not state contractual FOB or EXW terms.",
+      "brand": "",
+      "available": 1,
+      "status": "ACTIVE",
+      "images": [
+        "/images/products/a7d9f0c91344db42002d7a87.jpg"
+      ],
+      "imageSources": [
+        {
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0831/3720/0404/files/walmart-appliance-liquidation-truckload.jpg?v=1698406901",
+          "src": "/images/products/a7d9f0c91344db42002d7a87.jpg",
+          "width": 1890,
+          "height": 1890
+        }
+      ],
+      "missing": [
+        "Exact allocation quantity",
+        "Measured weight",
+        "Allocation manifest",
+        "Contractual FOB/EXW terms"
+      ],
+      "sourceDetails": {
+        "source": "Walmart",
+        "originalSku": "",
+        "currency": "USD"
+      }
+    }
+  ]
+}

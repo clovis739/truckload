@@ -2,6 +2,21 @@ import type { Dictionary } from "./config";
 
 /** Spanish for the cart, checkout, warehouse-visit checkout and their messages (draft — please review). */
 export const ES_CHECKOUT: Dictionary = {
+  "Payment instructions": "Instrucciones de pago",
+  "your selected payment method": "el método de pago seleccionado",
+  "After you place your order, we will email you instructions for paying with {method}. Use your order number as the payment reference.": "Después de realizar tu pedido, te enviaremos por correo las instrucciones para pagar con {method}. Usa tu número de pedido como referencia del pago.",
+  "Your order will ship after our team confirms that payment has been received. We will send your shipping and tracking details when your order is dispatched.": "Tu pedido se enviará después de que nuestro equipo confirme la recepción del pago. Te enviaremos los detalles del envío y seguimiento cuando se despache tu pedido.",
+  "Footer": "Pie de página",
+  "Order on WhatsApp": "Pedir por WhatsApp",
+  "Prefer to order on WhatsApp?": "¿Prefieres pedir por WhatsApp?",
+  "Skip the form and send your order details directly to our team.": "Omite el formulario y envía los detalles de tu pedido directamente a nuestro equipo.",
+  "Place your order on WhatsApp": "Haz tu pedido por WhatsApp",
+  "Order on the site": "Pedir en el sitio web",
+  "Sign in to review your cart and complete checkout.": "Inicia sesión para revisar tu carrito y finalizar la compra.",
+  "Sign in to continue": "Inicia sesión para continuar",
+  "We send payment instructions after you order and confirm payment before shipping.": "Enviamos las instrucciones de pago después del pedido y confirmamos el pago antes del envío.",
+  "Prefer to skip the forms? Use the WhatsApp ordering button to contact our team directly.": "¿Prefieres omitir los formularios? Usa el botón de WhatsApp para contactar directamente con nuestro equipo.",
+  "No freight charge. Our team will confirm collection details directly; bring a suitable truck or trailer.": "Sin cargo de transporte. Nuestro equipo confirmará los detalles de la recogida; trae un camión o remolque adecuado.",
   "Order already placed": "Ya tienes un pedido",
   "You already have an order. You can place another only after it is cancelled or deleted.": "Ya tienes un pedido. Puedes realizar otro solo cuando el anterior se haya cancelado o eliminado.",
   "View order {number}": "Ver pedido {number}",

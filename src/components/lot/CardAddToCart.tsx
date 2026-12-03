@@ -16,7 +16,7 @@ function Button({ added, title }: { added: boolean; title: string }) {
       disabled={pending}
       aria-label={added ? t("Added {title} to cart", { title }) : t("Add {title} to cart", { title })}
       className={`inline-flex h-10 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold transition-colors disabled:cursor-wait ${
-        added ? "bg-moss text-white" : "bg-ink text-white hover:bg-signal"
+        added ? "bg-moss text-white" : "bg-navy text-white hover:bg-signal"
       }`}
     >
       {pending ? (

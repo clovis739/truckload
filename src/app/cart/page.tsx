@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { getShopper } from "@/lib/guest";
 import { getCart } from "@/lib/cart";
 import { updateCartItem } from "@/app/actions/cart";
 import { applyPromo, removePromo } from "@/app/actions/promo";
@@ -10,15 +10,20 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 import { privateMetadataT } from "@/lib/seo";
 import { getI18n } from "@/i18n/server";
 import { translateMessage } from "@/i18n/config";
+import { getSetting } from "@/lib/settings";
+import { requestSiteUrl } from "@/lib/site-url";
+import { whatsappOrderHref } from "@/lib/whatsapp-order";
+import { WhatsAppOrder } from "@/components/checkout/WhatsAppOrder";
 
 export const generateMetadata = () => privateMetadataT("Cart");
 
 export default async function CartPage() {
-  const user = await requireUser("/cart");
-  const { t, lh } = await getI18n();
-  const cart = await getCart(user.id);
+  // Guests have a cart too (no account needed); a visitor who hasn't added anything sees the empty cart.
+  const shopper = await getShopper();
+  const { t, lh, locale } = await getI18n();
+  const [cart, business, siteUrl] = await Promise.all([shopper ? getCart(shopper.user.id) : null, getSetting("business"), requestSiteUrl()]);
 
-  if (cart.items.length === 0) {
+  if (!cart || cart.items.length === 0) {
     return (
       <div className="container-pp grid place-items-center py-16 sm:py-24 text-center">
         <h1 className="font-display text-3xl font-bold">{t("Your cart is empty")}</h1>
@@ -39,11 +44,12 @@ export default async function CartPage() {
   return (
     <div className="container-pp py-10">
       <h1 className="mb-6 font-display text-3xl font-bold">{t("Cart")}</h1>
+      <WhatsAppOrder href={whatsappOrderHref(business.whatsapp, cart.items.map(item => ({ title: item.lot.title, slug: item.lot.slug, quantity: item.quantity, unitCents: item.unitCents })), siteUrl, locale)} />
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-6">
           {[...bySeller.entries()].map(([seller, items]) => (
             <div key={seller} className="card overflow-hidden">
-              <div className="bg-sand/50 px-4 py-3 text-sm font-semibold sm:px-5">{t("Ships from our warehouse in {place}", { place: seller })}</div>
+              <div className="bg-sand/50 px-4 py-3 text-sm font-semibold sm:px-5">{t("Ships from {place}", { place: seller })}</div>
               <ul >
                 {items.map((i) => (
                   <li key={i.id} className="flex gap-3 p-4 sm:gap-4 sm:p-5">
@@ -95,7 +101,7 @@ export default async function CartPage() {
             <div className="flex justify-between gap-3"><dt>{cart.freightOpts.toZip ? t("Est. freight to {zip}", { zip: cart.freightOpts.toZip }) : t("Est. freight")}</dt><dd className="font-semibold">{cart.shippingCents ? money(cart.shippingCents) : t("Free")}</dd></div>
             <div className="flex justify-between pt-2 text-base"><dt className="font-semibold">{t("Total")}</dt><dd className="font-display font-bold">{money(cart.totalCents)}</dd></div>
           </dl>
-          <p className="rounded-lg bg-sand p-3 text-xs">{t("Shipping is $100 per order. Warehouse pickup is free.")}</p>
+          <p className="rounded-lg bg-sand p-3 text-xs">{t("Shipping is $100 per order.")}</p>
           {cart.referralApplied && (
             <p className="rounded-lg bg-moss/10 p-3 text-xs text-moss">{t(cart.referralApplied.code === "REFERRAL-WELCOME" ? "Your $100 referral welcome discount is applied. Using a promo code instead saves the referral discount for a later order." : "Your $100 referral reward is applied. Using a promo code instead saves the referral discount for a later order.")}</p>
           )}

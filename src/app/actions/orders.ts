@@ -21,6 +21,8 @@ import { getT } from "@/i18n/server";
 import { translateMessage } from "@/i18n/config";
 import { Prisma } from "@prisma/client";
 import { guardOrderPlacement } from "@/lib/order-placement";
+import { createGuestRecord, getGuestUser, getShopper, isPlaceholderEmail } from "@/lib/guest";
+import { orderPath, validOrderKey } from "@/lib/order-access";
 
 const checkoutSchema = z.object({
   shipName: z.string().trim().min(2, "Enter a receiving name"),
@@ -40,6 +42,29 @@ const checkoutSchema = z.object({
   terms: z.literal("on", { errorMap: () => ({ message: "Please accept the purchase terms to place your order" }) }),
 });
 
+/**
+ * Guest checkout: which customer record the order is filed under.
+ * - The email is new: this browser's guest record takes it (order emails then reach the shopper).
+ * - A customer already has that email (an account or an earlier guest order): the order is filed under them.
+ * - This guest record already ordered with a different email: a fresh guest record is made for the new one.
+ */
+async function guestCustomerId(guest: { id: string; email: string }, email: string, name: string, phone?: string) {
+  const existing = await db.user.findUnique({ where: { email }, select: { id: true } });
+  if (existing) return existing.id;
+  try {
+    if (isPlaceholderEmail(guest.email)) {
+      await db.user.update({ where: { id: guest.id }, data: { email, name, phone: phone || null } });
+      return guest.id;
+    }
+    return (await createGuestRecord({ email, name, phone })).id;
+  } catch {
+    // Someone took the email in the meantime: file the order under them.
+    const again = await db.user.findUnique({ where: { email }, select: { id: true } });
+    if (again) return again.id;
+    throw new Error("Could not place order");
+  }
+}
+
 function orderNumber() {
   return `PP-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 1296).toString(36).toUpperCase().padStart(2, "0")}`;
 }
@@ -55,10 +80,12 @@ export async function placeOrder(state: FormState, formData: FormData): Promise<
 }
 
 async function placeOrderInner(_: FormState, formData: FormData): Promise<FormState> {
-  const session = await getSession();
-  if (!session) redirect("/login?next=/checkout");
+  // No account needed: a guest's cart lives on their guest record (src/lib/guest.ts).
+  const shopper = await getShopper();
+  if (!shopper) return { error: "Your cart is empty" };
+  const cartOwnerId = shopper.user.id;
 
-  const rl = rateLimit(`checkout:${session.userId}`, LIMITS.checkout.max, LIMITS.checkout.windowMs);
+  const rl = rateLimit(`checkout:${cartOwnerId}`, LIMITS.checkout.max, LIMITS.checkout.windowMs);
   if (!rl.ok) return { error: rl.message };
   const parsed = checkoutSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
@@ -78,8 +105,20 @@ async function placeOrderInner(_: FormState, formData: FormData): Promise<FormSt
     if (v) extras.push(`[${cf.label}: ${v}]`);
   }
 
+  let customerId = cartOwnerId;
+  if (shopper.isGuest) {
+    const email = z.string().trim().toLowerCase().email().max(200).safeParse(formData.get("email"));
+    if (!email.success) return { error: "Enter a valid email" };
+    try {
+      customerId = await guestCustomerId(shopper.user, email.data, ship.shipName, phone);
+    } catch {
+      return { error: "Could not place order" };
+    }
+  }
+
   if (ship.paymentMethod === "NET30") {
-    const u = await db.user.findUnique({ where: { id: session.userId }, select: { certStatus: true } });
+    if (shopper.isGuest) return { error: "Net 30 terms need an approved resale certificate. Add one under Account → Business verification." };
+    const u = await db.user.findUnique({ where: { id: customerId }, select: { certStatus: true } });
     if (u?.certStatus !== "APPROVED") return { error: "Net 30 terms need an approved resale certificate. Add one under Account → Business verification." };
   }
   const store = await cookies();
@@ -88,8 +127,8 @@ async function placeOrderInner(_: FormState, formData: FormData): Promise<FormSt
   let orderId: string;
   try {
     orderId = await db.$transaction(async (tx) => {
-      await guardOrderPlacement(tx, session.userId);
-      const rows = await tx.cartItem.findMany({ where: { userId: session.userId }, include: { lot: true } });
+      await guardOrderPlacement(tx, customerId);
+      const rows = await tx.cartItem.findMany({ where: { userId: cartOwnerId }, include: { lot: true } });
       if (rows.length === 0) throw new Error("Your cart is empty");
 
       const items = rows.map((i) => {
@@ -120,9 +159,9 @@ async function placeOrderInner(_: FormState, formData: FormData): Promise<FormSt
       );
 
       const sellers = await tx.seller.findMany({ where: { id: { in: [...new Set(items.map((i) => i.lot.sellerId))] } } });
-      // Warehouse pickup is by appointment only. It can be chosen at checkout only while the store's pickup setting is on.
-      if (deliveryMethod === "PICKUP" && sellers.some((s) => !s.pickup)) {
-        throw new Error("Warehouse pickup is by appointment only. Choose delivery, or contact us to request a pickup appointment before you order.");
+      // There is no warehouse pickup: every order ships to the buyer.
+      if (deliveryMethod === "PICKUP") {
+        throw new Error("Pickup isn't available. Choose delivery to your address.");
       }
       for (const s of sellers) {
         const spent = items.filter((i) => i.lot.sellerId === s.id).reduce((a, i) => a + i.unitCents * i.quantity, 0);
@@ -132,7 +171,7 @@ async function placeOrderInner(_: FormState, formData: FormData): Promise<FormSt
       let discountCents = 0;
       let appliedCode: string | null = null;
       if (promoCode) {
-        const r = await evaluatePromo(promoCode, session.userId, items.map((i) => ({ sellerId: i.lot.sellerId, priceCents: i.unitCents, quantity: i.quantity })));
+        const r = await evaluatePromo(promoCode, customerId, items.map((i) => ({ sellerId: i.lot.sellerId, priceCents: i.unitCents, quantity: i.quantity })));
         if (r.ok) {
           discountCents = r.discountCents;
           appliedCode = r.code;
@@ -140,20 +179,20 @@ async function placeOrderInner(_: FormState, formData: FormData): Promise<FormSt
         }
       }
       // "Give $100, get $100": applied automatically when no promo code is used (see src/lib/referrals.ts).
-      if (!appliedCode) {
-        const ref = await referralDiscount(session.userId, subtotalCents, tx);
+      // (Not for guests: a guest order may be filed under an existing customer's email.)
+      if (!appliedCode && !shopper.isGuest) {
+        const ref = await referralDiscount(customerId, subtotalCents, tx);
         if (ref.discount) {
           discountCents = ref.discount.cents;
           appliedCode = ref.discount.code;
         }
       }
 
-      // TODO(payments): for CARD, create a Stripe PaymentIntent here and only confirm the order on webhook success.
       const order = await tx.order.create({
         data: {
           number: orderNumber(),
-          userId: session.userId,
-          status: ship.paymentMethod === "CARD" ? "CONFIRMED" : "PENDING",
+          userId: customerId,
+          status: "PENDING",
           subtotalCents,
           discountCents,
           promoCode: appliedCode,
@@ -184,27 +223,33 @@ async function placeOrderInner(_: FormState, formData: FormData): Promise<FormSt
           data: { available: remaining, status: remaining <= 0 ? "SOLD_OUT" : i.lot.status },
         });
       }
-      await tx.cartItem.deleteMany({ where: { userId: session.userId } });
+      await tx.cartItem.deleteMany({ where: { userId: cartOwnerId } });
       return order.id;
     }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted });
   } catch (e) {
     return { error: e instanceof Error ? e.message : "Could not place order" };
   }
 
-  await rememberRequestLocale(session.userId);
+  await rememberRequestLocale(customerId);
   await notifyCreatedOrder(orderId);
 
   store.delete(PROMO_COOKIE);
   revalidatePath("/", "layout");
-  redirect(`/orders/${orderId}?placed=1`);
+  // Guests open their order with its private link (also sent in the confirmation email).
+  redirect(shopper.isGuest ? orderPath(orderId, "&placed=1") : `/orders/${orderId}?placed=1`);
 }
 
+/** The buyer, a guest with the order's private link (?k=), or the guest browser that placed it may cancel. */
 export async function cancelOrder(formData: FormData) {
-  const session = await getSession();
-  if (!session) redirect("/login?next=/orders");
   const id = String(formData.get("orderId"));
-  const order = await db.order.findFirst({ where: { id, userId: session.userId }, include: { items: { include: { lot: true } } } });
-  if (!order || order.status !== "PENDING") return;
+  const [session, guest] = await Promise.all([getSession(), getGuestUser()]);
+  const order = await db.order.findUnique({ where: { id }, include: { items: { include: { lot: true } } } });
+  const allowed = order && ((session && order.userId === session.userId) || (guest && order.userId === guest.id) || validOrderKey(id, String(formData.get("k") ?? "")));
+  if (!allowed) {
+    if (!session) redirect("/login?next=/orders");
+    return;
+  }
+  if (order.status !== "PENDING") return;
   await db.$transaction([
     db.order.update({ where: { id }, data: { status: "CANCELLED" } }),
     ...order.items.map((i) => db.lot.update({ where: { id: i.lotId }, data: { available: { increment: i.quantity }, status: "ACTIVE" } })),

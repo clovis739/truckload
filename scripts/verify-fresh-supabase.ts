@@ -14,7 +14,7 @@ async function main() {
       db.order.count(), db.manifestItem.count(),
     ]);
     assert.equal(users.length, 1);
-    assert.equal(users[0].email, process.env.FRESH_ADMIN_EMAIL);
+    assert.equal(users[0].email, process.env.FRESH_ADMIN_EMAIL?.trim().toLowerCase());
     assert.equal(users[0].role, 'ADMIN');
     assert.match(users[0].passwordHash, /^\$2[aby]\$12\$/);
     const passwordProvided = Boolean(process.env.FRESH_ADMIN_PASSWORD);

@@ -7,7 +7,8 @@ const product: Product = {sku:'PP-ABCDEF123456',slug:'lot-one',title:'Lot & Good
 const base = 'https://example.com';
 const feed = buildMerchantFeed([product],base);
 assert.equal(feed.listed,1);
-assert.ok(feed.body.includes("<g:shipping><g:country>US</g:country><g:service>Standard delivery</g:service><g:price>100.00 USD</g:price></g:shipping>"));
+assert.ok(feed.body.includes("<g:shipping><g:country>US</g:country><g:service>Standard delivery</g:service><g:price>100.00 USD</g:price>"));
+assert.ok(feed.body.includes('<g:min_transit_time>2</g:min_transit_time><g:max_transit_time>8</g:max_transit_time>'));
 assert.ok(feed.body.includes('<g:id>PP-ABCDEF123456</g:id>'));
 assert.ok(feed.body.includes('<g:price>123.45 USD</g:price>'));
 const sale = buildMerchantFeed([{...product,compareAtPriceCents:20000}],base).body;
@@ -15,6 +16,12 @@ assert.ok(sale.includes('<g:price>200.00 USD</g:price>'));
 assert.ok(sale.includes('<g:sale_price>123.45 USD</g:sale_price>'));
 assert.ok(!feed.body.includes('<g:sale_price>'));
 assert.ok(feed.body.includes('https://example.com/images/products/0123456789abcdef.webp'));
+for (const extension of ['jpg','png','webp','avif']) {
+  const image = `/images/products/0123456789abcdef01234567.${extension}`;
+  const imported = buildMerchantFeed([{...product,images:image,externalSku:'L4S-TL-1',lotSize:'TRUCKLOAD'}],base);
+  assert.equal(imported.listed,1,'Downloaded original-format photos must be included in the feed');
+  assert.ok(imported.body.includes(base+image));
+}
 assert.ok(feed.body.includes('Lot &amp; Goods'));
 assert.ok(feed.body.includes('<g:structured_description>'));
 assert.ok(!feed.body.includes('Full manifest')&&!feed.body.includes('g:is_bundle'));

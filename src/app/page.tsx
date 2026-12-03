@@ -1,22 +1,25 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getHomeInventory, getPublicCards, getRecentlySoldCards } from "@/lib/storefront-products";
+import { getHomeInventory, getPublicCards } from "@/lib/storefront-products";
 import { getPublicStore as getStore } from "@/lib/store";
 import { LotCard } from "@/components/LotCard";
 import { Photo } from "@/components/Photo";
 import { PHOTOS, LOT_SIZE_PHOTOS } from "@/content/photos";
 import { SiteImage } from "@/components/content/SiteImage";
 import { HeroBackground } from "@/components/content/HeroBackground";
+import { HeroMockups } from "@/components/content/HeroMockups";
+import { HomeAppSection } from "@/components/content/HomeAppSection";
 import { categoryImage, getVisibleCategories } from "@/lib/catalog";
 import { CONDITIONS, LOT_SIZES } from "@/lib/format";
 import { COLLECTIONS } from "@/lib/collections";
 import { getPublishedGuides, getPublishedPosts } from "@/lib/content";
-import { getSettings, homeSectionOrder, rebrandText, type HomeSectionKey } from "@/lib/settings";
+import { getSettings, homeSectionOrder, type HomeSectionKey } from "@/lib/settings";
 import { resolveImageRef } from "@/lib/imageRef";
 import { NextIcon } from "@/components/Icons";
 import { SmartLink } from "@/components/NavDropdown";
 import { CountUp } from "@/components/motion/CountUp";
-import { MapPin } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
+import { whatsappHref } from "@/components/ContactDetails";
 import { pageMetadata } from "@/lib/seo";
 import { getI18n } from "@/i18n/server";
 import { SiteFaq } from "@/components/content/SiteFaq";
@@ -25,12 +28,12 @@ import { Pager, pageCount, pageParam } from "@/components/ui/Pager";
 
 export const dynamic = "force-dynamic";
 
-const HOME_TITLE = "PalletPort — Liquidation Pallets & Truckloads";
+const HOME_TITLE = "PalletPort — Truckload & Pallet Liquidation Deals";
 
 export async function generateMetadata() {
-  const { seo, business } = await getSettings();
+  const { seo } = await getSettings();
   return pageMetadata({
-    title: rebrandText(HOME_TITLE, business.name),
+    title: HOME_TITLE,
     absoluteTitle: true,
     description: seo.defaultDescription || undefined,
     path: "/",
@@ -42,20 +45,19 @@ const HOME_PER_PAGE = 8;
 
 /** Full-bleed sections carry their own padding; plain container sections share spacing with neighbours. */
 const BANDS = new Set<HomeSectionKey>(["categories", "howItWorks"]);
-const CARD_GROUP = new Set<HomeSectionKey>(["recentlySold", "aboutCard", "contactCard"]);
-const STAT_COLS: Record<number, string> = { 1: "md:grid-cols-1", 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4" };
+const CARD_GROUP = new Set<HomeSectionKey>(["aboutCard", "contactCard"]);
 
 type Unit = { kind: "single"; key: HomeSectionKey } | { kind: "collections"; guides: boolean } | { kind: "cards"; keys: HomeSectionKey[] };
 type UnitKind = "band" | "plain" | "cards" | "blog" | null;
 
-function Head({ title, subtitle, link, h2 = "font-display text-2xl font-bold sm:text-3xl" }: { title: string; subtitle?: string; link?: ReactNode; h2?: string }) {
-  if (!link && !subtitle) return <h2 className={`mb-6 ${h2}`}>{title}</h2>;
+function Head({ title, subtitle, link, h2 = "h-section" }: { title: string; subtitle?: string; link?: ReactNode; h2?: string }) {
+  if (!link && !subtitle) return <h2 className={`mb-8 ${h2}`}>{title}</h2>;
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
       {subtitle ? (
         <div>
           <h2 className={h2}>{title}</h2>
-          <p className="text-sm text-muted">{subtitle}</p>
+          <p className="mt-2 max-w-2xl font-light text-muted">{subtitle}</p>
         </div>
       ) : (
         <h2 className={h2}>{title}</h2>
@@ -69,11 +71,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
   const sp = await searchParams;
   const { t, lh } = await getI18n();
   const weekAgo = new Date(Date.now() - 7 * 86400000);
-  const [active, categories, store, recentlySold, settings, posts, guides] = await Promise.all([
+  const [active, categories, store, settings, posts, guides] = await Promise.all([
     getHomeInventory(),
     getVisibleCategories(),
     getStore(),
-    getRecentlySoldCards(),
     getSettings(),
     getPublishedPosts(),
     getPublishedGuides(),
@@ -83,6 +84,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
   const newThisWeek = active.filter(lot => lot.createdAt >= weekAgo).length;
   const retailValue = active.reduce((sum, lot) => sum + lot.msrpCents, 0);
   const home = settings.home;
+  const biz = settings.business;
+  const waHref = biz.whatsapp ? whatsappHref(biz.whatsapp) : "";
+  const visit = [[biz.addressStreet, biz.addressCity, biz.addressRegion].filter(Boolean).join(", "), biz.hours].filter(Boolean).join(" · ");
   const sec = home.sections;
   // "Recently added": every in-stock lot, newest first, paginated with ?recent=.
   const recentPage = pageParam(sp.recent, pageCount(inStock, HOME_PER_PAGE));
@@ -108,7 +112,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
 
   // Enabled sections in display order, grouped into layout units (collections + guides and the
   // recently-sold / about / contact cards share a row when they are next to each other).
-  const keys = homeSectionOrder(home).filter((k) => sec[k].enabled);
+  // "Recently sold" and "Shop by condition" are no longer shown on the home page, whatever the settings say.
+  const HIDDEN = new Set<HomeSectionKey>(["recentlySold", "conditions"]);
+  const keys = homeSectionOrder(home).filter((k) => !HIDDEN.has(k) && sec[k].enabled);
   const units: Unit[] = [];
   for (let i = 0; i < keys.length; i++) {
     const k = keys[i];
@@ -130,7 +136,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
     <Link key="aboutCard" href={lh("/about")} className="group card block p-5 sm:p-6 transition">
       <p className="label">{sec.aboutCard.title}</p>
       <p className="font-display text-xl font-bold">{store.name}</p>
-      <p className="mt-1 flex items-center gap-1.5 text-sm text-muted"><MapPin aria-hidden className="h-4 w-4" /> {t("Warehouse in {location}", { location: store.location })}</p>
+      <p className="mt-1 flex items-center gap-1.5 text-sm text-muted"><MapPin aria-hidden className="h-4 w-4" /> {t("Shipping nationwide across the US")}</p>
       <p className="mt-3 text-sm text-ink/75">{sec.aboutCard.subtitle || store.bio}</p>
       <span className="mt-4 inline-flex items-center font-semibold text-signal-dark">{t("About us")}<NextIcon /></span>
     </Link>
@@ -171,14 +177,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
         return (
           <section key={key} className={`container-pp pb-12 ${top(prev)}`}>
             <Head title={s.title} subtitle={s.subtitle} />
-            <div className="grid gap-4 md:grid-cols-3">
-              {([["CASE", "/case-packs"], ["PALLET", "/pallets"], ["TRUCKLOAD", "/truckloads"]] as const).map(([k, href]) => (
-                <Link key={k} href={href} className="group card flex items-center gap-4 overflow-hidden p-4 transition">
-                  <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-32"><Photo photo={PHOTOS[LOT_SIZE_PHOTOS[k]]} width={128} ratio={4 / 3} sizes="128px" className="h-full w-full transition duration-300 group-hover:scale-105" /></div>
-                  <div className="min-w-0">
-                    <p className="font-display text-lg font-bold group-hover:text-signal-dark sm:text-xl">{t(LOT_SIZES[k].plural)}</p>
-                    <p className="text-sm text-muted">{t(LOT_SIZES[k].note)}</p>
-                    <p className="mt-1 text-xs font-semibold">{sizeCount(k)} in stock<NextIcon /></p>
+            <div className="grid gap-5 md:grid-cols-3">
+              {([["CASE", "/case-packs"], ["PALLET", "/pallets"], ["TRUCKLOAD", "/truckloads"]] as const).map(([k, href], i) => (
+                <Link key={k} href={lh(href)} className="group card flex flex-col overflow-hidden">
+                  <div className="pp-img aspect-[16/9] bg-sand"><Photo photo={PHOTOS[LOT_SIZE_PHOTOS[k]]} width={480} ratio={16 / 9} sizes="(max-width: 767px) 100vw, 33vw" className="h-full w-full" /></div>
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="text-[13px] font-medium tracking-[-0.02em] text-signal tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+                    <p className="mt-1 text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">{t(LOT_SIZES[k].plural)}</p>
+                    <p className="mt-2 text-[15px] font-light text-muted">{t(LOT_SIZES[k].note)}</p>
+                    <p className="mt-auto pt-4 text-sm text-signal">{t("{n} listed", { n: sizeCount(k) })}<NextIcon /></p>
                   </div>
                 </Link>
               ))}
@@ -193,7 +200,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
               <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
                 {categories.map((c) => (
                   <Link key={c.id} href={lh(`/c/${c.slug}`)} className="group card flex items-center gap-3 p-3 transition">
-                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl"><SiteImage src={categoryImage(c)} alt="" width={56} ratio={1} sizes="56px" className="h-full w-full transition duration-300 group-hover:scale-110" /></div>
+                    <div className="pp-img h-14 w-14 shrink-0 rounded-xl"><SiteImage src={categoryImage(c)} alt="" width={56} ratio={1} sizes="56px" className="h-full w-full" /></div>
                     <div className="min-w-0">
                       <p className="truncate font-display font-semibold">{c.name}</p>
                       <p className="text-xs text-muted">{c.lotCount} lots</p>
@@ -214,19 +221,25 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
         );
       case "howItWorks":
         return (
-          <section key={key} className="bg-ink text-white">
-            <div className="container-pp grid grid-cols-1 gap-8 py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10">
-              <div>
-                <h2 className="font-display text-2xl font-bold sm:text-3xl">{s.title}</h2>
-                {s.subtitle && <p className="mt-3 text-white/70">{s.subtitle}</p>}
-                {home.howItWorksCta.label && <SmartLink href={home.howItWorksCta.href} className="btn-primary mt-6">{home.howItWorksCta.label}</SmartLink>}
+          <section key={key} className="bg-sand/60">
+            <div className="container-pp py-14 sm:py-20">
+              <div className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+                <div className="min-w-0">
+                  <p className="eyebrow">{t("The process")}</p>
+                  <h2 className="h-section mt-4">{s.title}</h2>
+                  {s.subtitle && <p className="mt-3 max-w-2xl font-light text-muted">{s.subtitle}</p>}
+                </div>
+                {home.howItWorksCta.label && <SmartLink href={home.howItWorksCta.href} className="text-[15px] text-signal hover:text-signal-dark">{home.howItWorksCta.label}<NextIcon /></SmartLink>}
               </div>
-              <ol className="grid gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-1 lg:grid-cols-3">
+              <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {home.howItWorksSteps.map((step, i) => (
-                  <li key={i} className="rounded-2xl bg-white/5 p-5">
-                    <span className="font-display text-sm font-bold text-signal">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-2 font-display text-lg font-semibold">{step.title}</h3>
-                    <p className="mt-1 text-sm text-white/65">{step.text}</p>
+                  <li key={i} className="card p-6">
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy text-sm text-white tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <span aria-hidden className="h-px flex-1 bg-linear-to-r from-tint to-transparent" />
+                    </div>
+                    <h3 className="mt-5 text-lg font-semibold tracking-[-0.01em] text-ink">{step.title}</h3>
+                    <p className="mt-2 text-[15px] font-light text-muted">{step.text}</p>
                   </li>
                 ))}
               </ol>
@@ -294,81 +307,96 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
         </section>
       );
     }
-    // Recently sold + about/contact cards.
-    const sold = u.keys.includes("recentlySold");
-    const cards = u.keys.filter((k) => k !== "recentlySold").map((k) => (k === "aboutCard" ? aboutCard : contactCard));
-    const s = sec.recentlySold;
-    const soldBlock = (
-      <div className="min-w-0">
-        {s.subtitle ? (
-          <>
-            <h2 className="mb-2 font-display text-2xl font-bold">{s.title}</h2>
-            <p className="mb-6 text-sm text-muted">{s.subtitle}</p>
-          </>
-        ) : (
-          <h2 className="mb-6 font-display text-2xl font-bold">{s.title}</h2>
-        )}
-        {recentlySold.length ? (
-          <div className="grid gap-5 sm:grid-cols-2">{recentlySold.map((l) => <LotCard key={l.id} lot={l} />)}</div>
-        ) : (
-          <p className="card p-5 sm:p-6 text-sm text-muted">{t("Sold-out lots will appear here.")}</p>
-        )}
-      </div>
-    );
+    // About/contact cards.
+    const cards = u.keys.map((k) => (k === "aboutCard" ? aboutCard : contactCard));
     const pad = `${top(prev)} ${next === "blog" || next === null ? "pb-6" : "pb-12"}`;
-    if (sold && cards.length)
-      return (
-        <section key="cards" className={`container-pp grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] ${pad}`}>
-          {soldBlock}
-          <aside className="min-w-0 space-y-6">{cards}</aside>
-        </section>
-      );
-    if (sold) return <section key="cards" className={`container-pp ${pad}`}>{soldBlock}</section>;
     return <section key="cards" className={`container-pp grid gap-6 md:grid-cols-2 ${pad}`}>{cards}</section>;
   }
 
   return (
     <>
-      {/* Hero: search-first */}
-      <section className="relative overflow-hidden bg-ink text-white">
-        <HeroBackground refStr={home.heroPhoto} />
-        {/* Hero gradient (left → right): solid navy behind the text, fading so the warehouse photo shows on the right. */}
-        <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-signal-dark/40" />
-        <div data-hero className="container-pp relative py-10 sm:py-14 md:py-20">
-          {home.heroEyebrow && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-signal">{home.heroEyebrow}</p>}
-          <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-[1.1] sm:text-5xl sm:leading-[1.05] lg:text-6xl">{home.heroTitle}</h1>
-          {home.heroSubtitle && <p className="mt-4 max-w-2xl text-base text-white/70 sm:text-lg">{home.heroSubtitle}</p>}
-          <form action={lh("/search")} className="mt-6 flex max-w-2xl gap-2 rounded-full border-2 border-white bg-white p-1.5 transition-[box-shadow] focus-within:ring-4 focus-within:ring-signal/40 sm:mt-8">
-            <input name="q" type="search" aria-label={t("Search lots")} placeholder={home.heroSearchPlaceholder || t("Search lots")} className="min-w-0 flex-1 rounded-full bg-transparent px-3 text-base text-ink outline-none sm:px-4" />
-            <button className="btn-primary shrink-0 px-5 sm:px-6">{t("Search")}</button>
-          </form>
-          {home.heroLinks.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-2 text-sm">
-              {home.heroLinks.map((l, i) => (
-                <SmartLink key={`${l.href}-${i}`} href={l.href} className="rounded-full px-4 py-2 font-semibold hover:bg-white/10">{l.label}</SmartLink>
-              ))}
+      {/* Hero: light, with a soft blue mesh; copy + actions + live facts on the left, photo card on the right. */}
+      <section className="relative overflow-hidden bg-white">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_85%_10%,rgba(63,114,229,0.16),transparent_70%),radial-gradient(45%_60%_at_0%_100%,rgba(220,232,253,0.7),transparent_70%)]" />
+        <div data-hero className="container-pp relative grid grid-cols-1 items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:py-20">
+          <div className="min-w-0">
+            {home.heroEyebrow && <p className="eyebrow">{home.heroEyebrow}</p>}
+            <h1 className="mt-5 max-w-xl text-4xl font-extrabold leading-[1.05] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[56px]">{home.heroTitle}</h1>
+            {home.heroSubtitle && <p className="mt-5 max-w-lg text-base font-light text-muted sm:text-[17px]">{home.heroSubtitle}</p>}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href={lh("/lots")} className="group inline-flex h-[52px] items-center gap-3 rounded-full border border-line bg-white py-1 pl-1 pr-6 text-base font-semibold text-ink transition-colors hover:border-signal">
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-signal text-white transition-transform group-hover:translate-x-0.5"><ArrowRight aria-hidden className="h-5 w-5" /></span>
+                {t("Browse inventory")}
+              </Link>
+              {waHref ? (
+                <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-dark h-[52px] px-6 text-base">
+                  <MessageCircle aria-hidden className="h-5 w-5" /> {t("WhatsApp Now")}
+                </a>
+              ) : (
+                <Link href={lh("/contact")} className="btn-dark h-[52px] px-6 text-base">{t("Contact sales")}</Link>
+              )}
             </div>
-          )}
+            {home.stats.enabled && stats.length > 0 && (
+              <ul className="mt-10 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-3">
+                {stats.slice(0, 3).map(([n, l]) => (
+                  <li key={l} className="min-w-0">
+                    <p className="break-words text-[28px] font-bold leading-none tracking-[-0.02em] text-ink tabular-nums sm:text-[32px]">{n}</p>
+                    <p className="mt-1.5 text-[13px] font-light text-muted">{l}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className="relative min-w-0">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-navy shadow-[0_8px_24px_rgba(0,55,112,0.08),0_24px_60px_rgba(0,55,112,0.12)]">
+              <HeroBackground refStr={home.heroPhoto} sizes="(max-width: 1023px) 100vw, 640px" />
+              <div aria-hidden className="absolute inset-0 bg-linear-to-t from-navy/40 via-transparent to-transparent" />
+              {recent[0] && (
+                <Link href={lh(`/lots/${recent[0].slug}`)} className="absolute bottom-4 right-4 inline-flex sm:hidden max-w-[calc(100%-2rem)] items-center gap-2 rounded-full bg-white/95 px-4 py-2.5 text-sm text-ink shadow-[0_8px_24px_rgba(0,55,112,0.12)] hover:text-signal-dark">
+                  <span className="truncate">{recent[0].title}</span>
+                  <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
+                </Link>
+              )}
+            </div>
+            <HeroMockups lots={recent} inStock={inStock} newThisWeek={newThisWeek} />
+            {home.heroLinks.length > 0 && (
+              <div className={`mt-4 flex flex-wrap gap-2 text-sm ${recent.length > 1 ? "sm:mt-14 sm:max-w-[calc(100%-300px)] lg:max-w-[calc(100%-310px)]" : ""}`}>
+                {home.heroLinks.map((l, i) => (
+                  <SmartLink key={`${l.href}-${i}`} href={l.href} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-ink hover:border-signal hover:text-signal-dark">{l.label}</SmartLink>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </section>
-
-      {/* Live stats strip */}
-      {home.stats.enabled && stats.length > 0 && (
-        <section className="bg-white">
-          <div className={`container-pp grid grid-cols-2 gap-y-4 py-4 text-center md:gap-y-0 ${STAT_COLS[stats.length]}`}>
-            {stats.map(([n, l]) => (
-              <div key={l} className="min-w-0 px-2">
-                <p className="break-words font-display text-xl font-bold sm:text-2xl">{n}</p>
-                <p className="text-xs text-muted">{l}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       {units.map(renderUnit)}
 
       <GoogleReviews business={settings.business} />
+
+      {/* Navy "talk to a person" band, the reference site's closing call to action. */}
+      <section className="container-pp py-12">
+        <div className="relative overflow-hidden rounded-2xl bg-navy px-6 py-10 text-white sm:px-10 sm:py-14">
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_100%_0%,rgba(63,114,229,0.45),transparent_70%)]" />
+          <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
+            <div>
+              <p className="inline-flex rounded-full bg-white/12 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#cfe0ff]">{t("Talk to a person")}</p>
+              <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] sm:text-[40px] sm:leading-[1.1]">{sec.contactCard.title || t("Looking for something specific?")}</h2>
+              <p className="mt-3 max-w-xl font-light text-white/75 sm:text-[17px]">{sec.contactCard.subtitle || t("Tell us the category, lot size and budget you have in mind. If it isn't listed yet, we'll tell you what's coming in.")}</p>
+              {visit && <p className="mt-5 flex items-start gap-2 text-sm font-light text-white/85"><MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-[#cfe0ff]" /> {visit}</p>}
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              {waHref && (
+                <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-navy hover:bg-tint">
+                  <MessageCircle aria-hidden className="h-5 w-5" /> {t("WhatsApp Now")}
+                </a>
+              )}
+              <Link href={lh("/contact")} className="inline-flex h-12 items-center rounded-full border border-white/40 px-6 font-semibold text-white hover:bg-white/10">{t("Contact sales")}</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <HomeAppSection lots={recent} categories={categories} brand={biz.name || store.name} />
       <SiteFaq page="home" />
     </>
   );

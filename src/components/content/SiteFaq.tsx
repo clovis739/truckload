@@ -23,9 +23,9 @@ export async function SiteFaq({ page, className = "" }: { page: FaqPage; classNa
       <JsonLd data={faqJsonLd(items)} />
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
-          <p className="label">{t("FAQ")}</p>
-          <h2 id={id} className="mt-2 font-display text-2xl font-bold sm:text-3xl">{title}</h2>
-          {block.intro && <p className="mx-auto mt-3 max-w-xl text-muted">{fillTokens(block.intro, vars)}</p>}
+          <p className="eyebrow">{t("FAQ")}</p>
+          <h2 id={id} className="h-section mt-4">{title}</h2>
+          {block.intro && <p className="mx-auto mt-3 max-w-xl font-light text-muted">{fillTokens(block.intro, vars)}</p>}
         </div>
         <FaqAccordion items={items} className="mt-8" />
         <p className="mt-8 text-center text-sm text-ink/75">

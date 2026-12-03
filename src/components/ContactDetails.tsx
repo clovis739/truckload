@@ -8,7 +8,7 @@ import type { BusinessSettings } from "@/lib/settings-schema";
  */
 type B = Pick<BusinessSettings, "email" | "salesEmail" | "phone" | "whatsapp" | "addressStreet" | "addressCity" | "addressRegion" | "addressPostal" | "country" | "hours">;
 
-/** "1150 Corrugated Way, Columbus, OH 43201". `full` adds the country too ("…, USA"); otherwise it is only shown outside the US. */
+/** "12 Main St, Columbus, OH 43201". `full` adds the country too ("…, USA"); otherwise it is only shown outside the US. */
 export function formatAddress(b: Pick<B, "addressStreet" | "addressCity" | "addressRegion" | "addressPostal" | "country">, full = false) {
   const cityLine = [[b.addressCity, b.addressRegion].filter(Boolean).join(", "), b.addressPostal].filter(Boolean).join(" ");
   const code = (b.country || "").trim().toUpperCase();
@@ -30,7 +30,7 @@ export function ContactDetails({ business: b, tone = "light", showHours = true, 
   if (b.salesEmail) rows.push({ icon: Mail, label: "Sales", value: b.salesEmail, href: `mailto:${b.salesEmail}` });
   if (b.phone) rows.push({ icon: Phone, label: "Phone", value: b.phone, href: telHref(b.phone) });
   if (b.whatsapp) rows.push({ icon: MessageCircle, label: "WhatsApp", value: b.whatsapp, href: whatsappHref(b.whatsapp) });
-  if (b.addressStreet) rows.push({ icon: MapPin, label: "Warehouse", value: formatAddress(b, fullAddress) });
+  if (b.addressStreet) rows.push({ icon: MapPin, label: "Address", value: formatAddress(b, fullAddress) });
   if (showHours && b.hours && rows.length) rows.push({ icon: Clock, label: "Hours", value: b.hours });
   if (!rows.length) return null;
   const dark = tone === "dark";

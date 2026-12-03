@@ -29,7 +29,13 @@ export type SelectProps = React.SelectHTMLAttributes<HTMLSelectElement> & {
   placeholder?: string;
 };
 
-type Opt = { value: string; label: string; node: ReactNode; disabled: boolean };
+type Opt = { value: string; label: string; node: ReactNode; disabled: boolean; icon?: string };
+
+/** Small picture shown before an option's text (e.g. a country flag): `<option data-icon="/flags/US.svg">`. */
+function OptIcon({ src }: { src?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return src ? <img src={src} alt="" width={21} height={14} loading="lazy" decoding="async" className="h-3.5 w-[21px] shrink-0 rounded-[2px] object-cover ring-1 ring-black/10" /> : null;
+}
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -49,6 +55,7 @@ function collect(children: ReactNode, out: Opt[], groupDisabled = false) {
       value?: string | number | readonly string[];
       disabled?: boolean;
       label?: string;
+      "data-icon"?: string;
     };
     if (child.type === Fragment) return collect(p.children, out, groupDisabled);
     if (child.type === "optgroup") return collect(p.children, out, groupDisabled || !!p.disabled);
@@ -59,6 +66,7 @@ function collect(children: ReactNode, out: Opt[], groupDisabled = false) {
       label: p.label ?? text,
       node: p.children ?? p.label,
       disabled: groupDisabled || !!p.disabled,
+      icon: p["data-icon"],
     });
   });
 }
@@ -399,7 +407,7 @@ export function Select(props: SelectProps) {
   };
 
   const showPlaceholder = !selected || selected.value === "";
-  const labelText = !selected ? (placeholder ?? "") : selected.value === "" && placeholder ? placeholder : selected.node;
+  const labelText = !selected ? (placeholder ?? "") : selected.value === "" && placeholder ? placeholder : selected.icon ? <span className="flex min-w-0 items-center gap-2"><OptIcon src={selected.icon} /><span className="min-w-0 truncate">{selected.node}</span></span> : selected.node;
 
   const panel =
     rendered && typeof document !== "undefined"
@@ -454,6 +462,7 @@ export function Select(props: SelectProps) {
                           : "",
                       ].join(" ")}
                     >
+                      {o.icon && <span className="mr-2.5 flex shrink-0"><OptIcon src={o.icon} /></span>}
                       <span className="min-w-0">{o.node}</span>
                       {isSel && <Check aria-hidden className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-signal" strokeWidth={2.75} />}
                     </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
+import { promotionScope } from "@/lib/admin-scope";
 import { db } from "@/lib/db";
 import { money } from "@/lib/format";
 import { promoState } from "@/lib/commerce";
@@ -16,8 +17,8 @@ export const metadata = { title: "Edit promotion" };
 
 export default async function EditPromo({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { seller } = await requireStaff("promotions", `/dashboard/promotions/${id}`);
-  const p = await db.promo.findFirst({ where: { id, OR: [{ sellerId: seller.id }, { sellerId: null }] } });
+  const { user, seller } = await requireStaff("promotions", `/dashboard/promotions/${id}`);
+  const p = await db.promo.findFirst({ where: { id, ...promotionScope(user.role, seller.id) } });
   if (!p) notFound();
   const orders = await db.order.findMany({ where: { promoCode: p.code }, orderBy: { createdAt: "desc" }, take: 50, include: { user: { select: { name: true, businessName: true } } } });
   const live = orders.filter((o) => o.status !== "CANCELLED");

@@ -1,10 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
 import { isStaff } from "@/lib/permissions";
-import { LOCALE_COOKIE, LOCALE_HEADER, isLocalizablePath, stripLocale } from "@/i18n/config";
+import { LOCALE_COOKIE, LOCALE_HEADER, isLocale, isLocalizablePath, stripLocale, type Locale } from "@/i18n/config";
+import { canDetectLocale, detectedLocale, LOCALE_PATH_HEADER, LOCALE_PREFERENCE_HEADER } from "@/i18n/detection";
 import { rejectCrawler } from "@/lib/crawler-access";
 
-const PROTECTED = ["/cart", "/checkout", "/orders", "/account"]; // the admin (/dashboard) is guarded server-side and 404s for non-staff
+// The cart, checkout and a single order page work without an account (guest checkout, see src/lib/guest.ts):
+// those pages check the guest cookie or the order's private ?k= link themselves.
+const PROTECTED = ["/orders", "/account"]; // the admin (/dashboard) is guarded server-side and 404s for non-staff
+const GUEST_ORDER = /^\/orders\/[^/]+$/;
 
 /**
  * Runs before every page:
@@ -13,7 +17,8 @@ const PROTECTED = ["/cart", "/checkout", "/orders", "/account"]; // the admin (/
  *  3. Maintenance — MAINTENANCE_MODE=1 serves /maintenance with HTTP 503 (admins can bypass with ?bypass=MAINTENANCE_BYPASS).
  *  4. Auth — signed-out users are sent to /login; an expired/invalid session shows the "session expired" notice.
  *  5. Language — /es/… is served in Spanish (rewritten to the same page with the x-locale header) and remembered
- *     in a cookie; a visitor who chose Spanish is sent to the /es version of English links; ?lang=en switches back.
+ *     in a cookie. A first visit uses the hosting platform's IP country, then browser language when unknown.
+ *     A saved preference or explicit language-switch choice always takes priority over detection.
  */
 export async function middleware(req: NextRequest) {
   const { search } = req.nextUrl;
@@ -30,14 +35,21 @@ export async function middleware(req: NextRequest) {
   }
   const pageRequest = req.method === "GET" && isLocalizablePath(pathname);
 
-  // 5a. Language switch back to English: /lots?lang=en → /lots (cookie = en).
-  if (req.nextUrl.searchParams.get("lang") === "en" && pageRequest) {
-    const url = req.nextUrl.clone();
-    url.pathname = pathname;
-    url.searchParams.delete("lang");
-    const res = NextResponse.redirect(url, 307);
-    res.cookies.set(LOCALE_COOKIE, "en", { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+  const preference = req.cookies.get(LOCALE_COOKIE)?.value;
+  const requestedLocale = req.nextUrl.searchParams.get("lang");
+  const mayDetect = pageRequest && canDetectLocale(req.headers);
+  const remember = (res: NextResponse, locale: Locale) => {
+    res.cookies.set(LOCALE_COOKIE, locale, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax", secure: req.nextUrl.protocol === "https:" });
+    res.headers.set("Cache-Control", "private, no-store");
     return res;
+  };
+
+  // A deliberate language selection always wins over a saved preference or IP location.
+  if (isLocale(requestedLocale) && pageRequest && !req.headers.has("next-action")) {
+    const url = req.nextUrl.clone();
+    url.pathname = requestedLocale === "es" ? pathname === "/" ? "/es" : `/es${pathname}` : pathname;
+    url.searchParams.delete("lang");
+    return remember(NextResponse.redirect(url, 307), requestedLocale);
   }
   // 5b. /es/dashboard, /es/api… are not translated: send them to the normal URL.
   if (isEs && !isLocalizablePath(pathname)) {
@@ -45,11 +57,15 @@ export async function middleware(req: NextRequest) {
     url.pathname = pathname;
     return NextResponse.redirect(url, 308);
   }
-  // 5c. Visitor chose Spanish earlier and followed an English link: keep them in Spanish.
-  if (!isEs && pageRequest && req.cookies.get(LOCALE_COOKIE)?.value === "es" && !req.headers.get("next-action")) {
+  // An explicit /es URL wins; otherwise use the saved choice, then IP country, then browser language.
+  // Netlify runs framework middleware before custom edge functions. Its edge handler selects the
+  // first-visit locale from context.geo after this middleware, before the page is rendered.
+  const deferNetlifyDetection = process.env.NETLIFY === "true" && !isLocale(preference) && !isEs;
+  const preferredLocale = isEs ? "es" : isLocale(preference) ? preference : deferNetlifyDetection ? "en" : detectedLocale(req.headers);
+  if (!isEs && mayDetect && preferredLocale === "es") {
     const url = req.nextUrl.clone();
     url.pathname = pathname === "/" ? "/es" : `/es${pathname}`;
-    return NextResponse.redirect(url, 307);
+    return remember(NextResponse.redirect(url, 307), "es");
   }
 
   // 1. Force HTTPS in production.
@@ -89,7 +105,8 @@ export async function middleware(req: NextRequest) {
   }
 
   // 4. Auth for protected areas.
-  if (PROTECTED.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+  const guestOrder = GUEST_ORDER.test(pathname) && (req.nextUrl.searchParams.has("k") || req.cookies.has("pp_guest"));
+  if (!guestOrder && PROTECTED.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     const raw = req.cookies.get(SESSION_COOKIE)?.value;
     const session = await verifySession(raw);
     if (!session) {
@@ -104,15 +121,17 @@ export async function middleware(req: NextRequest) {
   // Tell the page which language to render (never trust a client-sent x-locale header).
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set(LOCALE_HEADER, isEs ? "es" : "en");
+  requestHeaders.set(LOCALE_PATH_HEADER, rawPath);
+  requestHeaders.set(LOCALE_PREFERENCE_HEADER, isLocale(preference) ? preference : "");
   let res: NextResponse;
   if (isEs) {
     const url = req.nextUrl.clone();
     url.pathname = pathname;
     res = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
-    if (req.cookies.get(LOCALE_COOKIE)?.value !== "es") res.cookies.set(LOCALE_COOKIE, "es", { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   } else {
     res = NextResponse.next({ headers: admin ? privateHeaders : undefined, request: { headers: requestHeaders } });
   }
+  if (mayDetect && !deferNetlifyDetection && preference !== (isEs ? "es" : "en")) remember(res, isEs ? "es" : "en");
   if (newBypass) res.cookies.set("pp_bypass", newBypass, {
     httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 8,
   });

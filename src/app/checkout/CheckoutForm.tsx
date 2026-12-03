@@ -2,14 +2,14 @@
 import { ProductPhoto } from "@/components/lot/ProductPhoto";
 
 import { useActionState, useMemo, useState } from "react";
-import Link from "next/link";
 import { placeOrder } from "@/app/actions/orders";
 import { SubmitButton } from "@/components/SubmitButton";
-import { estimateShipments, freightTotal, MODE_LABEL, validZip, type ShipLine } from "@/lib/shipping";
-import { NextIcon, PathSep } from "@/components/Icons";
+import { estimateShipments, freightTotal, type ShipLine } from "@/lib/shipping";
+import { CountrySelect } from "@/components/CountrySelect";
+import { NextIcon } from "@/components/Icons";
 import { PaymentSelect, type PaymentOption } from "@/components/checkout/PaymentSelect";
 import { useI18n } from "@/i18n/client";
-import { translateMessage, translateShipNote } from "@/i18n/config";
+import { translateMessage } from "@/i18n/config";
 import type { CheckoutCustomField, CheckoutFieldSetting, PaymentIcon } from "@/lib/settings-schema";
 
 type Item = {
@@ -57,10 +57,12 @@ export function CheckoutForm(props: {
   net30Approved: boolean;
   taxExempt: boolean;
   email: string;
+  /** No account: ask for an email for the order confirmation and offer sign-in (optional). */
+  guest?: boolean;
   defaults: Defaults;
   config: CheckoutConfig;
 }) {
-  const { items, shipLines, subtotalCents, discountCents, promoCode, discountLabel, pickupAvailable, net30Approved, taxExempt, email, defaults, config } = props;
+  const { items, shipLines, subtotalCents, discountCents, promoCode, discountLabel, pickupAvailable, net30Approved, taxExempt, email, guest = false, defaults, config } = props;
   const { t, lh } = useI18n();
   const paymentOptions: PaymentOption[] = config.methods.map((m) => ({
     ...m,
@@ -69,19 +71,11 @@ export function CheckoutForm(props: {
   }));
   const { phone: phoneField, poNumber: poField, notes: notesField } = config.fields;
   const [state, action] = useActionState(placeOrder, undefined);
-  const [zip, setZip] = useState(defaults.shipPostal);
-  const [method, setMethod] = useState<"FREIGHT" | "PICKUP">("FREIGHT");
-  const [dock, setDock] = useState(false);
-  const [residential, setResidential] = useState(false);
   const [payment, setPayment] = useState(() => paymentOptions.find((o) => !o.locked)?.id ?? "");
 
-  const hasFreight = items.some((i) => i.lotSize !== "CASE");
-  const shipments = useMemo(
-    () => estimateShipments(shipLines, { toZip: zip, method, liftgate: !dock, residential }, subtotalCents),
-    [shipLines, zip, method, dock, residential, subtotalCents],
-  );
+  // Every order ships to the buyer at a flat rate (see src/lib/shipping-policy.ts), so no delivery options are asked.
+  const shipments = useMemo(() => estimateShipments(shipLines, { toZip: "", method: "FREIGHT", liftgate: false, residential: false }, subtotalCents), [shipLines, subtotalCents]);
   const freight = freightTotal(shipments);
-  const zipOk = validZip(zip) || method === "PICKUP";
   const total = subtotalCents - discountCents + freight;
   const bySeller = useMemo(() => {
     const m = new Map<string, Item[]>();
@@ -93,77 +87,40 @@ export function CheckoutForm(props: {
     <form action={action} className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_400px]">
       {/* On phones this wrapper dissolves so the order summary can sit just above the final step. */}
       <div className="contents lg:col-start-1 lg:row-start-1 lg:block lg:min-w-0 lg:space-y-5">
-        <Step n={1} title={t("Delivery address")} aside={<span className="min-w-0 break-all text-xs text-muted">{email}</span>}>
+        <Step n={1} title={t("Delivery address")} aside={guest ? undefined : <span className="min-w-0 break-all text-xs text-muted">{email}</span>}>
+          {guest && (
+            <div className="mb-5 space-y-3 border-b border-line pb-5">
+              <p className="rounded-lg bg-sand/60 px-3 py-2 text-sm">
+                {t("You're checking out as a guest. No account needed.")}{" "}
+                <a href={lh("/login?next=/checkout")} className="font-semibold text-signal-dark hover:underline">{t("Have an account? Sign in")}</a>
+              </p>
+              <div>
+                <label className="label" htmlFor="checkout-email">{t("Email")}</label>
+                <input id="checkout-email" name="email" type="email" defaultValue={email} className="input" required autoComplete="email" />
+                <p className="mt-1 text-xs text-muted">{t("We send your order confirmation and updates here.")}</p>
+              </div>
+            </div>
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2"><label className="label" htmlFor="shipName">{t("Business / receiving name")}</label><input id="shipName" name="shipName" defaultValue={defaults.shipName} className="input" required autoComplete="organization" /></div>
             <div className="sm:col-span-2"><label className="label" htmlFor="shipAddress">{t("Street address")}</label><input id="shipAddress" name="shipAddress" defaultValue={defaults.shipAddress} className="input" required autoComplete="street-address" /></div>
             <div><label className="label" htmlFor="shipCity">{t("City")}</label><input id="shipCity" name="shipCity" defaultValue={defaults.shipCity} className="input" required autoComplete="address-level2" /></div>
-            <div><label className="label" htmlFor="shipRegion">{t("State")}</label><input id="shipRegion" name="shipRegion" defaultValue={defaults.shipRegion} className="input" required autoComplete="address-level1" /></div>
-            <div>
-              <label className="label" htmlFor="shipPostal">{t("ZIP code")}</label>
-              <input id="shipPostal" name="shipPostal" value={zip} onChange={(e) => setZip(e.target.value)} className="input" required inputMode="numeric" autoComplete="postal-code" />
-              {!validZip(zip) && zip.length > 0 && <p className="mt-1 text-xs text-rust">{t("Enter a 5-digit ZIP to price freight.")}</p>}
-            </div>
-            <div><label className="label" htmlFor="shipCountry">{t("Country")}</label><input id="shipCountry" name="shipCountry" defaultValue={defaults.shipCountry} className="input" required autoComplete="country-name" /></div>
+            <div><label className="label" htmlFor="shipRegion">{t("State / province / region")}</label><input id="shipRegion" name="shipRegion" defaultValue={defaults.shipRegion} className="input" required autoComplete="address-level1" /></div>
+            <div><label className="label" htmlFor="shipPostal">{t("ZIP / postal code")}</label><input id="shipPostal" name="shipPostal" defaultValue={defaults.shipPostal} className="input" required autoComplete="postal-code" /></div>
+            <div><label className="label" htmlFor="shipCountry">{t("Country")}</label><CountrySelect defaultValue={defaults.shipCountry} required /></div>
           </div>
+          <input type="hidden" name="deliveryMethod" value="FREIGHT" />
         </Step>
 
-        <Step n={2} title={t("Delivery method")}>
-          <div className={`grid gap-3 ${pickupAvailable ? "sm:grid-cols-2" : ""}`}>
-            <label className={`min-w-0 cursor-pointer rounded-xl p-4 ${method ==="FREIGHT"?"bg-sand/50":""}`}>
-              <input type="radio" name="deliveryMethod" value="FREIGHT" checked={method === "FREIGHT"} onChange={() => setMethod("FREIGHT")} className="sr-only" />
-              <span className="block font-semibold">{t("Ship to me")}</span>
-              <span className="text-sm text-muted">{t(hasFreight ? "LTL freight or truckload to your address" : "Parcel delivery")}</span>
-            </label>
-            {pickupAvailable && (
-              <label className={`min-w-0 cursor-pointer rounded-xl p-4 ${method ==="PICKUP"?"bg-sand/50":""}`}>
-                <input type="radio" name="deliveryMethod" value="PICKUP" checked={method === "PICKUP"} onChange={() => setMethod("PICKUP")} className="sr-only" />
-                <span className="block font-semibold">{t("Warehouse pickup by appointment")}</span>
-                <span className="text-sm text-muted">{t("No freight charge. We'll email you to book a time; bring a truck or trailer that fits your order.")}</span>
-              </label>
-            )}
-          </div>
-          {!pickupAvailable && (
-            <p className="mt-3 text-xs text-muted">
-              {shipLines[0]?.shipsFrom ? t("Want to collect instead? Warehouse pickup in {place} is available by appointment only.", { place: shipLines[0].shipsFrom }) : t("Want to collect instead? Warehouse pickup is available by appointment only.")}{" "}
-              <Link href={lh("/contact?topic=pickup")} className="font-semibold text-signal-dark underline-offset-2 hover:underline">{t("Request it through Contact")}</Link> {t("before you place your order.")}
-            </p>
-          )}
-          {method === "FREIGHT" && hasFreight && (
-            <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              <label className="flex items-start gap-2 rounded-lg p-3 text-sm">
-                <input type="checkbox" name="dockAccess" checked={dock} onChange={(e) => setDock(e.target.checked)} className="mt-0.5 accent-signal" />
-                <span><span className="font-semibold">{t("I have a loading dock")}</span><span className="block text-xs text-muted">{t("Otherwise a liftgate truck is booked (+$75 per shipment)")}</span></span>
-              </label>
-              <label className="flex items-start gap-2 rounded-lg p-3 text-sm">
-                <input type="checkbox" name="residential" checked={residential} onChange={(e) => setResidential(e.target.checked)} className="mt-0.5 accent-signal" />
-                <span><span className="font-semibold">{t("Residential address")}</span><span className="block text-xs text-muted">{t("Home or farm delivery (+$95 per shipment)")}</span></span>
-              </label>
-            </div>
-          )}
-          <div className="mt-4 space-y-2">
-            {shipments.map((s) => (
-              <div key={s.sellerId} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-sand/50 px-4 py-3 text-sm">
-                <div className="min-w-0">
-                  <p className="font-semibold">{t("From our warehouse")} <span className="font-normal text-muted">· {s.shipsFrom}</span></p>
-                  <p className="text-xs text-muted">{t(MODE_LABEL[s.mode])}{s.pallets ? ` · ${s.pallets} ${t(s.pallets > 1 ? "pallets" : "pallet")}` : ""} · {s.weightLbs.toLocaleString()} {t("lbs")} · {t(s.transitDays)}</p>
-                  {s.notes.map((n) => <p key={n} className="text-xs text-ink/70">{translateShipNote(n, t)}</p>)}
-                </div>
-                <p className="font-display font-bold">{!zipOk ? "—" : s.totalCents ? usd(s.totalCents) : t("Free")}</p>
-              </div>
-            ))}
-          </div>
-        </Step>
-
-        <Step n={3} title={config.paymentTitle}>
+        <Step n={2} title={config.paymentTitle}>
           <PaymentSelect name="paymentMethod" options={paymentOptions} value={payment} onChange={setPayment} />
+          <div className="mt-4 rounded-xl bg-sand/60 p-4 text-sm leading-relaxed text-ink/80" role="note">
+            <p className="font-semibold text-ink">{t("Payment instructions")}</p>
+            <p className="mt-2">{t("After you place your order, we will email you instructions for paying with {method}. Use your order number as the payment reference.", { method: paymentOptions.find(option => option.id === payment)?.name ?? t("your selected payment method") })}</p>
+            <p className="mt-2">{t("Your order will ship after our team confirms that payment has been received. We will send your shipping and tracking details when your order is dispatched.")}</p>
+          </div>
           {paymentOptions.some((o) => o.locked) && (
             <a href={lh("/account/verification")} className="mt-2 inline-block text-xs font-semibold text-signal-dark hover:underline">{t("Verify your business to unlock Net 30 terms")}<NextIcon /></a>
-          )}
-          {payment === "CARD" && (
-            <div className="mt-4 rounded-xl p-4 text-sm text-muted">
-              Card entry appears here once Stripe is connected (see README<PathSep />Payments). For now, orders are recorded and marked confirmed.
-            </div>
           )}
           {(poField.show || phoneField.show) && (
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -194,7 +151,7 @@ export function CheckoutForm(props: {
           )}
         </Step>
 
-        <Step n={4} title={t("Review & place order")} className="max-lg:order-last">
+        <Step n={3} title={t("Review & place order")} className="max-lg:order-last">
           <label className="flex items-start gap-3 text-sm">
             <input type="checkbox" name="terms" required className="mt-1 h-4 w-4 shrink-0 accent-signal" />
             <span>
@@ -237,7 +194,7 @@ export function CheckoutForm(props: {
           <dl className="space-y-2 px-4 py-4 text-sm sm:px-5">
             <div className="flex justify-between"><dt>{t("Subtotal")}</dt><dd>{usd(subtotalCents)}</dd></div>
             {discountCents > 0 && <div className="flex justify-between text-moss"><dt>{translateMessage(t(discountLabel || `Promo ${promoCode}`), t)}</dt><dd>−{usd(discountCents)}</dd></div>}
-            <div className="flex justify-between"><dt>{t(method === "PICKUP" ? "Warehouse pickup" : "Freight")}</dt><dd>{!zipOk ? t("Enter ZIP") : freight ? usd(freight) : t("Free")}</dd></div>
+            <div className="flex justify-between"><dt>{t("Shipping")}</dt><dd>{freight ? usd(freight) : t("Free")}</dd></div>
             <div className="flex justify-between gap-3"><dt>{t("Sales tax")}</dt><dd className="text-right">{t(taxExempt ? "Exempt (certificate on file)" : "Calculated on invoice")}</dd></div>
             <div className="flex justify-between pt-3 text-base font-bold"><dt>{t("Total")}</dt><dd className="font-display text-xl">{usd(total)}</dd></div>
           </dl>

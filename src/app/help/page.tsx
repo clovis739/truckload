@@ -4,6 +4,7 @@ import { getHelpArticles } from "@/lib/content";
 import { blocksText } from "@/lib/blocks";
 import { pageMetadata } from "@/lib/seo";
 import { getI18n } from "@/i18n/server";
+import { PageHero } from "@/components/content/PageHero";
 
 // Help searches (?q=) canonicalise to /help and are kept out of the index.
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
@@ -11,7 +12,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   return pageMetadata({
     title: "Help center",
     description:
-      "Answers on ordering, payment, Net 30 terms, condition grades, freight and delivery, manifest discrepancies and managing your account.",
+      "Answers on ordering, payment, condition grades, delivery, manifest discrepancies and managing your account.",
     path: "/help",
     noIndex: !!q?.trim(),
   });
@@ -31,14 +32,11 @@ export default async function HelpCenter({ searchParams }: { searchParams: Promi
   ];
   return (
     <>
-      <section >
-        <div className="container-pp py-10 sm:py-14 text-center">
-          <h1 className="font-display text-3xl sm:text-4xl font-bold">{t("How can we help?")}</h1>
-          <form className="mx-auto mt-6 max-w-xl">
-            <input name="q" type="search" aria-label={t("Search help articles")} defaultValue={q} placeholder={t("Search: freight, Net 30, promo codes…")} className="input rounded-full py-3.5 text-base" />
-          </form>
-        </div>
-      </section>
+      <PageHero bg="aisleTeam" align="center" eyebrow={t("Help center")} title={t("How can we help?")}>
+        <form className="mx-auto max-w-xl">
+          <input name="q" type="search" aria-label={t("Search help articles")} defaultValue={q} placeholder={t("Search: shipping, payments, promo codes…")} className="input rounded-full border-white/40 py-3.5 text-base text-ink shadow-[0_10px_30px_rgba(0,0,0,0.18)]" />
+        </form>
+      </PageHero>
       <div className="container-pp py-10 sm:py-12">
         {term ? (
           <section className="mx-auto max-w-3xl">

@@ -3,8 +3,10 @@ import {
   BadgeCheck,
   BarChart3,
   Boxes,
+  ChevronRight,
   CircleDollarSign,
   FileText,
+  Hourglass,
   Image as ImageIcon,
   Mail,
   Package,
@@ -18,6 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { requireStaff } from "@/lib/auth";
+import { inventoryScope } from "@/lib/admin-scope";
 import { can } from "@/lib/permissions";
 import { db } from "@/lib/db";
 import { money, timeAgo } from "@/lib/format";
@@ -67,33 +70,39 @@ export default async function DashboardOverview({ searchParams }: { searchParams
   const canInbox = can(user.role, "inbox");
   const canLots = can(user.role, "lots");
   const canActivity = can(user.role, "activity");
+  // "Today" matches the orders list's date filter, which works in UTC days.
+  const today = new Date().toISOString().slice(0, 10);
+  const todayStart = new Date(`${today}T00:00:00Z`);
 
-  const [m, cats, inStock, views, pending, unshipped, oldestUnshipped, pendingCerts, openInquiries, soldOut, lowStock, recentOrders, recentActivity] = await Promise.all([
+  const [m, cats, inStock, views, pending, unshipped, oldestUnshipped, pendingCerts, openInquiries, soldOut, lowStock, recentOrders, recentActivity, todayOrders, unpaid, lowStockCount] = await Promise.all([
     salesMetrics(win),
     categoryRevenue(win),
-    db.lot.count({ where: { sellerId: seller.id, status: "ACTIVE" } }),
-    db.lot.aggregate({ where: { sellerId: seller.id }, _sum: { views: true } }),
+    db.lot.count({ where: { ...inventoryScope(user.role, seller.id), status: "ACTIVE" } }),
+    db.lot.aggregate({ where: inventoryScope(user.role, seller.id), _sum: { views: true } }),
     db.order.count({ where: { status: "PENDING" } }),
     db.order.count({ where: { status: "CONFIRMED" } }),
     db.order.findFirst({ where: { status: "CONFIRMED" }, orderBy: { createdAt: "asc" }, select: { createdAt: true } }),
     canInbox ? db.user.count({ where: { certStatus: "PENDING" } }) : 0,
     canInbox ? db.inquiry.count({ where: { handled: false } }) : 0,
-    canLots ? db.lot.count({ where: { sellerId: seller.id, status: "SOLD_OUT" } }) : 0,
-    canLots ? db.lot.findMany({ where: { sellerId: seller.id, status: "ACTIVE", available: { lte: 2 }, orderItems: { some: {} } }, orderBy: { available: "asc" }, take: 5, select: { id: true, title: true, available: true } }) : [],
+    canLots ? db.lot.count({ where: { ...inventoryScope(user.role, seller.id), status: "SOLD_OUT" } }) : 0,
+    canLots ? db.lot.findMany({ where: { ...inventoryScope(user.role, seller.id), status: "ACTIVE", available: { lte: 2 }, orderItems: { some: {} } }, orderBy: { available: "asc" }, take: 5, select: { id: true, title: true, available: true } }) : [],
     db.order.findMany({ orderBy: { createdAt: "desc" }, take: 6, include: { user: { select: { name: true, businessName: true } } } }),
     canActivity ? db.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 8 }) : [],
+    db.order.aggregate({ where: { createdAt: { gte: todayStart }, status: { not: "CANCELLED" } }, _count: { _all: true }, _sum: { totalCents: true } }),
+    db.order.aggregate({ where: { status: { in: ["PENDING", "CONFIRMED"] }, paidAt: null }, _count: { _all: true }, _sum: { totalCents: true } }),
+    canLots ? db.lot.count({ where: { ...inventoryScope(user.role, seller.id), status: "ACTIVE", available: { lte: 2 }, orderItems: { some: {} } } }) : 0,
   ]);
 
   const totalViews = views._sum.views ?? 0;
   const statusCounts = ORDER_STATUSES.map((s) => ({ s, n: m.orders.filter((o) => o.status === s).length }));
   const labels = win.keys.map(dayLabel);
   const attention: Attention[] = [
-    { key: "pending", icon: Receipt, tone: "amber" as const, title: "Orders to confirm", detail: "Wire / Net 30 orders waiting for payment or confirmation.", href: "/dashboard/orders?status=PENDING", count: pending },
+    { key: "pending", icon: Receipt, tone: "amber" as const, title: "Orders to confirm", detail: "Orders waiting for payment or confirmation.", href: "/dashboard/orders?status=PENDING", count: pending },
     { key: "unshipped", icon: Truck, tone: "ink" as const, title: "Confirmed orders to ship", detail: oldestUnshipped ? `Oldest placed ${timeAgo(oldestUnshipped.createdAt)}.` : "", href: "/dashboard/orders?status=CONFIRMED&sort=created&dir=asc", count: unshipped },
-    { key: "certs", icon: BadgeCheck, tone: "amber" as const, title: "Resale certificates to review", detail: "Approval unlocks Net 30 terms.", href: "/dashboard/inbox?tab=certs", count: pendingCerts },
+    { key: "certs", icon: BadgeCheck, tone: "amber" as const, title: "Resale certificates to review", detail: "Review eligibility for tax-exempt checkout.", href: "/dashboard/inbox?tab=certs", count: pendingCerts },
     { key: "inquiries", icon: Mail, tone: "ink" as const, title: "Unanswered messages", detail: "Contact and program requests.", href: "/dashboard/inbox?tab=messages", count: openInquiries },
     { key: "soldout", icon: PackageX, tone: "ink" as const, title: "Lots sold out", detail: "Restock, or leave them as sold.", href: "/dashboard/lots?status=SOLD_OUT", count: soldOut },
-    { key: "low", icon: Boxes, tone: "ink" as const, title: "Selling lots with ≤ 2 left", detail: lowStock.map((l) => `${l.title} (${l.available})`).slice(0, 2).join(" · "), href: "/dashboard/lots?status=ACTIVE&sort=created", count: lowStock.length },
+    { key: "low", icon: Boxes, tone: "ink" as const, title: "Selling lots with ≤ 2 left", detail: lowStock.map((l) => `${l.title} (${l.available})`).slice(0, 2).join(" · "), href: "/dashboard/lots?stock=low", count: lowStock.length },
   ].filter((a) => a.count > 0);
 
   const hint = `vs previous ${range} days`;
@@ -105,11 +114,38 @@ export default async function DashboardOverview({ searchParams }: { searchParams
         actions={
           <>
             <RangeSwitcher base="/dashboard" current={range} />
-            {canLots && <Link href="/dashboard/new" className="btn-primary"><Plus aria-hidden className="h-4 w-4" /> New lot</Link>}
+            {canLots && <Link href="/dashboard/new" className="btn-primary"><Plus aria-hidden className="h-4 w-4" /> Add product</Link>}
           </>
         }
       />
 
+      <section aria-labelledby="today-heading" className="mb-6">
+        <h2 id="today-heading" className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-muted">Today</h2>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+          <TodayTile href={`/dashboard/orders?from=${today}&to=${today}`} icon={ShoppingBag} label="Orders today" value={todayOrders._count._all.toLocaleString()} hint="Placed since midnight (UTC)" />
+          <TodayTile href={`/dashboard/orders?from=${today}&to=${today}`} icon={CircleDollarSign} label="Sales today" value={money(todayOrders._sum.totalCents ?? 0)} hint="Order totals, not cancelled" />
+          <TodayTile
+            href="/dashboard/orders?status=UNPAID"
+            icon={Hourglass}
+            label="Awaiting payment"
+            value={unpaid._count._all.toLocaleString()}
+            hint={unpaid._count._all ? `${money(unpaid._sum.totalCents ?? 0)} still owed` : "Nothing owed right now"}
+            tone={unpaid._count._all ? "amber" : undefined}
+          />
+          {canLots && (
+            <TodayTile
+              href="/dashboard/lots?stock=low"
+              icon={Boxes}
+              label="Low stock"
+              value={lowStockCount.toLocaleString()}
+              hint={lowStockCount ? "Selling lots with 2 or fewer left" : "Stock looks healthy"}
+              tone={lowStockCount ? "rust" : undefined}
+            />
+          )}
+        </div>
+      </section>
+
+      <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-muted">Last {range} days</h2>
       <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
         <StatCard label={`Revenue (${range} days)`} value={money(m.revenue)} icon={CircleDollarSign} href={`/dashboard/analytics?range=${range}`} delta={delta(m.revenue, m.prevRevenue)} hint={hint}>
           <Sparkline values={m.revenueDaily} label="Daily revenue" />
@@ -242,5 +278,27 @@ export default async function DashboardOverview({ searchParams }: { searchParams
         )}
       </div>
     </>
+  );
+}
+
+/** Big clickable "today" number on the home screen. */
+function TodayTile({ href, icon: Icon, label, value, hint, tone }: { href: string; icon: LucideIcon; label: string; value: string; hint: string; tone?: "amber" | "rust" }) {
+  const ring = tone === "amber" ? "ring-amber-300" : tone === "rust" ? "ring-rust/40" : "ring-transparent";
+  const chip = tone === "amber" ? "bg-amber-100 text-amber-800" : tone === "rust" ? "bg-rust/10 text-rust" : "bg-sand text-ink";
+  return (
+    <Link
+      href={href}
+      className={`group flex min-w-0 flex-col rounded-2xl bg-white p-4 ring-1 ${ring} transition hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-18px_rgba(13,37,61,0.45)] focus-visible:outline-2 focus-visible:outline-signal sm:p-5`}
+    >
+      <span className="flex items-center justify-between gap-2">
+        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${chip}`}>
+          <Icon aria-hidden className="h-[18px] w-[18px]" />
+        </span>
+        <ChevronRight aria-hidden className="h-4 w-4 text-muted transition group-hover:translate-x-0.5 group-hover:text-ink" />
+      </span>
+      <span className="mt-3 block text-xs font-medium text-muted">{label}</span>
+      <span className="mt-0.5 block truncate font-display text-2xl font-bold tabular-nums sm:text-3xl">{value}</span>
+      <span className="mt-1 block truncate text-xs text-muted">{hint}</span>
+    </Link>
   );
 }

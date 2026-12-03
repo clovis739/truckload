@@ -16,6 +16,7 @@ import { FilterButtons, Pagination, SortHeader } from "@/components/admin/ListCo
 import { StatCard } from "@/components/admin/StatCard";
 import { Select } from "@/components/ui/Select";
 import { CI } from "@/lib/dbText";
+import { NOT_PLACEHOLDER } from "@/lib/guest";
 
 export const metadata = { title: "Customers" };
 
@@ -37,6 +38,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   const page = parsePage(sp.page);
 
   const where: Prisma.UserWhereInput = {
+    // Guest records that never checked out only held a cart (see src/lib/guest.ts).
+    ...NOT_PLACEHOLDER,
     ...(role === "BUYER" ? { role: { notIn: ["ADMIN", "MANAGER", "EDITOR"] } } : role === "STAFF" ? { role: { in: ["ADMIN", "MANAGER", "EDITOR"] } } : role ? { role } : {}),
     ...(cert ? { certStatus: cert } : {}),
     ...(pro ? { isPro: true } : {}),
@@ -54,8 +57,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
     db.order.groupBy({ by: ["userId"], where: { status: { in: [...REVENUE_STATUSES] } }, _sum: { totalCents: true } }),
     db.order.groupBy({ by: ["userId"], where: { status: { not: "CANCELLED" } }, _count: { _all: true }, _max: { createdAt: true } }),
     Promise.all([
-      db.user.count({ where: { role: { notIn: ["ADMIN", "MANAGER", "EDITOR"] } } }),
-      db.user.count({ where: { createdAt: { gte: since30 }, role: { notIn: ["ADMIN", "MANAGER", "EDITOR"] } } }),
+      db.user.count({ where: { ...NOT_PLACEHOLDER, role: { notIn: ["ADMIN", "MANAGER", "EDITOR"] } } }),
+      db.user.count({ where: { ...NOT_PLACEHOLDER, createdAt: { gte: since30 }, role: { notIn: ["ADMIN", "MANAGER", "EDITOR"] } } }),
       db.user.count({ where: { certStatus: "PENDING" } }),
       db.user.count({ where: { isPro: true } }),
     ]),
@@ -142,6 +145,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
               header: "Status",
               cell: (u) => (
                 <span className="inline-flex flex-wrap gap-1">
+                  {u.role === "GUEST" && <Badge tone="muted">Guest</Badge>}
                   {asRole(u.role) !== "BUYER" && <Badge tone={ROLE_INFO[asRole(u.role)].tone}>{ROLE_INFO[asRole(u.role)].label}</Badge>}
                   {u.certStatus !== "NONE" && <StatusPill status={u.certStatus} label={u.certStatus === "PENDING" ? "Cert pending" : u.certStatus === "APPROVED" ? "Verified" : "Cert rejected"} />}
                   {u.isPro && <Badge tone="signal">Pro</Badge>}

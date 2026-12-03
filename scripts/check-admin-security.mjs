@@ -6,22 +6,34 @@ import { SignJWT } from "jose";
 process.env.AUTH_SECRET = "admin-security-test-secret-only-never-use-in-production";
 process.env.FORCE_HTTPS = "0";
 delete process.env.MAINTENANCE_MODE;
+
 const require = createRequire(import.meta.url);
 const { NextRequest } = require("next/server");
 const { unstable_doesMiddlewareMatch } = require("next/experimental/testing/server");
 const { middleware, config } = require("../src/middleware.ts");
-const { signSession, verifySession } = require("../src/lib/session.ts");
+const { signSession, verifySession, passwordTag } = require("../src/lib/session.ts");
+const fixturePasswordHash = "fixture-password-hash-not-a-live-credential";
+const credentialTag = await passwordTag(fixturePasswordHash);
 const { can, PERMS } = require("../src/lib/permissions.ts");
 
 let checks = 0;
 const check = (value, message) => { assert.ok(value, message); checks++; };
 const tokens = {};
 for (const role of ["ADMIN", "MANAGER", "EDITOR", "BUYER", "SELLER", "UNKNOWN"]) {
-  tokens[role] = await signSession({ userId: "fixture-user", role, name: "Fixture" });
+  tokens[role] = await signSession({ userId: "fixture-user", role, name: "Fixture", credentialTag });
 }
 const request = (path, token) => new NextRequest(`https://example.test${path}`, {
   headers: token ? { cookie: `pp_session=${token}` } : {},
 });
+
+for (const path of ["/checkout", "/es/checkout"]) {
+  const res = await middleware(request(path));
+  check(!res.headers.has("location"), "Guest checkout can display the WhatsApp ordering alternative");
+}
+for (const path of ["/cart", "/orders", "/account"]) {
+  const res = await middleware(request(path));
+  check(new URL(res.headers.get("location")).pathname === "/login", "Buyer account pages still require sign-in");
+}
 
 for (const path of ["/dashboard", "/dashboard/staff", "/dashboard/orders/export", "/dashboard/lots/fixture.css"]) {
   check(unstable_doesMiddlewareMatch({ config, url: `https://example.test${path}` }), `Middleware must match ${path}`);
@@ -82,7 +94,7 @@ Module._load = function (id, parent, isMain) {
     redirect: () => { throw new Error("unexpected-redirect"); },
   };
   if (Module._resolveFilename(id, parent) === dbPath) return { db: {
-    user: { findUnique: async () => currentRole ? { id: "fixture-user", role: currentRole, name: "Fixture" } : null },
+    user: { findUnique: async () => currentRole ? { id: "fixture-user", role: currentRole, name: "Fixture", passwordHash: fixturePasswordHash } : null },
     seller: { findFirst: async () => { storeReads++; return { id: "fixture-store" }; } },
   } };
   return load.call(this, id, parent, isMain);

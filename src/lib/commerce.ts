@@ -98,7 +98,7 @@ export const ORDER_STATUS_LABEL: Record<string, string> = {
 export const PAYMENT_LABEL: Record<string, string> = {
   CARD: "Card",
   NET30: "Net 30",
-  WIRE: "Bank transfer",
+  WIRE: "Wire transfer",
   ZELLE: "Zelle",
   APPLE_PAY: "Apple Pay",
   CHIME: "Chime",
@@ -114,9 +114,8 @@ export const DELIVERY_LABEL: Record<string, string> = { FREIGHT: "Freight delive
 export const CARRIERS = ["", "Estes", "Old Dominion", "XPO", "R+L Carriers", "Saia", "FedEx Freight", "UPS", "FedEx", "USPS", "Own truck", "Other"];
 
 export function isPaid(o: { paidAt: Date | null; paymentMethod: string; status: string; dueNowCents?: number; totalCents?: number }) {
-  // Warehouse-visit orders with a deposit are only fully paid once the balance is recorded (paidAt).
-  if (o.dueNowCents && o.totalCents && o.dueNowCents < o.totalCents) return !!o.paidAt;
-  return !!o.paidAt || (o.paymentMethod === "CARD" && o.status !== "CANCELLED");
+  // A method name or a confirmed order does not prove payment. Future gateways must set paidAt too.
+  return !!o.paidAt;
 }
 
 export type OrderFilters = {
@@ -140,7 +139,7 @@ export function parseOrderFilters(sp: SP): OrderFilters {
   const to = one(sp.to);
   return {
     q: one(sp.q).trim().slice(0, 100),
-    status: (ORDER_STATUSES as readonly string[]).includes(status) || status === "OPEN" ? status : "",
+    status: (ORDER_STATUSES as readonly string[]).includes(status) || status === "OPEN" || status === "UNPAID" ? status : "",
     pay: /^[A-Z0-9_]{2,24}$/.test(pay) ? pay : "",
     delivery: DELIVERY_LABEL[delivery] ? delivery : "",
     from: isDate(from) ? from : "",
@@ -159,7 +158,14 @@ export function dateRangeWhere(from: string, to: string): Prisma.DateTimeFilter 
 export function orderWhere(f: OrderFilters): Prisma.OrderWhereInput {
   const created = dateRangeWhere(f.from, f.to);
   return {
-    ...(f.status === "OPEN" ? { status: { in: ["PENDING", "CONFIRMED"] } } : f.status ? { status: f.status } : {}),
+    // OPEN = needs action; UNPAID = still owed money (not cancelled, no payment recorded).
+    ...(f.status === "OPEN"
+      ? { status: { in: ["PENDING", "CONFIRMED"] } }
+      : f.status === "UNPAID"
+        ? { status: { in: ["PENDING", "CONFIRMED"] }, paidAt: null }
+        : f.status
+          ? { status: f.status }
+          : {}),
     ...(f.pay ? { paymentMethod: f.pay } : {}),
     ...(f.delivery ? { deliveryMethod: f.delivery } : {}),
     ...(created ? { createdAt: created } : {}),

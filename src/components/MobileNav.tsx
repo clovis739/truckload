@@ -71,7 +71,7 @@ export function MobileNav({ user, cartCount, links, categoryGroups = [] }: { use
   const link = "flex min-h-11 items-center rounded-lg px-3 py-2 hover:bg-sand";
 
   const drawer = (
-    <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label={tr("Site menu")} data-lenis-prevent>
+    <div className="fixed inset-0 z-[60] xl:hidden" role="dialog" aria-modal="true" aria-label={tr("Site menu")} data-lenis-prevent>
       <button
         type="button"
         aria-label={tr("Close menu")}
@@ -210,11 +210,11 @@ export function MobileNav({ user, cartCount, links, categoryGroups = [] }: { use
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="grid h-10 w-10 place-items-center rounded-full hover:bg-sand lg:hidden"
+        className="grid h-10 w-10 place-items-center rounded-full bg-navy text-white transition-colors hover:bg-ink-2 xl:hidden"
         aria-label={tr("Open menu")}
         aria-expanded={open}
       >
-        <Menu aria-hidden className="h-6 w-6" strokeWidth={1.8} />
+        <Menu aria-hidden className="h-5 w-5" strokeWidth={2} />
       </button>
       {mounted && render && createPortal(drawer, document.body)}
     </>

@@ -24,6 +24,19 @@ async function main() {
   await assert.rejects(sendEmail({ ...message, to: "example.com" }), /address is invalid/);
   globalThis.fetch = async () => new Response(JSON.stringify({ message: "private provider details" }), { status: 403 });
   await assert.rejects(sendEmail(message), /^Error: Email provider rejected the request \(403\)$/);
+  globalThis.fetch = async () => new Response("private non-JSON provider details", { status: 502 });
+  await assert.rejects(sendEmail(message), /^Error: Email provider rejected the request \(502\)$/);
+  for (const id of [undefined, null, 123, "", " "]) {
+    globalThis.fetch = async () => new Response(JSON.stringify({ id }), { status: 200 });
+    await assert.rejects(sendEmail(message), /^Error: Email provider rejected the request \(200\)$/);
+  }
+  globalThis.fetch = async (_url, options) => {
+    const payload = JSON.parse(String(options?.body));
+    assert.equal(payload.reply_to, "team@example.com");
+    assert.equal((options?.headers as Record<string, string>)["Idempotency-Key"], "fixture/test");
+    return new Response(JSON.stringify({ id: "fixture-message" }));
+  };
+  await sendEmail({ ...message, replyTo: undefined, idempotencyKey: "fixture/test" });
   delete process.env.RESEND_API_KEY;
   await assert.rejects(sendEmail(message), /Email is not configured/);
   console.log("Email request and failure handling checks passed. No emails sent.");

@@ -5,10 +5,10 @@ export const LEGAL: Article[] = [
   {
     slug: "terms", title: "Terms of Service", date: "2026-09-23", excerpt: "The rules for buying from PalletPort.",
     body: [
-      { h: "1. Who we are", p: ["PalletPort sells liquidation inventory that we own and hold in our own warehouse to businesses that buy it for resale (\"Buyers\"). We are the seller of record for every lot on this site."] },
+      { h: "1. Who we are", p: ["PalletPort sells liquidation inventory that we own to businesses that buy it for resale (\"Buyers\"). We are the seller of record for every lot on this site."] },
       { h: "2. Business accounts", p: ["Accounts are for businesses. You confirm that you are buying or selling for business purposes and that the information you give us is accurate."] },
       { h: "3. Listings and condition", p: ["We describe every lot as accurately as we can, including condition grade and manifest. Lots are sold as-is according to the listed grade. Manifest counts may vary slightly; see the Return & Refund Policy for remedies."] },
-      { h: "4. Orders and payment", p: ["An order is a binding offer to buy. Payment is taken by the method you select. Net 30 terms are available only to approved Buyers and are due 30 days after delivery."] },
+      { h: "4. Orders and payment", p: ["An order is a binding offer to buy. Choose an available payment method at checkout and follow the instructions provided. Your order ships after our team confirms payment."] },
       { h: "5. What we don't sell", p: ["We do not knowingly sell recalled, counterfeit, stolen or hazardous goods, or items whose sale is restricted by law. If you find one in a lot, contact us and we'll resolve it."] },
       { h: "6. Liability", p: ["To the extent permitted by law, PalletPort's liability for any claim is limited to the fees we received for the transaction concerned."] },
       { h: "7. Changes", p: ["We may update these terms. Continued use after an update means you accept the new terms."] },
@@ -25,7 +25,7 @@ export const LEGAL: Article[] = [
   {
     slug: "cookies", title: "Cookie Policy", date: "2026-09-23", excerpt: "The small number of cookies we use.",
     body: [
-      { p: ["PalletPort uses a session cookie to keep you signed in and a short-lived cookie to remember a promo code in your cart. We do not use advertising cookies.", "We use Google Analytics to understand how visitors use the site (pages viewed, how they arrived, and completed orders, counted in aggregate). It sets first-party cookies named _ga and _ga_<ID> that last up to two years. Google signals and ad personalisation are turned off. If your browser sends a Global Privacy Control signal, Google Analytics does not run for you. You can also block these cookies in your browser settings or with Google’s opt-out add-on at tools.google.com/dlpage/gaoptout.", "Our live chat box is provided by Smartsupp. It uses its own cookies to keep your conversation open as you move between pages and to recognise you if you come back."] },
+      { p: ["PalletPort uses a session cookie to keep you signed in, a cookie that keeps your cart when you shop as a guest without an account, and a short-lived cookie to remember a promo code in your cart. We do not use advertising cookies.", "We use Google Analytics to understand how visitors use the site (pages viewed, how they arrived, and completed orders, counted in aggregate). It sets first-party cookies named _ga and _ga_<ID> that last up to two years. Google signals and ad personalisation are turned off. If your browser sends a Global Privacy Control signal, Google Analytics does not run for you. You can also block these cookies in your browser settings or with Google’s opt-out add-on at tools.google.com/dlpage/gaoptout.", "Our live chat box is provided by Smartsupp. It uses its own cookies to keep your conversation open as you move between pages and to recognise you if you come back."] },
     ],
   },
   {
@@ -59,7 +59,7 @@ export const LEGAL: Article[] = [
       { h: "Refunds", p: [
         "When an approved return reaches us, we inspect it. Depending on the order and the condition it comes back in, we'll issue a refund, a replacement, store credit or a partial refund.",
         "Refunds go back to the original payment method wherever possible.",
-        "Warehouse visit deposits: the payment made to confirm a warehouse visit is refundable if the product doesn't match its listing when you inspect it at your visit.",
+        "For a pickup deposit paid before warehouse bookings were discontinued, the deposit remains refundable if the product does not match its listing when inspected. Contact our team about an existing deposit.",
       ] },
     ],
   },

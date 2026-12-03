@@ -12,7 +12,7 @@ export const HELP: Article[] = [
     excerpt: "Add lots to your cart and check out at the listed price.",
     body: [
       { p: ["Every lot has one fixed price. Open a lot, check the manifest and condition grade, choose a quantity if more than one is in stock, then select Add to cart. Buy now takes you straight to checkout."] },
-      { p: ["At checkout, enter your delivery details and choose how to pay. Freight to your ZIP is added to the order total, and you can see an estimate on the lot page first."] },
+      { p: ["At checkout, enter your delivery details and choose how to pay. No account is needed: guests just add an email for the order confirmation, and can create an account afterwards if they want one. Freight to your ZIP is added to the order total, and you can see an estimate on the lot page first."] },
       { p: ["See the full guide on the How to order page."] },
     ],
   },
@@ -25,16 +25,16 @@ export const HELP: Article[] = [
     slug: "who-can-buy", category: "Buying", title: "Who can buy on PalletPort?",
     excerpt: "PalletPort is a wholesale store for businesses that resell goods.",
     body: [
-      { p: ["Any business that resells merchandise can open a buyer account — bin stores, discount shops, online resellers, flea-market vendors, refurbishers and exporters. You can browse without an account; you'll need one to add lots to your cart."] },
-      { h: "Do I need a resale certificate?", p: ["Not to buy with a card or wire transfer. A verified resale certificate unlocks Net 30 terms and tax-exempt checkout where it applies. Add yours under Account → Business verification."] },
+      { p: ["Any business that resells merchandise can open a buyer account — bin stores, discount shops, online resellers, flea-market vendors, refurbishers and exporters. You don't need an account to buy: check out as a guest with just your email. A free account is optional and lets you see all your orders in one place, save lots and apply for Net 30 terms."] },
+      { h: "Do I need a resale certificate?", p: ["A resale certificate is optional. Add yours under Account → Business verification for tax-exempt checkout where it applies."] },
     ],
   },
   {
-    slug: "payment-options", category: "Buying", title: "Payment options and Net 30 terms",
-    excerpt: "Pay by card, wire/ACH, or Net 30 once your business is verified.",
+    slug: "payment-options", category: "Buying", title: "Payment options",
+    excerpt: "Pay with Zelle or Chime. We send payment instructions after you order.",
     body: [
-      { list: ["Card — charged when we confirm your order.", "Wire / ACH — we email bank details; the order ships once funds clear.", "Net 30 — for verified resellers. The invoice is due 30 days after delivery."] },
-      { h: "How is Net 30 approved?", p: ["Submit your resale certificate number and issuing state. Our team reviews submissions within one business day. Approval limits are based on order history and may increase over time."] },
+      { list: ["Zelle — we send payment details after you order. Include your order number with the payment.", "Chime — we send payment details after you order. Include your order number with the payment.", "Your order stays pending until our team confirms your payment."] },
+      { h: "How do I get payment details?", p: ["Place your order on the site to receive payment instructions, or use the WhatsApp ordering button to contact our team directly."] },
     ],
   },
   {
@@ -65,9 +65,9 @@ export const HELP: Article[] = [
     slug: "freight-and-delivery", category: "Orders & freight", title: "How freight and delivery work",
     excerpt: "Pallets ship LTL freight. Here's what to expect on delivery day.",
     body: [
-      { p: ["Shipping costs $100 per order for pallets, truckloads and case packs, regardless of order value, quantity or destination within our delivery area. Liftgate and residential delivery are included where applicable. Warehouse pickup is free by appointment. When we ship, you'll see tracking on your order page."] },
+      { p: ["Shipping costs $100 per order for pallets, truckloads and case packs, regardless of order value, quantity or destination within our delivery area. Liftgate and residential delivery are included where applicable. When we ship, you'll see tracking on your order page."] },
       { h: "Dock or liftgate?", p: ["If your location has a loading dock, tick the dock box at checkout. Otherwise the carrier will bring a liftgate truck and lower pallets to the ground. Make sure you have a pallet jack or help to move them."] },
-      { h: "Warehouse pickup", p: ["Pickup from our warehouse is by appointment. Book a warehouse visit from any lot page: pick a weekday (Monday to Friday) and a 50-minute time at least 45 hours ahead. Orders of $600 or more pay a refundable 35% deposit to confirm; smaller orders pay in full. There's no walk-in store. Please don't travel until your visit is confirmed."] },
+      { h: "Pickup", p: ["Every order ships to your address. We don't offer pickup or visits."] },
     ],
   },
   {
@@ -85,7 +85,7 @@ export const HELP: Article[] = [
   {
     slug: "manifest-discrepancies", category: "Orders & freight", title: "What if the manifest doesn't match?",
     excerpt: "Small variances are normal; large ones are covered.",
-    body: [{ p: ["Manifests are prepared by our warehouse team and small count variances happen. If the order doesn't match its written listing in a material way, contact us within 15 days of pickup or delivery (60 days for orders placed November 1 through December 31 each year) with your order number and photos. See our Return & Refund Policy."] }],
+    body: [{ p: ["Manifests are prepared by our team and small count variances happen. If the order doesn't match its written listing in a material way, contact us within 15 days of pickup or delivery (60 days for orders placed November 1 through December 31 each year) with your order number and photos. See our Return & Refund Policy."] }],
   },
   {
     slug: "reset-password", category: "Account & security", title: "Resetting your password",

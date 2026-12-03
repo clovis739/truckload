@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { cleanProductPhotos } from '../src/lib/product-photos';
 import { WAREHOUSE_ADDRESS, withWarehouseAddress } from '../src/lib/warehouse';
+import { isJaxInventory } from '../src/lib/jax-inventory';
 
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
 const old = read('prisma/export.json');
@@ -29,7 +30,7 @@ function jaxCategory(p: any) {
 }
 const categoryById = new Map(old.Category.map((c: any) => [c.id, c.slug]));
 const subById = new Map(old.Subcategory.map((s: any) => [s.id, s.slug]));
-const products: any[] = old.Lot.map((p: any) => ({
+const products: any[] = old.Lot.filter((p: any) => !isJaxInventory(p)).map((p: any) => ({
   slug: p.slug, title: p.title, description: cleanText(p.description), condition: p.condition,
   priceCents: p.priceCents, msrpCents: p.msrpCents, units: p.units, palletCount: p.palletCount,
   weightLbs: p.weightLbs, available: p.available, status: p.status, featured: Boolean(p.featured),
@@ -37,7 +38,7 @@ const products: any[] = old.Lot.map((p: any) => ({
   categorySlug: categoryById.get(p.categoryId), subcategorySlug: subById.get(p.subcategoryId) || null,
   manifest: old.ManifestItem.filter((m: any) => m.lotId === p.id).map((m: any) => ({ sku: m.sku, name: m.name, qty: m.qty, unitMsrpCents: m.unitMsrpCents })),
 }));
-for (const file of ['prisma/jax-products.json', 'prisma/supplier-products.json', 'prisma/goldstack-products.json']) {
+for (const file of ['prisma/supplier-products.json', 'prisma/goldstack-products.json']) {
   const snapshot = read(file);
   if (snapshot.products.length !== snapshot.total) throw new Error(`Incomplete snapshot: ${file}`);
   const jax = file.includes('jax-');
@@ -54,12 +55,25 @@ for (const file of ['prisma/jax-products.json', 'prisma/supplier-products.json',
     manifest: [],
   });
 }
+if (existsSync('prisma/truckload-products.json')) {
+  const truckloads = read('prisma/truckload-products.json');
+  if (truckloads.products.length !== truckloads.total) throw new Error('Incomplete truckload snapshot');
+  for (const p of truckloads.products) {
+    if (products.some(existing => existing.externalSku === p.externalSku)) continue;
+    products.push({
+      slug:p.slug,sku:`PP-${p.externalSku}`,externalSku:p.externalSku,externalUrl:p.url,title:p.title,description:p.description,
+      condition:p.condition,sourceCondition:p.conditionText,sourceDelivery:p.delivery,priceCents:p.priceCents,compareAtPriceCents:0,msrpCents:0,
+      units:p.units,palletCount:p.palletCount,weightLbs:p.weightLbs,available:p.available,status:p.status,featured:false,lotSize:p.lotSize,
+      brand:p.brand,images:photos(p.images),categorySlug:p.categorySlug,subcategorySlug:null,shipsFrom:p.shipsFrom,manifest:[],
+    });
+  }
+}
 for (const p of products) {
-  p.sku = skus.get(p.slug) || `PP-${randomBytes(6).toString('hex').toUpperCase()}`;
+  p.sku = skus.get(p.slug) || p.sku || `PP-${randomBytes(6).toString('hex').toUpperCase()}`;
   const saved = savedPrices.get(p.slug);
   if (saved) { p.priceCents = saved.priceCents; p.compareAtPriceCents = saved.compareAtPriceCents; }
-  p.shipsFrom = WAREHOUSE_ADDRESS;
-  if (!p.title || !p.description || !p.categorySlug || p.priceCents <= 0) throw new Error(`Incomplete product: ${p.slug}`);
+  if (!/^(?:L4S-TL-|OROTEX-TL-|SELECT-TL-)/.test(p.externalSku || '')) p.shipsFrom = WAREHOUSE_ADDRESS;
+  if (!p.title || !p.description || !p.categorySlug || (p.priceCents <= 0 && p.status !== 'DRAFT')) throw new Error(`Incomplete product: ${p.slug}`);
   for (const image of p.images) if (!image.startsWith('/') || image.includes('..') || !existsSync(`public${image}`)) throw new Error(`Unverified local photo: ${p.slug}`);
 }
 for (const key of ['slug', 'sku', 'externalSku']) {

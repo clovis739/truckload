@@ -45,7 +45,6 @@ const STATIC: { path: string; listing?: Prisma.LotWhereInput }[] = [
   { path: "/guides" },
   { path: "/blog" },
   { path: "/about" },
-  { path: "/liquidation-pallets-columbus-ohio" },
   { path: "/contact" },
   { path: "/pro" },
   { path: "/volume-buyers" },

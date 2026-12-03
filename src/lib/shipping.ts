@@ -64,7 +64,7 @@ function zoneBetween(shipsFrom: string, toZip?: string | null) {
 }
 
 function transit(zone: number, mode: Shipment["mode"]) {
-  if (mode === "PICKUP") return "Pick up by appointment";
+  if (mode === "PICKUP") return "Pickup";
   if (mode === "PARCEL") return zone <= 2 ? "2–3 business days" : "3–5 business days";
   if (mode === "TRUCKLOAD") return zone <= 2 ? "1–3 business days" : "3–5 business days";
   return zone <= 2 ? "2–4 business days" : zone <= 5 ? "4–6 business days" : "5–8 business days";
@@ -107,5 +107,5 @@ export const MODE_LABEL: Record<Shipment["mode"], string> = {
   PARCEL: "Parcel",
   LTL: "LTL freight",
   TRUCKLOAD: "Full truckload",
-  PICKUP: "Warehouse pickup (by appointment)",
+  PICKUP: "Pickup",
 };

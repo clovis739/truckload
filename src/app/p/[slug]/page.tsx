@@ -60,7 +60,7 @@ export default async function CustomPage({ params, searchParams }: { params: Par
       <div className="container-pp max-w-4xl py-8 sm:py-10">
         <article className="mx-auto min-w-0 max-w-2xl">
           {page.meta.cover && (
-            <SiteImage src={page.meta.cover} width={1000} ratio={16 / 9} sizes="(max-width: 1024px) 100vw, 720px" priority className="mb-8 aspect-[16/9] w-full rounded-2xl" />
+            <div className="pp-img mb-8 rounded-2xl"><SiteImage src={page.meta.cover} width={1000} ratio={16 / 9} sizes="(max-width: 1024px) 100vw, 720px" priority className="aspect-[16/9] w-full" /></div>
           )}
           <Blocks blocks={page.blocks} />
         </article>

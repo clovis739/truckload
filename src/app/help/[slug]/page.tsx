@@ -51,7 +51,7 @@ export default async function HelpArticle({ params, searchParams }: { params: Pa
           <h1 className="mb-2 break-words font-display text-2xl font-bold sm:text-3xl">{a.title}</h1>
           <p className="mb-8 text-base text-muted sm:text-lg">{a.excerpt}</p>
           <Blocks blocks={a.blocks} size="sm" />
-          <div className="mt-10 rounded-xl bg-white p-5 text-sm">
+          <div className="mt-10 rounded-xl border border-line bg-white p-5 text-sm">
             {t("Still stuck?")} <Link href={lh("/contact")} className="font-semibold text-signal-dark hover:underline">{t("Contact support")}</Link> {t("and we'll reply within one business day.")}
           </div>
         </article>

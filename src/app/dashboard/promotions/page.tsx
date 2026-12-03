@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TicketPercent } from "lucide-react";
 import { requireStaff } from "@/lib/auth";
+import { promotionScope } from "@/lib/admin-scope";
 import { db } from "@/lib/db";
 import { money } from "@/lib/format";
 import { promoState } from "@/lib/commerce";
@@ -21,9 +22,9 @@ export const metadata = { title: "Promotions" };
 
 export default async function Promotions({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const pageRaw = Math.floor(Number((await searchParams).page) || 1);
-  const { seller } = await requireStaff("promotions", "/dashboard/promotions");
+  const { user, seller } = await requireStaff("promotions", "/dashboard/promotions");
   const [promos, usage] = await Promise.all([
-    db.promo.findMany({ where: { OR: [{ sellerId: seller.id }, { sellerId: null }] }, orderBy: { createdAt: "desc" } }),
+    db.promo.findMany({ where: promotionScope(user.role, seller.id), orderBy: { createdAt: "desc" } }),
     db.order.groupBy({ by: ["promoCode"], where: { promoCode: { not: null }, status: { not: "CANCELLED" } }, _count: { _all: true }, _sum: { discountCents: true, totalCents: true } }),
   ]);
   const use = new Map(usage.map((u) => [u.promoCode, u]));
@@ -102,7 +103,7 @@ export default async function Promotions({ searchParams }: { searchParams: Promi
           />
           <Pagination base="/dashboard/promotions" params={{}} page={page} perPage={PER_PAGE} total={promos.length} />
         </Card>
-        <Card title="New promotion" className="h-fit">
+        <Card id="new" title="New promotion" className="h-fit scroll-mt-24">
           <NewPromoForm />
         </Card>
       </div>

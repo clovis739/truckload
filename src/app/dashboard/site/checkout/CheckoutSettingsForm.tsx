@@ -4,18 +4,12 @@ import { Card } from "@/components/admin/Card";
 import { Field, FormSection } from "@/components/admin/FormField";
 import { Select } from "@/components/ui/Select";
 import { saveCheckout } from "@/app/actions/site";
-import { BUILTIN_PAYMENT_IDS, PAYMENT_ICONS, type CheckoutSettings, type PaymentIcon } from "@/lib/settings-schema";
+import { PAYMENT_ICONS, type CheckoutSettings, type PaymentIcon } from "@/lib/settings-schema";
 import { PaymentMethodIcon, PAYMENT_ICON_LABEL } from "@/components/checkout/PaymentMethodIcon";
 import { SettingsForm, type FormCtx } from "../_components/SettingsForm";
 import { MediaField, SortableList, Switch, Text, getPath, setPath } from "../_components/fields";
 
 type F = FormCtx<CheckoutSettings>;
-
-const BUILTIN_NOTE: Record<string, string> = {
-  CARD: "Built-in: shows the card step. Turn it off if you don't take cards.",
-  WIRE: "Built-in: bank transfer. Orders stay Pending until you mark them paid.",
-  NET30: "Built-in: only buyers with an approved resale certificate can choose it.",
-};
 
 function FieldRow({ f, path, title }: { f: F; path: "fields.phone" | "fields.poNumber" | "fields.notes"; title: string }) {
   const shown = !!getPath(f.value, `${path}.show`);
@@ -65,26 +59,19 @@ export function CheckoutSettingsForm({ initial }: { initial: CheckoutSettings })
                 rowKey={(_, i) => `pm-${i}`}
                 render={(p, i) => {
                   const m = f.value.paymentMethods[i];
-                  const builtin = (BUILTIN_PAYMENT_IDS as readonly string[]).includes(m?.id ?? "");
                   return (
                     <div className="space-y-3">
                       <div className="flex items-center gap-3">
-                        <PaymentMethodIcon methodId={m?.id} icon={m?.icon ?? "card"} logo={m?.logo} />
+                        <PaymentMethodIcon methodId={m?.id} icon={m?.icon ?? "wallet"} logo={m?.logo} />
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-semibold">{m?.name || "New payment method"}</p>
-                          <p className="text-xs text-muted">{builtin ? BUILTIN_NOTE[m!.id] : "Manual payment: the order stays Pending until you mark it paid."}</p>
+                          <p className="text-xs text-muted">Manual payment: the order stays Pending until you mark it paid.</p>
                         </div>
                       </div>
                       <Switch f={f} path={`${p}.enabled`} label="Show at checkout" />
                       <div className="grid gap-3 sm:grid-cols-2">
                         <Text f={f} path={`${p}.name`} label="Name" max={40} required placeholder="e.g. Cash App" />
-                        {builtin ? (
-                          <Field label="Code" htmlFor={`pm-code-${i}`} hint="Built-in code (can't be changed).">
-                            <input id={`pm-code-${i}`} className="input bg-sand/50" value={m?.id} readOnly />
-                          </Field>
-                        ) : (
-                          <Text f={f} path={`${p}.id`} label="Code" max={24} required placeholder="CASH_APP" hint="Saved on each order. Capital letters, digits and _." />
-                        )}
+                        <Text f={f} path={`${p}.id`} label="Code" max={24} required placeholder="CUSTOM_PAYMENT" hint="Saved on each order. Capital letters, digits and _. Keep the code stable after taking orders." />
                       </div>
                       <Text f={f} path={`${p}.description`} label="Short note in the dropdown" max={120} />
                       <Text f={f} path={`${p}.instructions`} label="Payment instructions" rows={3} max={600} hint="Shown on the order page and in the confirmation email while the order is unpaid: where to send the money and what to include." />

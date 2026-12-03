@@ -18,17 +18,13 @@ export type ListingCopy = {
   faqs: { q: string; a: string }[];
 };
 
-const PICKUP_FAQ = {
-  q: "Can I pick up from your warehouse instead?",
-  a: "Yes, by appointment at our warehouse in {location}. Book a warehouse visit from any lot page: pick a weekday (Monday to Friday) and a 50-minute time at least 45 hours ahead. Orders of $600 or more pay a refundable 35% deposit to confirm; smaller orders pay in full. There's no walk-in store.",
-};
 
 export const LISTING_COPY: Record<ListingKey, ListingCopy> = {
   pallets: {
     lead: "Standard 48×40 pallets of returns, shelf pulls and overstock, shipped by LTL freight.",
     heading: "Buying liquidation pallets",
     intro: [
-      "A pallet lot is one or a few standard 48×40 pallets of customer returns, shelf pulls or overstock, stretch-wrapped in our warehouse in {location}. It's the size most bin stores, discount shops and online resellers buy week to week: enough stock to fill shelves, small enough to unload with a pallet jack.",
+      "A pallet lot is one or a few standard 48×40 pallets of customer returns, shelf pulls or overstock, stretch-wrapped and ready to ship. It's the size most bin stores, discount shops and online resellers buy week to week: enough stock to fill shelves, small enough to unload with a pallet jack.",
       "Every lot page has the full manifest with SKUs, quantities and retail values, plus the condition grade, unit count and price per unit. Read it before you order, and judge the lot by what those items sell for in your market rather than by the retail total.",
       "Pallets ship by LTL (less-than-truckload) freight. Enter your ZIP on any lot page for a delivery estimate. No loading dock? Leave the dock box unticked at checkout and the carrier brings a liftgate truck to lower the pallet to the ground.",
     ],
@@ -56,7 +52,6 @@ export const LISTING_COPY: Record<ListingKey, ListingCopy> = {
         q: "What if the pallet doesn't match the manifest?",
         a: "If the order doesn't match its written listing in a material way, contact us within 15 days of pickup or delivery (60 days for orders placed November 1 through December 31 each year) with photos. See our Return & Refund Policy. Note any visible damage on the delivery receipt before you sign.",
       },
-      PICKUP_FAQ,
     ],
   },
 
@@ -90,7 +85,7 @@ export const LISTING_COPY: Record<ListingKey, ListingCopy> = {
       },
       {
         q: "How do I pay for a truckload?",
-        a: "By card, wire/ACH, or Net 30 if you're a verified reseller. Card orders are confirmed right away; wire/ACH and Net 30 orders once we've reviewed them.",
+        a: "Choose a payment method at checkout. We accept Zelle and Chime, and our team confirms payment before shipping.",
       },
     ],
   },
@@ -134,7 +129,7 @@ export const LISTING_COPY: Record<ListingKey, ListingCopy> = {
     lead: "Every lot in stock, from single case packs to full truckloads, each at one fixed price.",
     heading: "Browsing all of our inventory",
     intro: [
-      "This page lists every lot in stock at our warehouse in {location}: case packs to full truckloads, across all categories, each at a fixed price. Start here when you want to see everything, then narrow it down with the filters for category, condition, lot size, source and price.",
+      "This page lists every lot in stock: case packs to full truckloads, across all categories, each at a fixed price. Start here when you want to see everything, then narrow it down with the filters for category, condition, lot size, source and price.",
       "Each card shows the condition grade, unit count, price per unit, percent of retail and the price you pay. Open a lot for the full manifest, condition notes and a freight estimate for your ZIP, then add it to your cart.",
       "Sort by lowest percent of retail to surface the cheapest lots relative to their manifest value, or by price. Newly listed lots also appear on New arrivals.",
     ],
@@ -142,7 +137,7 @@ export const LISTING_COPY: Record<ListingKey, ListingCopy> = {
       ["Lot sizes", "Case packs, pallets and truckloads"],
       ["Pricing", "Fixed prices, no bidding"],
       ["Conditions", "New, shelf pull, customer return, mixed, salvage"],
-      ["Ships from", "Our own warehouse in {location}"],
+      ["Shipping", "$100 flat per order, US-wide"],
     ],
     links: [["New arrivals", "/new"], ["All categories", "/categories"], ["How it works", "/how-it-works"]],
     faqs: [
@@ -160,7 +155,7 @@ export const LISTING_COPY: Record<ListingKey, ListingCopy> = {
       },
       {
         q: "Where do lots ship from?",
-        a: "Every lot is ours and ships from our warehouse in {location}. Pallets go by LTL freight, truckloads on a full trailer and case packs by parcel. Pickup is by appointment: book a weekday visit from the lot page.",
+        a: "Every lot is ours and ships straight to your address. Pallets go by LTL freight, truckloads on a full trailer and case packs by parcel. There's no pickup option.",
       },
     ],
   },

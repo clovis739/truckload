@@ -9,7 +9,6 @@ import { db } from "@/lib/db";
 import {
   aboutSchema,
   announcementSchema,
-  BUILTIN_PAYMENT_IDS,
   businessSchema,
   checkoutSettingsSchema,
   contactSchema,
@@ -213,9 +212,6 @@ export async function saveCheckout(_: SiteFormState, fd: FormData): Promise<Site
           ctx.addIssue({ code: "custom", path: ["paymentMethods", i, "name"], message: "Gift cards can't be offered as a payment method (a well-known scam signal, with no buyer protection)" });
         }
       });
-      for (const id of BUILTIN_PAYMENT_IDS) {
-        if (!ids.has(id)) ctx.addIssue({ code: "custom", path: ["paymentMethods"], message: `Keep the built-in ${id} method (turn it off instead of deleting it)` });
-      }
       if (!c.paymentMethods.some((m) => m.enabled)) ctx.addIssue({ code: "custom", path: ["paymentMethods"], message: "Turn on at least one payment method" });
       const fids = new Set<string>();
       c.customFields.forEach((f, i) => {

@@ -8,6 +8,7 @@ import { NextIcon } from "@/components/Icons";
 import { Pager, pageCount, pageParam } from "@/components/ui/Pager";
 import { getBrand } from "@/lib/brand";
 import { getI18n } from "@/i18n/server";
+import { PageHero } from "@/components/content/PageHero";
 
 export const generateMetadata = () => pageMetadata({
   title: "Most-viewed and most-saved liquidation lots",
@@ -32,11 +33,9 @@ export default async function Trending({ searchParams }: { searchParams: Promise
   ]);
 
   return (
+    <>
+    <PageHero bg="warehouseBig" size="sm" title={t("Trending on {brand}", { brand })} subtitle={t("What resellers are looking at, saving and searching for this week.")} />
     <div className="container-pp space-y-14 py-10">
-      <header>
-        <h1 className="font-display text-3xl font-bold">{t("Trending on {brand}", { brand })}</h1>
-        <p className="text-muted">{t("What resellers are looking at, saving and searching for this week.")}</p>
-      </header>
 
       <section>
         <h2 className="label">{t("Popular searches")}</h2>
@@ -75,5 +74,6 @@ export default async function Trending({ searchParams }: { searchParams: Promise
         </div>
       </section>
     </div>
+    </>
   );
 }

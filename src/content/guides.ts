@@ -33,7 +33,7 @@ export const GUIDES: (Article & { collection?: string; categories: string[] })[]
     excerpt: "Portable, eye-catching and easy to haggle over.",
     body: [
       { p: ["Weekend markets reward items that are easy to carry and fun to browse. Tools, toys and footwear all draw crowds to a table."] },
-      { h: "Tip", p: ["Buy single pallets you can unload from a van. If you're close to our warehouse, you can book a weekday pickup visit from the lot page instead of paying for freight."] },
+      { h: "Tip", p: ["Buy single pallets you can unload from a van. Shipping is a flat $100 per order, so combining lots in one order keeps freight low."] },
     ],
   },
   {

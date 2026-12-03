@@ -1,6 +1,5 @@
 "use server";
 
-import { notifyOrderEvent } from "@/lib/status-email";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "@/lib/public-cache";
 import { z } from "zod";
@@ -14,6 +13,8 @@ import { MAX_LOT_PHOTOS, parseImages } from "@/lib/lotImages";
 import { withFlash } from "@/components/admin/flashUrl";
 import type { FormState } from "./auth";
 import { productPriceFields, updateProductFob } from "@/lib/product-pricing";
+import { inventoryScope, promotionScope } from "@/lib/admin-scope";
+import { confirmOrder, markOrderShipped, markOrderDelivered } from "./orderAdmin";
 
 /**
  * Guard for store actions. `perm` is the staff permission required (see src/lib/permissions.ts);
@@ -138,30 +139,27 @@ export async function setLotStatus(formData: FormData) {
   const id = String(formData.get("id"));
   const status = String(formData.get("status"));
   if (!["ACTIVE", "DRAFT"].includes(status)) return;
-  await db.lot.updateMany({ where: { id, sellerId: seller.id }, data: { status } });
+  await db.lot.updateMany({ where: { id, ...inventoryScope(user.role, seller.id) }, data: { status } });
   await logAudit(user, "lot.status", id, status);
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/lots");
 }
 
 export async function updateOrderStatus(formData: FormData) {
-  const { seller, user } = await storeFor("/dashboard", "orders");
-  const orderId = String(formData.get("orderId"));
+  // Keep legacy callers on the same permission checks and fulfilment rules as the order editor.
+  const request = new FormData();
+  for (const [key, value] of formData) request.append(key, value);
+  request.set("id", String(formData.get("orderId") ?? ""));
   const status = String(formData.get("status"));
-  if (!["CONFIRMED", "SHIPPED", "DELIVERED"].includes(status)) return;
-  const trackingNo = String(formData.get("trackingNo") ?? "").trim();
-  const owns = await db.orderItem.findFirst({ where: { orderId, sellerId: seller.id } });
-  if (!owns) return;
-  const order = await db.order.update({ where: { id: orderId }, data: { status, ...(trackingNo ? { trackingNo } : {}) } });
-  if (status === "SHIPPED" || status === "DELIVERED") await notifyOrderEvent(order.id, status === "SHIPPED" ? "shipped" : "delivered");
-  await logAudit(user, "order.status", order.number, `${status}${trackingNo ? ` · tracking ${trackingNo}` : ""}`);
-  revalidatePath("/dashboard");
+  if (status === "CONFIRMED") await confirmOrder(request);
+  else if (status === "SHIPPED") await markOrderShipped(request);
+  else if (status === "DELIVERED") await markOrderDelivered(request);
 }
 
 export async function updateLot(_: FormState, formData: FormData): Promise<FormState> {
   const id = String(formData.get("id"));
   const { seller, user } = await storeFor(`/dashboard/lots/${id}`, "lots");
-  const lot = await db.lot.findFirst({ where: { id, sellerId: seller.id } });
+  const lot = await db.lot.findFirst({ where: { id, ...inventoryScope(user.role, seller.id) } });
   if (!lot) return { error: "Lot not found" };
   const parsed = lotSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
@@ -232,10 +230,10 @@ export async function deleteLot(formData: FormData) {
   await logAudit(user, sold > 0 ? "lot.hide" : "lot.delete", id);
   if (sold > 0) {
     // Keep order history intact; just hide it.
-    await db.lot.updateMany({ where: { id, sellerId: seller.id }, data: { status: "DRAFT" } });
+    await db.lot.updateMany({ where: { id, ...inventoryScope(user.role, seller.id) }, data: { status: "DRAFT" } });
   } else {
-    const lot = await db.lot.findFirst({ where: { id, sellerId: seller.id }, select: { images: true } });
-    await db.lot.deleteMany({ where: { id, sellerId: seller.id } });
+    const lot = await db.lot.findFirst({ where: { id, ...inventoryScope(user.role, seller.id) }, select: { images: true } });
+    await db.lot.deleteMany({ where: { id, ...inventoryScope(user.role, seller.id) } });
     if (lot) await Promise.all(parseImages(lot.images).map(deleteLotPhoto));
   }
   revalidatePath("/dashboard");
@@ -310,7 +308,7 @@ export async function createPromo(_: FormState, formData: FormData): Promise<For
 export async function togglePromo(formData: FormData) {
   const { seller, user } = await storeFor("/dashboard/promotions", "promotions");
   const id = String(formData.get("id"));
-  const promo = await db.promo.findFirst({ where: { id, OR: [{ sellerId: seller.id }, { sellerId: null }] } });
+  const promo = await db.promo.findFirst({ where: { id, ...promotionScope(user.role, seller.id) } });
   if (promo) {
     await db.promo.update({ where: { id }, data: { active: !promo.active } });
     await logAudit(user, "promo.toggle", promo.code, promo.active ? "deactivated" : "activated");
@@ -342,7 +340,7 @@ export async function updatePromo(_: AdminFormState, formData: FormData): Promis
   if (d.kind === "percent" && d.value > 50) return { error: "Percentage discounts are capped at 50%" };
   const expiresAt = parseExpiry(d.expiresAt);
   if (expiresAt === "invalid") return { error: "Enter a valid expiry date" };
-  const promo = await db.promo.findFirst({ where: { id: d.id, OR: [{ sellerId: seller.id }, { sellerId: null }] } });
+  const promo = await db.promo.findFirst({ where: { id: d.id, ...promotionScope(user.role, seller.id) } });
   if (!promo) return { error: "Promotion not found" };
   await db.promo.update({
     where: { id: promo.id },
@@ -377,7 +375,7 @@ export async function bulkLots(formData: FormData) {
   const ids = [...new Set(formData.getAll("ids").map(String))].slice(0, 200);
   if (!(BULK_OPS as readonly string[]).includes(op)) redirect(withFlash(back, "Choose a bulk action", "error"));
   if (!ids.length) redirect(withFlash(back, "Select at least one lot", "error"));
-  const lots = await db.lot.findMany({ where: { id: { in: ids }, sellerId: seller.id }, select: { id: true, status: true, images: true, _count: { select: { orderItems: true } } } });
+  const lots = await db.lot.findMany({ where: { id: { in: ids }, ...inventoryScope(user.role, seller.id) }, select: { id: true, status: true, images: true, _count: { select: { orderItems: true } } } });
   let done = 0;
   let skipped = 0;
   let hidden = 0;
@@ -407,7 +405,7 @@ export async function bulkLots(formData: FormData) {
     const sold = lots.filter((l) => l._count.orderItems > 0);
     const free = lots.filter((l) => l._count.orderItems === 0);
     hidden = (await db.lot.updateMany({ where: { id: { in: sold.map((l) => l.id) } }, data: { status: "DRAFT" } })).count;
-    done = (await db.lot.deleteMany({ where: { id: { in: free.map((l) => l.id) }, sellerId: seller.id } })).count;
+    done = (await db.lot.deleteMany({ where: { id: { in: free.map((l) => l.id) }, ...inventoryScope(user.role, seller.id) } })).count;
     await Promise.all(free.flatMap((l) => parseImages(l.images)).map(deleteLotPhoto));
   }
   await logAudit(user, "lot.bulk", `${op} · ${lots.length} lots`, `${done} changed${hidden ? `, ${hidden} hidden` : ""}${skipped ? `, ${skipped} skipped` : ""}`);
@@ -431,7 +429,7 @@ export async function quickEditLot(_: AdminFormState, formData: FormData): Promi
   const parsed = quickSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: "Invalid input" };
   const d = parsed.data;
-  const lot = await db.lot.findFirst({ where: { id: d.id, sellerId: seller.id } });
+  const lot = await db.lot.findFirst({ where: { id: d.id, ...inventoryScope(user.role, seller.id) } });
   if (!lot) return { error: "Lot not found" };
   const num = (s: string) => (s === "" ? NaN : Number(s));
 

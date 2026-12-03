@@ -8,9 +8,9 @@ import { getT } from "@/i18n/server";
 export const generateMetadata = () => privateMetadataT("Business verification");
 
 const STATUS: Record<string, { title: string; tone: string; text: string }> = {
-  NONE: { title: "Not verified", tone: "bg-sand", text: "Add your resale certificate to unlock Net 30 terms and tax-exempt purchasing." },
+  NONE: { title: "Not verified", tone: "bg-sand", text: "Add your resale certificate for tax-exempt purchasing where it applies." },
   PENDING: { title: "Under review", tone: "bg-amber-100 text-amber-900", text: "We're checking your certificate. This usually takes one business day." },
-  APPROVED: { title: "Verified reseller", tone: "bg-moss/10 text-moss", text: "You're approved for Net 30 terms and tax-exempt checkout." },
+  APPROVED: { title: "Verified reseller", tone: "bg-moss/10 text-moss", text: "Your resale certificate is approved for tax-exempt checkout where it applies." },
   REJECTED: { title: "Needs attention", tone: "bg-rust/10 text-rust", text: "We couldn't verify that certificate. Check the number and state, then resubmit." },
 };
 
@@ -32,16 +32,15 @@ export default async function VerificationPage() {
                 <div><label className="label" htmlFor="certNumber">{t("Resale certificate number")}</label><input id="certNumber" name="certNumber" defaultValue={u.certNumber ?? ""} className="input" required /></div>
                 <div><label className="label" htmlFor="certState">{t("Issuing state")}</label><input id="certState" name="certState" defaultValue={u.certState ?? ""} placeholder={t("e.g. OH")} className="input" required /></div>
               </div>
-              <p className="text-xs text-muted">{t("We use this only to verify you're a reseller. It's kept private and used only for tax and terms.")}</p>
+              <p className="text-xs text-muted">{t("We use this to verify your reseller status and tax exemption. Your certificate is kept private.")}</p>
             </ActionForm>
           </div>
         )}
         <div className="card p-5 sm:p-6 text-sm">
           <p className="font-display font-semibold">{t("What verification unlocks")}</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-ink/80">
-            <li>{t("Net 30 payment terms on qualifying orders")}</li>
             <li>{t("Tax-exempt checkout where your certificate applies")}</li>
-            <li>{t("Priority access to new truckloads and warehouse events")}</li>
+            <li>{t("Priority access to new truckloads and lot drops")}</li>
           </ul>
         </div>
       </div>

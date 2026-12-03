@@ -15,4 +15,4 @@ export { withFlash, type FlashTone } from "./flashUrl";
 export { Field, TextField, TextArea, Toggle, FormSection } from "./FormField";
 export { SaveBar } from "./SaveBar";
 export { ComingNext } from "./ComingNext";
-export { ADMIN_NAV, NAV_COOKIE, type AdminNavItem, type AdminNavGroup, type NavBadges } from "./nav";
+export { ADMIN_NAV, NAV_COOKIE, type AdminNavLink, type AdminNavSection, type NavBadges } from "./nav";

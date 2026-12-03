@@ -14,6 +14,7 @@ prisma/export.json
 prisma/supplier-import-backup.json
 prisma/jax-attribution-backup.json
 prisma/goldstack-import-backup.json
+prisma/*backup*.json
 prisma/goldstack-raw-products.json
 tmp/location-update/
 tmp/watermark-audit/

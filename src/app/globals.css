@@ -1,28 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #13233f;
-  --color-ink-2: #213557;
-  --color-paper: #ffffff;
-  --color-sand: #f4f5f7;
-  --color-line: #eceef1;
-  --color-muted: #5b6472;
-  --color-signal: #f0641e;
-  --color-signal-dark: #cf4f0e;
+  /* REMEX-style palette: deep navy ink, royal-blue accent, cool light-blue surfaces. */
+  --color-ink: #0d253d;          /* text, headings */
+  --color-ink-2: #1c3a5c;        /* hover for ink surfaces */
+  --color-navy: #00205f;         /* dark buttons, dark bands, lot-size pills */
+  --color-paper: #ffffff;        /* page background */
+  --color-sand: #f6f9fc;         /* soft surface: photo wells, ghost buttons, menus */
+  --color-tint: #dce8fd;         /* light-blue tint: eyebrow pills, avatars */
+  --color-line: #e3e8ee;         /* card borders and dividers */
+  --color-muted: #64748d;        /* secondary text */
+  --color-signal: #0b45c4;       /* THE accent: primary buttons, links, active states */
+  --color-signal-dark: #0a3a9e;  /* accent hover + accent text */
   --color-moss: #2d6a4c;
   --color-rust: #b3371f;
-  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* Safety net only: layouts are fixed at the source, this just stops a stray pixel from causing sideways scroll. */
-body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; overflow-wrap: break-word; }
+body { font-family: var(--font-sans); letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; overflow-x: clip; overflow-wrap: break-word; }
 
 @layer components {
 .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full text-center px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-signal text-white hover:bg-signal-dark; }
-.btn-dark { @apply inline-flex items-center justify-center gap-2 rounded-full text-center px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-ink text-white hover:bg-ink-2; }
-.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full text-center px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-sand text-ink hover:bg-[#e8eaee]; }
+.btn-dark { @apply inline-flex items-center justify-center gap-2 rounded-full text-center px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-navy text-white shadow-[inset_0_-8px_10px_rgba(255,255,255,0.12)] hover:bg-ink-2; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full text-center px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed border border-line bg-white text-ink hover:border-signal hover:text-signal-dark; }
 
 /* Form fields: a clear 1px border so every field reads as a field. Darker on hover, brand orange + soft ring on
    focus, red when invalid (aria-invalid) — the one place the flat design keeps a line. */
@@ -30,17 +33,25 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
   @apply w-full min-w-0 rounded-lg border border-[#cfd4dc] bg-white px-3.5 py-2.5 text-base text-ink outline-none sm:text-sm transition-[border-color,box-shadow,background-color] placeholder:text-muted/70 hover:border-[#aab1bd] focus:border-signal focus:ring-3 focus:ring-signal/20 disabled:cursor-not-allowed disabled:bg-sand disabled:text-muted aria-[invalid=true]:border-rust aria-[invalid=true]:focus:ring-rust/20;
 }
 .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted; }
-.card { @apply rounded-2xl bg-sand; }
+/* Cards: white, hairline border, very soft blue shadow (the REMEX lot-card look). */
+.card { @apply rounded-xl border border-line bg-white shadow-[0_1px_3px_rgba(0,55,112,0.08)] transition-[box-shadow,border-color]; }
+a.card:hover, .card.group:hover { @apply border-[#cdd8e6] shadow-[0_8px_24px_rgba(0,55,112,0.08)]; }
+/* Small uppercase pill above section titles. */
+.eyebrow { @apply inline-flex items-center rounded-full bg-tint px-3 py-1 text-[11px] font-medium uppercase tracking-[0.08em] text-signal-dark; }
+/* Big section title. */
+.h-section { @apply font-display text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl lg:text-[44px] lg:leading-[1.1]; }
 .container-pp { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
 
 }
 
-/* Flat design: no decorative stripes, lines, shadows or gradients. */
+/* Clean, light design: white surfaces, hairline borders, soft blue shadows on cards only. */
 
 /* Floating panels (menus, dropdowns, pickers) are set apart by a flat grey fill instead of a shadow;
    inside them, hovered/active items flip to white. */
 .pp-pop { background-color: var(--color-sand) !important; }
 .pp-pop .bg-sand, .pp-pop .hover\:bg-sand:hover, .pp-pop [aria-selected="true"].bg-sand { background-color: #ffffff !important; }
+/* Categories mega menu (NavDropdown): white surface with a frame, its own rail colours. */
+.pp-pop.pp-mega { background-color: #ffffff !important; border: 1px solid var(--color-line); box-shadow: 0 30px 60px -30px rgba(0, 32, 95, 0.45), 0 8px 20px -12px rgba(0, 32, 95, 0.2); }
 
 /* Lenis smooth scrolling (MotionProvider). Lenis drives native scroll, so position: sticky keeps working.
    No global scroll-behavior: smooth — native smooth scrolling fights Lenis. */
@@ -59,6 +70,9 @@ html.lenis, html.lenis body { height: auto; }
    Base layer: any grid-cols-* utility (sm:, md:, …) still wins. */
 @layer base {
   .grid { grid-template-columns: minmax(0, 1fr); }
+  /* Tight, confident headings everywhere (REMEX style). */
+  h1, h2 { letter-spacing: -0.025em; }
+  h3, h4 { letter-spacing: -0.01em; }
 }
 
 /* Tap targets (WCAG 2.2 · 2.5.8): breadcrumbs, "All …" section links and other small standalone text links
@@ -169,4 +183,38 @@ html.pp-modal-open #smartsupp-widget-container,
 html.pp-modal-open #chat-application-iframe,
 html.pp-modal-open #chat-application {
   visibility: hidden !important;
+}
+
+/* Home hero mockup cards (src/components/content/HeroMockups.tsx): rise in once, then drift gently, out of step. */
+@media (prefers-reduced-motion: no-preference) {
+  .pp-mock { animation: pp-mock-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both, pp-mock-drift 7s ease-in-out infinite; }
+  .pp-mock-a { animation-delay: 0.25s, 1s; }
+  .pp-mock-b { animation-delay: 0.45s, 2.2s; }
+  .pp-mock-c { animation-delay: 0.6s, 3.4s; }
+  .pp-mock:hover { animation-play-state: paused; }
+}
+@keyframes pp-mock-in {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes pp-mock-drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Image hover (wrap an image in .pp-img; it also reacts when its .group card is hovered):
+   a slow zoom, a slight lift in brightness and a soft light sheen sweeping across. Mouse/trackpad devices only. */
+.pp-img { position: relative; overflow: hidden; isolation: isolate; }
+.pp-img img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease; }
+.pp-img::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  translate: -120% 0; transition: translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .group:hover .pp-img img, .pp-img:hover img { filter: brightness(1.04) saturate(1.08); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .pp-img img, .pp-img:hover img { transform: scale(1.06); }
+  .group:hover .pp-img::after, .pp-img:hover::after { translate: 120% 0; }
 }

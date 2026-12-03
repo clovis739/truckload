@@ -2,7 +2,7 @@ import { Prisma, PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
-import { DEFAULTS, SETTINGS_KEYS } from '../src/lib/settings-schema';
+import { DEFAULTS, SETTINGS_KEYS, smartsuppKeyFrom } from '../src/lib/settings-schema';
 import { defaultContentRows } from '../src/lib/content-model';
 import { WAREHOUSE_ADDRESS } from '../src/lib/warehouse';
 
@@ -27,8 +27,8 @@ async function main() {
   if (projectRefs[0] !== projectRefs[1]) throw new SetupError('Both database URLs must target the same Supabase project');
   const email = (process.env.FRESH_ADMIN_EMAIL || '').trim().toLowerCase();
   const password = process.env.FRESH_ADMIN_PASSWORD || '';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 12) throw new SetupError('Set FRESH_ADMIN_EMAIL and a FRESH_ADMIN_PASSWORD of at least 12 characters locally');
-  const brand = process.env.FRESH_BUSINESS_NAME?.trim() || 'Palle Liquidation-US';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 12 || new TextEncoder().encode(password).length > 72) throw new SetupError('Set FRESH_ADMIN_EMAIL and a FRESH_ADMIN_PASSWORD of at least 12 characters and at most 72 UTF-8 bytes locally');
+  const brand = process.env.FRESH_BUSINESS_NAME?.trim() || process.env.STORE_NAME?.trim() || 'Prime Source Liquidators';
   const hash = await bcrypt.hash(password, 12);
   const db = new PrismaClient({ datasourceUrl: process.env.DATABASE_URL_UNPOOLED });
   try {
@@ -43,7 +43,7 @@ async function main() {
         await tx.$executeRawUnsafe(`REVOKE ALL ON TABLE public."${table}" FROM anon, authenticated`);
       }
       const admin = await tx.user.create({ data: { email, name: process.env.FRESH_ADMIN_NAME?.trim() || 'Store administrator', role: 'ADMIN', passwordHash: hash } });
-      const seller = await tx.seller.create({ data: { userId: admin.id, name: brand, slug: 'store', location: WAREHOUSE_ADDRESS, bio: 'Wholesale liquidation inventory.', pickup: true } });
+      const seller = await tx.seller.create({ data: { userId: admin.id, name: brand, slug: 'store', location: WAREHOUSE_ADDRESS, bio: 'Wholesale liquidation inventory.', pickup: false } });
       const categories = new Map<string, string>(), subs = new Map<string, string>();
       for (const data of catalog.categories) { const c = await tx.category.create({ data }); categories.set(c.slug, c.id); }
       for (const { categorySlug, ...data } of catalog.subcategories) { const s = await tx.subcategory.create({ data: { ...data, categoryId: categories.get(categorySlug)! } }); subs.set(s.slug, s.id); }
@@ -56,7 +56,12 @@ async function main() {
       for (let offset = 0; offset < products.length; offset += 100) await tx.lot.createMany({ data: products.slice(offset, offset + 100) });
       if (manifests.length) await tx.manifestItem.createMany({ data: manifests });
       for (const key of SETTINGS_KEYS) {
-        const value = key === 'business' ? { ...DEFAULTS.business, name: brand, logoAccent: '', addressStreet: '1150 Corrugated Way', addressCity: 'Columbus', addressRegion: 'OH', addressPostal: '43201', country: 'US' } : DEFAULTS[key];
+        const value = key === 'business' ? {
+          ...DEFAULTS.business, name: brand, logoAccent: '', addressStreet: '', addressCity: '', addressRegion: '', addressPostal: '', hours: '', pickupNote: '', country: 'US',
+          email: process.env.STORE_EMAIL?.trim() || process.env.EMAIL_TO?.trim() || '',
+          phone: process.env.STORE_PHONE?.trim() || '', whatsapp: process.env.STORE_WHATSAPP?.trim() || '',
+          smartsuppKey: smartsuppKeyFrom(process.env.NEXT_PUBLIC_SMARTSUPP_KEY || ''),
+        } : DEFAULTS[key];
         await tx.siteSetting.create({ data: { key, value: JSON.stringify(value) } });
       }
       await tx.contentEntry.createMany({ data: defaultContentRows() });

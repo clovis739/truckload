@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CircleDollarSign, Package, Percent, Receipt, ShoppingBag, Users } from "lucide-react";
 import { requireStaff } from "@/lib/auth";
+import { inventoryScope } from "@/lib/admin-scope";
 import { db } from "@/lib/db";
 import { can } from "@/lib/permissions";
 import { LOT_SIZES, conditionLabel, money } from "@/lib/format";
@@ -46,7 +47,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       where: { order: { createdAt: { gte: win.start }, status: { in: [...REVENUE_STATUSES] } } },
       select: { priceCents: true, quantity: true, lot: { select: { id: true, title: true, msrpCents: true, condition: true, categoryId: true, lotSize: true } } },
     }),
-    db.lot.findMany({ where: { sellerId: seller.id }, select: { id: true, title: true, views: true, status: true, categoryId: true, _count: { select: { favorites: true } } } }),
+    db.lot.findMany({ where: inventoryScope(user.role, seller.id), select: { id: true, title: true, views: true, status: true, categoryId: true, _count: { select: { favorites: true } } } }),
     db.category.findMany({ select: { id: true, name: true }, orderBy: { name: "asc" } }),
     db.order.groupBy({ by: ["userId"], where: { status: { not: "CANCELLED" } }, _min: { createdAt: true } }),
   ]);

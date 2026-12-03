@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 // Entirely isolated: no real database, credentials, recipients or email delivery.
 process.env.APP_URL = 'https://example.test';
 process.env.EMAIL_TO = 'admin@example.test';
+process.env.AUTH_SECRET ||= 'fixture-secret-for-private-order-links';
 const require = createRequire(import.meta.url);
 const sent = [];
 let method = { id: 'ZELLE', name: 'Zelle', instructions: 'Use your order number.', logo: '' };

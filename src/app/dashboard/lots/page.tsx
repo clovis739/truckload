@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { Boxes, Camera, Plus, Star } from "lucide-react";
 import { requireStaff } from "@/lib/auth";
+import { inventoryScope } from "@/lib/admin-scope";
 import { db } from "@/lib/db";
 import { LOT_SIZES, money } from "@/lib/format";
 import { lotCover, parseImages } from "@/lib/lotImages";
@@ -32,13 +33,15 @@ type SP = Record<string, string | undefined>;
 
 export default async function LotsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
-  const { seller } = await requireStaff("lots", BASE);
+  const { user, seller } = await requireStaff("lots", BASE);
 
   const q = (sp.q ?? "").trim().slice(0, 100);
   const status = (STATUSES as readonly string[]).includes(sp.status ?? "") ? sp.status! : "";
   const size = LOT_SIZES[sp.size ?? ""] ? sp.size! : "";
   const photos = sp.photos === "real" || sp.photos === "stock" ? sp.photos : "";
   const featured = sp.featured === "1" ? "1" : "";
+  // "Low stock" = selling lots (sold at least once) still on sale with 2 or fewer left. The dashboard home links here.
+  const stock = sp.stock === "low" ? "low" : "";
   const categories = await db.category.findMany({ orderBy: CATEGORY_ORDER, select: { id: true, name: true, slug: true, subcategories: { orderBy: SUBCATEGORY_ORDER, select: { id: true, name: true } } } });
   const category = categories.some((c) => c.id === sp.category) ? sp.category! : "";
   const subs = categories.find((c) => c.id === category)?.subcategories ?? [];
@@ -48,13 +51,14 @@ export default async function LotsPage({ searchParams }: { searchParams: Promise
   const page = parsePage(sp.page);
 
   const base: Prisma.LotWhereInput = {
-    sellerId: seller.id,
+    ...inventoryScope(user.role, seller.id),
     ...(size ? { lotSize: size } : {}),
     ...(category ? { categoryId: category } : {}),
     ...(sub ? { subcategoryId: sub === "none" ? null : sub } : {}),
     ...(brand ? { brand: brand === "none" ? "" : brand } : {}),
     ...(photos === "real" ? { NOT: { images: "" } } : photos === "stock" ? { images: "" } : {}),
     ...(featured ? { featured: true } : {}),
+    ...(stock ? { status: "ACTIVE", available: { lte: 2 }, orderItems: { some: {} } } : {}),
     ...(q ? { OR: [{ title: { contains: q, ...CI } }, { slug: { contains: q, ...CI } }, { brand: { contains: q, ...CI } }, { manifest: { some: { OR: [{ sku: { contains: q, ...CI } }, { name: { contains: q, ...CI } }] } } }] } : {}),
   };
   const where: Prisma.LotWhereInput = { ...base, ...(status ? { status } : {}) };
@@ -72,11 +76,11 @@ export default async function LotsPage({ searchParams }: { searchParams: Promise
   ]);
   const count = (s: string) => counts.find((c) => c.status === s)?._count._all ?? 0;
 
-  const filterParams = { q, status, size, category, sub, brand, photos, featured };
+  const filterParams = { q, status, size, category, sub, brand, photos, featured, stock };
   const sortParams = { ...filterParams, sort, dir };
   const here = `${BASE}${qs({ ...sortParams, page: page > 1 ? page : undefined })}`;
   const tabHref = (s: string) => `${BASE}${qs({ ...filterParams, status: s, sort: sp.sort, dir: sp.dir })}`;
-  const filtersActive = !!(q || size || category || sub || brand || photos || featured);
+  const filtersActive = !!(q || size || category || sub || brand || photos || featured || stock);
   const sh = (field: string, label: string, defaultDir: "asc" | "desc" = "desc") => (
     <SortHeader base={BASE} params={filterParams} field={field} sort={sort} dir={dir} defaultDir={defaultDir}>{label}</SortHeader>
   );
@@ -133,6 +137,9 @@ export default async function LotsPage({ searchParams }: { searchParams: Promise
         </div>
         <label className="flex items-center gap-1.5 text-xs font-semibold">
           <input type="checkbox" name="featured" value="1" form="toolbar-form" defaultChecked={!!featured} className="h-4 w-4 accent-signal" /> Featured
+        </label>
+        <label className="flex items-center gap-1.5 text-xs font-semibold">
+          <input type="checkbox" name="stock" value="low" form="toolbar-form" defaultChecked={!!stock} className="h-4 w-4 accent-signal" /> Low stock
         </label>
         <FilterButtons clearHref={`${BASE}${qs({ status })}`} active={filtersActive} />
       </Toolbar>

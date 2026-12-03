@@ -1,15 +1,18 @@
 import "server-only";
 import { currentReturnCopy } from "./return-policy";
 import { currentShippingCopy } from "./shipping-copy";
+import { currentCommerceCopy } from "./commerce-copy";
 import { cache } from "react";
 import { cachedPublic, revalidatePath } from "./public-cache";
 import { db } from "./db";
+import { REMEX_POSTS } from "../content/remex-blog";
 import { logAudit, type AuditActor } from "./audit";
 import { DEFAULT_BRAND, rebrandDeep } from "./settings-schema";
 import {
   CONTENT_TYPES,
   articleToRowData,
   codeContent,
+  codeToArticle,
   entryPath,
   rowToArticle,
   type ContentArticle,
@@ -22,7 +25,8 @@ export * from "./content-model";
 /**
  * DB-backed content with TS fallbacks.
  *
- * Rule: if the DB has ANY ContentEntry of a type (draft or published), that type is served from the DB only.
+ * Rule: if the DB has ANY ContentEntry of a type (draft or published), that type is served from the DB.
+ * REMEX summaries supplement POST entries until imported; DB entries (including drafts) take precedence.
  * Otherwise the TS content in src/content/* is served (so the site works before "Import default content").
  * Public raw content is cached across requests; drafts/previews stay fresh and language is applied per request.
  */
@@ -37,6 +41,9 @@ const publishedRows = cachedPublic((type: ContentType) => db.contentEntry.findMa
 const publishedEntry = cachedPublic((type: ContentType, slug: string) => db.contentEntry.findUnique({
   where: { type_slug: { type, slug }, status: "PUBLISHED" },
 }), "published-content-entry");
+const storedPostSlugs = cachedPublic(() => db.contentEntry.findMany({
+  where: { type: "POST" }, select: { slug: true },
+}), "stored-post-slugs");
 
 /**
  * Blog posts, guides, help and legal text follow a business rename (see rebrandText in settings-schema).
@@ -45,7 +52,7 @@ const publishedEntry = cachedPublic((type: ContentType, slug: string) => db.cont
 async function rebrandArticles(list: ContentArticle[], type?: ContentType): Promise<ContentArticle[]> {
   const { getBrand } = await import("./brand");
   const brand = await getBrand();
-  const updated = currentReturnCopy(currentShippingCopy(list));
+  const updated = currentCommerceCopy(currentReturnCopy(currentShippingCopy(list)));
   const out = brand === DEFAULT_BRAND ? updated : rebrandDeep(updated, brand);
   if (!type || type === "POST" || type === "LEGAL") return out;
   const { getI18n } = await import("@/i18n/server");
@@ -70,6 +77,13 @@ export const listEntries = cache(async (type: ContentType, opts: { status?: Cont
     where: { type, ...(status === "ALL" ? {} : { status }) },
     orderBy: [{ publishedAt: "desc" }, { updatedAt: "desc" }],
   });
+  if (type === "POST" && status !== "DRAFT") {
+    // Include draft slugs too: an editor's unpublished summary must stay unpublished.
+    const stored = await storedPostSlugs();
+    const slugs = new Set(stored.map((row) => row.slug));
+    const additions = REMEX_POSTS.filter((post) => !slugs.has(post.slug)).map((post) => codeToArticle("POST", post));
+    return rebrandArticles([...rows.map(rowToArticle), ...additions], type);
+  }
   return rebrandArticles(rows.map(rowToArticle), type);
 });
 
@@ -83,7 +97,15 @@ export async function getEntry(type: ContentType, slug: string, opts: { preview?
     return a ? (await rebrandArticles([a], type))[0] : null;
   }
   const row = opts.preview ? await db.contentEntry.findUnique({ where: { type_slug: { type, slug } } }) : await publishedEntry(type, slug);
-  if (!row) return null;
+  if (!row) {
+    if (type === "POST") {
+      const summary = REMEX_POSTS.find((post) => post.slug === slug);
+      // A draft row is intentionally absent from publishedEntry; never resurrect it from code.
+      const stored = summary && (await storedPostSlugs()).some((post) => post.slug === slug);
+      if (summary && !stored) return (await rebrandArticles([codeToArticle("POST", summary)], type))[0];
+    }
+    return null;
+  }
   if (row.status !== "PUBLISHED" && !opts.preview) return null;
   return (await rebrandArticles([rowToArticle(row)], type))[0];
 }

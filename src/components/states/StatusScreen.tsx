@@ -89,8 +89,8 @@ export function StackArt({ code, mood }: { code: number | string; mood?: ArtMood
       </g>
       <g className="pp-art-top">
         <g transform="rotate(-8 110 55)">
-          <rect x="62" y="30" width="96" height="46" rx="3" fill="#13233f" />
-          <text x="110" y="62" textAnchor="middle" fontFamily="var(--font-grotesk), sans-serif" fontWeight="700" fontSize="26" fill="#f0641e">{code}</text>
+          <rect x="62" y="30" width="96" height="46" rx="3" fill="#0d253d" />
+          <text x="110" y="62" textAnchor="middle" fontFamily="var(--font-inter), sans-serif" fontWeight="700" fontSize="26" fill="#0b45c4">{code}</text>
         </g>
       </g>
     </svg>

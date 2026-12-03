@@ -43,8 +43,8 @@ export async function sendEmail(message: Email) {
     body: JSON.stringify({ from, to: [message.to], subject: message.subject, text: message.text, ...(message.html ? { html: message.html } : {}), ...(message.replyTo ? { reply_to: message.replyTo } : validEmail(process.env.EMAIL_TO) ? { reply_to: process.env.EMAIL_TO?.trim() } : {}) }),
     signal: AbortSignal.timeout(15000),
   });
-  const result = await response.json() as { id?: string; name?: string };
+  const result = await response.json().catch(() => ({})) as { id?: unknown; name?: string };
   // Provider bodies may contain recipient details; keep them out of app errors and logs.
-  if (!response.ok || !result.id) throw new Error(`Email provider rejected the request (${response.status})`);
+  if (!response.ok || typeof result.id !== "string" || !result.id.trim()) throw new Error(`Email provider rejected the request (${response.status})`);
   return result.id;
 }

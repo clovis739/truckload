@@ -14,7 +14,7 @@ const plain = (value: string, limit: number) => value.replace(/<[^>]+>/g, ' ').r
 
 /** Assigned product galleries only; category fallback photography is never exported. */
 function productPhoto(url: string, externalUrl: string | null) {
-  if (isLotPhotoUrl(url) || /^\/images\/products\/(?:clean-)?[a-f0-9]{16}\.(?:webp|png)$/i.test(url)) return true;
+  if (isLotPhotoUrl(url) || /^\/images\/products\/(?:clean-)?(?:[a-f0-9]{16}|[a-f0-9]{24})\.(?:webp|png|jpe?g|avif)$/i.test(url)) return true;
   try {
     const image = new URL(url), product = new URL(externalUrl ?? '');
     return image.protocol === 'https:' && product.protocol === 'https:' && image.hostname === product.hostname && (

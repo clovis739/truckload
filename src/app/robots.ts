@@ -40,6 +40,10 @@ const AI_CRAWLERS = [
   "Perplexity-User",
   "Google-Extended",
   "Applebot-Extended",
+  "Amazonbot",
+  "DuckAssistBot",
+  "Meta-ExternalAgent",
+  "MistralAI-User",
 ];
 
 export const dynamic = "force-dynamic";

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   return pageMetadata({
     // Matches how buyers search ("automotive liquidation pallets for sale").
     title: t("{name} liquidation pallets for sale", { name: t(c.name) }),
-    description: `${t(c.blurb)} ${t("{n} {name} lots available now — manifested pallets, truckloads and case packs sold direct from our warehouse.", { n: c._count.lots, name: t(c.name).toLowerCase() })}`,
+    description: `${t(c.blurb)} ${t("{n} {name} lots available now — manifested pallets, truckloads and case packs at fixed prices.", { n: c._count.lots, name: t(c.name).toLowerCase() })}`,
     path: `/c/${slug}`,
   });
 }
@@ -88,10 +88,10 @@ export default async function CategoryLanding({ params, searchParams }: { params
               {name}
               <span className="mt-1 block text-lg font-semibold text-ink/70 sm:text-2xl">{t("liquidation pallets for sale")}</span>
             </h1>
-            <p className="mt-2 max-w-lg text-ink/70">{t(category.blurb)}. {t("Manifested pallets from our own warehouse, priced well below retail.")}</p>
+            <p className="mt-2 max-w-lg text-ink/70">{t(category.blurb)}. {t("Manifested pallets and truckloads, priced well below retail.")}</p>
             <Link href={lh(`/lots?category=${category.slug}`)} className="btn-dark mt-5">{t("Shop all {name}", { name: name.toLowerCase() })}</Link>
           </div>
-          <SiteImage src={categoryImage(category, true)} alt="" width={720} ratio={1.6} priority className="aspect-[16/10] w-full rounded-2xl" />
+          <div className="pp-img rounded-2xl"><SiteImage src={categoryImage(category, true)} alt="" width={720} ratio={1.6} priority className="aspect-[16/10] w-full" /></div>
         </div>
       </section>
 

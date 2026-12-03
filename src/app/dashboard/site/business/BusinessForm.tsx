@@ -17,7 +17,7 @@ function Preview({ b }: { b: Value }) {
       <div>
         <p className="label">Footer preview</p>
         <div className="overflow-hidden rounded-2xl bg-ink p-4 text-white/80" aria-label="Footer preview">
-          <Logo className="text-white" name={b.name || "Your business"} accent={b.logoAccent ?? ""} />
+          <Logo tone="dark" className="text-white" name={b.name || "Your business"} accent={b.logoAccent ?? ""} />
           <div className="mt-3 space-y-3">
             <ContactDetails business={b} tone="dark" className="text-white/70" />
             <SocialLinks links={b.socialLinks.filter((l) => l.label && l.href)} tone="dark" />
@@ -70,7 +70,7 @@ export function BusinessForm({ initial }: { initial: Value }) {
               <Text f={f} path="email" type="email" label="Support email" placeholder="help@example.com" autoComplete="email" />
               <Text f={f} path="salesEmail" type="email" label="Sales email" placeholder="sales@example.com" hint="For bulk and truckload enquiries." />
               <Text f={f} path="phone" type="tel" label="Phone" placeholder="+1 614 555 0100" autoComplete="tel" />
-              <Text f={f} path="whatsapp" type="tel" label="WhatsApp" placeholder="+1 614 555 0100" hint="Include the country code. Shows the floating “Chat on WhatsApp” button on every page (leave empty to hide it)." />
+              <Text f={f} path="whatsapp" type="tel" label="WhatsApp" placeholder="+1 614 555 0100" hint="Include the country code. Receives WhatsApp orders from product pages, the cart and checkout, and controls the floating chat button." />
             </div>
           </FormSection>
 

@@ -134,7 +134,7 @@ export function WhatsAppGroups({ settings }: { settings: WhatsAppGroupsSettings 
   return (
     <>
       {showBar && (
-        <div className="bg-ink text-white">
+        <div className="bg-navy text-white">
           <div className="container-pp flex min-h-10 items-center justify-center gap-3 py-1.5 text-xs sm:text-sm">
             <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full" style={{ backgroundColor: WA_GREEN }}>
               <MessageCircle className="h-3.5 w-3.5 text-white" strokeWidth={2.5} />

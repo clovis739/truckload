@@ -3,16 +3,8 @@
 import { Globe } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/i18n/client";
-import { LOCALES, LOCALE_LABEL, LOCALE_SHORT, stripLocale, type Locale } from "@/i18n/config";
-
-/** Where the same page lives in the other language. English links carry ?lang=en so the middleware forgets Spanish. */
-function hrefFor(target: Locale, path: string, search: string) {
-  const base = stripLocale(path || "/");
-  if (target === "es") return `${base === "/" ? "/es" : `/es${base}`}${search}`;
-  const qs = new URLSearchParams(search);
-  qs.set("lang", "en");
-  return `${base}?${qs.toString()}`;
-}
+import { LOCALES, LOCALE_LABEL, LOCALE_SHORT, type Locale } from "@/i18n/config";
+import { languageSwitchHref } from "@/i18n/navigation";
 
 /**
  * EN | ES switch. A plain link (full page load) so the server renders the other language straight away.
@@ -23,7 +15,7 @@ export function LanguageSwitcher({ variant = "light", className = "" }: { varian
   const path = usePathname() ?? "/";
   const go = (target: Locale) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     // Keep the current query string (filters, page) when switching.
-    e.currentTarget.href = hrefFor(target, window.location.pathname, window.location.search);
+    e.currentTarget.href = languageSwitchHref(target, window.location.pathname, window.location.search);
   };
   const dark = variant === "dark";
   const base =
@@ -47,7 +39,7 @@ export function LanguageSwitcher({ variant = "light", className = "" }: { varian
       {LOCALES.map((l) => (
         <a
           key={l}
-          href={hrefFor(l, path, "")}
+          href={languageSwitchHref(l, path, "")}
           onClick={go(l)}
           hrefLang={l}
           lang={l}

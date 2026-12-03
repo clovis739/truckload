@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { createPortal } from "react-dom";
 import { useI18n } from "@/i18n/client";
 import { usePathname } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, Boxes, ChevronDown, ChevronRight, Cpu, Gamepad2, LayoutGrid, Shirt, ShoppingBasket, Sofa, Wrench, type LucideIcon } from "lucide-react";
 
 type L = { label: string; href: string };
 
@@ -36,7 +36,9 @@ export function SmartLink({ href: rawHref, className, children, onClick }: { hre
  * Header quick link with a dropdown of child links. The header strip scrolls horizontally, so the panel is
  * portalled and positioned under the button (fixed) instead of being clipped by the strip.
  */
-export type LinkGroup = { label: string; links: (L & { note?: string })[] };
+export type MegaLink = L & { subs?: L[] };
+/** `key` is the untranslated department name (picks its icon); `label` is what's shown. */
+export type LinkGroup = { key?: string; label: string; links: MegaLink[] };
 
 export function NavDropdown({
   item,
@@ -45,6 +47,7 @@ export function NavDropdown({
   allLabel,
   showAll = true,
   groups,
+  extraLinks = [],
 }: {
   item: L;
   childLinks: L[];
@@ -55,6 +58,8 @@ export function NavDropdown({
   showAll?: boolean;
   /** Mega-menu mode: links in titled columns (e.g. categories by department). `childLinks` is ignored. */
   groups?: LinkGroup[];
+  /** Mega-menu mode: quick links in the side panel (e.g. all lots and lot sizes). */
+  extraLinks?: L[];
 }) {
   const { t } = useI18n();
   const mega = !!groups?.length;
@@ -95,7 +100,7 @@ export function NavDropdown({
     const r = btn.current?.getBoundingClientRect();
     if (!r) return;
     const vw = document.documentElement.clientWidth;
-    const w = Math.min(mega ? 1040 : 256, vw - 16);
+    const w = Math.min(mega ? 1100 : 256, vw - 16);
     // The mega menu is centred under the button (clamped to the viewport); the small list aligns to its left edge.
     const left = mega ? r.left + r.width / 2 - w / 2 : r.left;
     // Width comes from JS (clientWidth excludes the scrollbar, unlike 100vw), so the panel never slides under it.
@@ -137,9 +142,9 @@ export function NavDropdown({
   }, [open, place]);
 
   const focusItem = (dir: 1 | -1 | "first") => {
-    const links = Array.from(panel.current?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
+    const links = Array.from(panel.current?.querySelectorAll<HTMLElement>("a, [data-rail]") ?? []);
     if (!links.length) return;
-    const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+    const i = links.indexOf(document.activeElement as HTMLElement);
     const next = dir === "first" ? 0 : (i + dir + links.length) % links.length;
     links[next]?.focus();
   };
@@ -182,7 +187,7 @@ export function NavDropdown({
           <div
             ref={panel}
             id={id}
-            className={`pp-pop pp-pop-in fixed z-[55] overflow-y-auto overscroll-contain rounded-xl bg-white text-sm ${mega ? "max-h-[min(80vh,40rem)] p-4" : "max-h-[min(70vh,28rem)] p-1.5"}`}
+            className={`pp-pop pp-pop-in fixed z-[55] overflow-y-auto overscroll-contain bg-white text-sm ${mega ? "pp-mega max-h-[min(82vh,38rem)] rounded-2xl p-0" : "max-h-[min(70vh,28rem)] rounded-xl p-1.5"}`}
             data-lenis-prevent=""
             style={{ left: pos.left, top: pos.top, width: pos.width }}
             onPointerEnter={(e) => e.pointerType !== "touch" && cancelClose()}
@@ -195,33 +200,7 @@ export function NavDropdown({
             }}
           >
             {mega ? (
-              <>
-                <div className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-3 xl:grid-cols-6">
-                  {groups!.map((g) => (
-                    <div key={g.label} className="min-w-0">
-                      <p className="mb-1.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted">{g.label}</p>
-                      <ul>
-                        {g.links.map((l) => (
-                          <li key={l.href}>
-                            <SmartLink href={l.href} onClick={() => setOpen(false)} className="flex items-baseline justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-sand hover:text-signal-dark focus-visible:bg-sand focus-visible:outline-none">
-                              <span className="min-w-0 whitespace-normal font-medium">{l.label}</span>
-                              {l.note && <span className="shrink-0 text-[11px] tabular-nums text-muted">{l.note}</span>}
-                            </SmartLink>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-                {showAll && (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-sand px-3 py-2.5">
-                    <span className="text-xs text-muted">{t("Every lot, organised by what's inside.")}</span>
-                    <SmartLink href={item.href} onClick={() => setOpen(false)} className="text-sm font-semibold text-signal-dark hover:underline focus-visible:underline focus-visible:outline-none">
-                      {allLabel ?? `All ${item.label.toLowerCase()}`} →
-                    </SmartLink>
-                  </div>
-                )}
-              </>
+              <MegaPanel groups={groups!} allHref={item.href} allLabel={allLabel ?? `All ${item.label.toLowerCase()}`} extraLinks={extraLinks} close={() => setOpen(false)} />
             ) : (
             <ul>
               {links.map((l, i) => (
@@ -237,5 +216,120 @@ export function NavDropdown({
           document.body,
         )}
     </>
+  );
+}
+
+const GROUP_ICONS: Record<string, LucideIcon> = {
+  "Electronics & Tech": Cpu,
+  "Home & Living": Sofa,
+  "Fashion & Beauty": Shirt,
+  "Everyday & Bulk": ShoppingBasket,
+  "Hobbies & Family": Gamepad2,
+  "Tools, Auto & Industrial": Wrench,
+};
+
+/**
+ * Categories mega menu: a department rail on the left (hover, focus or click switches department), the
+ * department's categories as photo cards in the middle, and a brand panel with "browse all" and lot-size links.
+ */
+function MegaPanel({ groups, allHref, allLabel, extraLinks, close }: { groups: LinkGroup[]; allHref: string; allLabel: string; extraLinks: L[]; close: () => void }) {
+  const { t } = useI18n();
+  const [active, setActive] = useState(0);
+  const g = groups[Math.min(active, groups.length - 1)];
+  const GIcon = (g.key && GROUP_ICONS[g.key]) || Boxes;
+  return (
+    <div className="grid min-h-[22rem] grid-cols-[14.5rem_minmax(0,1fr)_14rem]">
+      {/* Departments */}
+      <div className="border-r border-line/70 bg-sand/70 p-2" role="tablist" aria-orientation="vertical" aria-label={t("Departments")}>
+        <p className="px-3 pb-2 pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted">{t("Departments")}</p>
+        {groups.map((x, i) => {
+          const Icon = (x.key && GROUP_ICONS[x.key]) || Boxes;
+          const on = i === active;
+          return (
+            <button
+              key={x.label}
+              type="button"
+              role="tab"
+              data-rail=""
+              aria-selected={on}
+              onPointerEnter={(e) => e.pointerType !== "touch" && setActive(i)}
+              onFocus={() => setActive(i)}
+              onClick={() => setActive(i)}
+              className={`group relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal ${
+                on ? "bg-white font-semibold text-ink shadow-[0_6px_18px_-12px_rgba(13,37,61,0.5)]" : "text-ink/75 hover:bg-white/70 hover:text-ink"
+              }`}
+            >
+              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors ${on ? "bg-signal text-white" : "bg-white text-signal"}`}>
+                <Icon aria-hidden className="h-4 w-4" />
+              </span>
+              <span className="min-w-0 flex-1 whitespace-normal leading-tight">{x.label}</span>
+              <ChevronRight aria-hidden className={`h-3.5 w-3.5 shrink-0 transition ${on ? "translate-x-0 text-signal" : "-translate-x-1 opacity-0"}`} />
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Categories in the active department, each with its sub-category titles */}
+      <div className="min-w-0 p-5" role="tabpanel" aria-label={g.label}>
+        <p className="mb-4 flex items-center gap-2.5 font-display text-lg font-bold leading-tight text-ink">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-signal/10 text-signal">
+            <GIcon aria-hidden className="h-[18px] w-[18px]" />
+          </span>
+          {g.label}
+        </p>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 xl:grid-cols-3">
+          {g.links.map((l) => (
+            <div key={l.href} className="min-w-0">
+              <SmartLink href={l.href} onClick={close} className="mb-1 inline-block rounded-md px-2 py-1 font-semibold text-ink hover:text-signal-dark focus-visible:bg-signal/5 focus-visible:outline-none">
+                {l.label}
+              </SmartLink>
+              {!!l.subs?.length && (
+                <ul className="border-l border-line/80 pl-1">
+                  {l.subs.map((sc) => (
+                    <li key={sc.href}>
+                      <SmartLink href={sc.href} onClick={close} className="block rounded-md px-2 py-1 text-[13px] text-ink/70 hover:bg-signal/5 hover:text-signal-dark focus-visible:bg-signal/5 focus-visible:outline-none">
+                        {sc.label}
+                      </SmartLink>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Browse everything */}
+      <div className="flex flex-col gap-3 border-l border-line/70 p-3">
+        <SmartLink
+          href={allHref}
+          onClick={close}
+          className="group/all relative flex flex-1 flex-col justify-end overflow-hidden rounded-xl bg-linear-to-br from-navy via-ink to-signal p-4 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+        >
+          <span aria-hidden className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/10 transition-transform duration-500 group-hover/all:scale-125" />
+          <span aria-hidden className="absolute -right-2 top-10 h-16 w-16 rounded-full bg-white/10" />
+          <LayoutGrid aria-hidden className="relative mb-auto h-6 w-6 text-white/90" />
+          <span className="relative mt-8 block font-display text-base font-bold leading-snug">{t("Every lot, organised by what's inside.")}</span>
+          <span className="relative mt-3 inline-flex items-center gap-1.5 text-sm font-semibold">
+            {allLabel} <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover/all:translate-x-1" />
+          </span>
+        </SmartLink>
+        {extraLinks.length > 0 && (
+          <div>
+            <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted">{t("Shop by size")}</p>
+            <ul>
+              {extraLinks.map((l) => (
+                <li key={l.href}>
+                  <SmartLink href={l.href} onClick={close} className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-signal/5 hover:text-signal-dark focus-visible:bg-signal/5 focus-visible:outline-none">
+                    <span className="min-w-0 truncate">{l.label}</span>
+                    <ChevronRight aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted" />
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

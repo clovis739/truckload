@@ -1,8 +1,10 @@
 import "server-only";
 import { currentReturnCopy } from "./return-policy";
+import { currentCommerceCopy } from "./commerce-copy";
 import { cache } from "react";
 import { cachedPublic, revalidatePath } from "./public-cache";
 import { db } from "./db";
+import { upgradeCheckoutSettings } from "./checkout-settings";
 import { logAudit, type AuditActor } from "./audit";
 import {
   DEFAULTS,
@@ -40,14 +42,15 @@ async function loadStoredSettings(strict = false): Promise<SettingsMap> {
   return rebrandDeep(out, out.business.name);
 }
 export const getStoredSettings = cache(() => loadStoredSettings());
-const readPublicSettings = cachedPublic(() => loadStoredSettings(true), "site-settings");
+const readPublicSettings = cachedPublic(() => loadStoredSettings(true), "site-settings-payment-methods-v2");
 export const getPublicStoredSettings = cache(async () => {
   try { return await readPublicSettings(); } catch { return structuredClone(DEFAULTS); }
 });
 
 function setKey<K extends SettingsKey>(out: SettingsMap, key: K, raw: string) {
   try {
-    const merged = deepMerge(DEFAULTS[key], JSON.parse(raw));
+    const saved = JSON.parse(raw);
+    const merged = deepMerge(DEFAULTS[key], key === "checkout" && saved && typeof saved === "object" ? upgradeCheckoutSettings(saved) : saved);
     const parsed = SETTINGS_SCHEMAS[key].safeParse(merged);
     if (parsed.success) out[key] = upgrade(key, parsed.data as SettingsMap[K]);
     else if (process.env.NODE_ENV !== "production") console.warn(`[settings] "${key}" failed validation, using defaults`, parsed.error.issues[0]);
@@ -75,7 +78,7 @@ const env = (name: string) => process.env[name]?.trim() || "";
  * Raw settings are cached across requests; environment fallbacks and language are applied per request.
  */
 export const getSettings = cache(async (): Promise<SettingsMap> => {
-  const s = currentReturnCopy(structuredClone(await getPublicStoredSettings()));
+  const s = currentCommerceCopy(currentReturnCopy(structuredClone(await getPublicStoredSettings())));
   for (const field of ["text", "mobileText"] as const) {
     s.announcement[field] = (s.announcement[field] ?? "").replace(/Free freight (?:on orders )?over \$7,500/gi, "$100 shipping per order");
   }
@@ -85,6 +88,7 @@ export const getSettings = cache(async (): Promise<SettingsMap> => {
   const b = s.business;
   if (!b.email) b.email = env("STORE_EMAIL");
   if (!b.phone) b.phone = env("STORE_PHONE");
+  if (!b.whatsapp) b.whatsapp = env("STORE_WHATSAPP");
   if (!b.addressStreet) b.addressStreet = env("STORE_STREET");
   if (!b.addressPostal) b.addressPostal = env("STORE_POSTAL");
   if (!b.country) b.country = env("STORE_COUNTRY");

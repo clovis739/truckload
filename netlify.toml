@@ -9,5 +9,12 @@
   NODE_VERSION = "22"
   # Don't let Netlify's default telemetry prompt or cache issues block the build.
   NEXT_TELEMETRY_DISABLED = "1"
+  APP_URL = "https://primesourceliquidators.com"
+  NEXT_PUBLIC_IMAGE_DELIVERY = "local"
   # The site URL is public in canonical links, feeds and emails. Keep credential scanning enabled.
   SECRETS_SCAN_OMIT_KEYS = "APP_URL"
+
+# Apply first-visit IP language detection after Netlify's framework-generated middleware.
+[[edge_functions]]
+  path = "/*"
+  function = "language-detection"

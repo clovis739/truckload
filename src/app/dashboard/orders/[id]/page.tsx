@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 import { money, conditionLabel } from "@/lib/format";
 import { lotCover } from "@/lib/lotImages";
 import { CARRIERS, DELIVERY_LABEL, auditLabel, isPaid, paymentLabel } from "@/lib/commerce";
-import { formatVisit } from "@/lib/visits";
+import { formatVisit } from "@/lib/legacy-pickup";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { Card } from "@/components/admin/Card";
 import { Badge, StatusPill } from "@/components/admin/Badge";

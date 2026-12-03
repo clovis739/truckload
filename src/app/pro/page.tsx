@@ -5,7 +5,7 @@ export const generateMetadata = () => pageMetadata({
   title: "PalletPort Pro: membership for weekly pallet buyers",
   absoluteTitle: true,
   description:
-    "For resellers who buy every week: $100 shipping per order, 24-hour early access to new lots, Net 60 terms and priority support.",
+    "For resellers who buy every week: $100 shipping per order, 24-hour early access to new lots, priority support.",
   path: "/pro",
 });
 
@@ -18,7 +18,7 @@ export default function Pro() {
       benefits={[
         ["$100 shipping per order", "One flat delivery fee for your whole order."],
         ["Early access", "See new lots 24 hours before everyone else."],
-        ["Net 60 terms", "For approved members with a good payment history."],
+        ["Ordering support", "Our team helps plan repeat purchases and restocking."],
         ["Priority support", "A named account manager and same-day replies."],
       ]}
       steps={["Request an invite with your monthly volume.", "We review your order history and verification.", "Pro benefits switch on automatically at checkout."]}

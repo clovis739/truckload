@@ -32,7 +32,7 @@ export const BADGES: Record<string, { label: string; short: string }> = {
   WOMEN_OWNED: { label: "Women-owned", short: "Women-owned" },
   VETERAN_OWNED: { label: "Veteran-owned", short: "Veteran-owned" },
   SMALL_BIZ: { label: "Small business", short: "Small biz" },
-  LOCAL_PICKUP: { label: "Warehouse pickup by appointment", short: "Pickup by appt." },
+  LOCAL_PICKUP: { label: "Pickup", short: "Pickup" },
   FAST_SHIP: { label: "Ships within 48 hours", short: "Ships in 48h" },
   TRUCKLOADS: { label: "Sells full truckloads", short: "Truckloads" },
 };

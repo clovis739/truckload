@@ -65,10 +65,6 @@ export function ContactForm({ initial, storeName, storeLocation }: { initial: Co
               <Text f={f} path="bodyLabel" label="Message box label" max={60} required />
               <Text f={f} path="submitLabel" label="Button text" max={40} required />
             </FormSection>
-            <FormSection title="Pickup requests" description="Used when a buyer arrives from a “Book a pickup” link (/contact?topic=pickup).">
-              <Text f={f} path="pickupNotice" label="Message above the form" rows={3} max={300} />
-              <Text f={f} path="pickupSubmitLabel" label="Button text" max={40} required />
-            </FormSection>
           </Card>
 
           <Card title="Lower sections">

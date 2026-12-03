@@ -30,8 +30,16 @@ const nextConfig: NextConfig = {
   // Old marketplace URLs (multi-seller features were removed): send visitors somewhere useful.
   async redirects() {
     return [
+      { source: "/checkout/visit", destination: "/checkout", permanent: true },
+      { source: "/es/checkout/visit", destination: "/es/checkout", permanent: true },
       // Legacy homepage URL reported by Search Console.
       { source: "/Homepage", destination: "/", permanent: true },
+      // Reading-note posts lost their "remex-" slug prefix.
+      { source: "/blog/remex-:slug", destination: "/blog/:slug", permanent: true },
+      { source: "/es/blog/remex-:slug", destination: "/es/blog/:slug", permanent: true },
+      // There is no warehouse, so the Columbus location page was retired.
+      { source: "/liquidation-pallets-columbus-ohio", destination: "/lots", permanent: true },
+      { source: "/es/liquidation-pallets-columbus-ohio", destination: "/es/lots", permanent: true },
       { source: "/sell", destination: "/contact", permanent: true },
       { source: "/sell/:path*", destination: "/contact", permanent: true },
       { source: "/sellers", destination: "/about", permanent: true },

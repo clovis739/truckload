@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const generateMetadata = () => pageMetadata({
   title: "Truckload & volume liquidation buying",
   description:
-    "Retail chains, exporters and wholesalers buying 10+ truckloads a month get dedicated sourcing, consolidated freight and custom terms from our warehouse.",
+    "Retail chains, exporters and wholesalers buying 10+ truckloads a month get dedicated sourcing, consolidated freight and custom terms.",
   path: "/volume-buyers",
 });
 
@@ -16,8 +16,8 @@ export default function VolumeBuyers() {
       formTitle="Talk to our sourcing team" formCta="Request a call" bodyLabel="Categories, monthly volume and delivery locations"
       benefits={[
         ["Dedicated sourcing", "We reserve recurring loads from our inbound supply for you."],
-        ["Consolidated freight", "We build mixed truckloads to your spec from our warehouse."],
-        ["Custom terms", "Net 60/90 and invoice billing for approved accounts."],
+        ["Consolidated freight", "We build mixed truckloads to your spec."],
+        ["Custom terms", "Contact our team for volume pricing and payment details."],
         ["Multi-location delivery", "Split orders across stores or warehouses."],
       ]}
       steps={["Share your categories, grades and monthly volume.", "We prepare a trial load to your spec.", "Recurring orders run on a schedule with one invoice."]}

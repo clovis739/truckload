@@ -3,7 +3,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { forbidden, redirect, notFound } from "next/navigation";
 import { db } from "./db";
-import { SESSION_COOKIE, verifySession } from "./session";
+import { SESSION_COOKIE, verifySession, passwordTag } from "./session";
 import { can, isStaff, type Perm } from "./permissions";
 
 /**
@@ -15,9 +15,11 @@ export const getCurrentUser = cache(async () => {
   const store = await cookies();
   const token = await verifySession(store.get(SESSION_COOKIE)?.value);
   if (!token) return null;
-  return db.user.findUnique({
+  const user = await db.user.findUnique({
     where: { id: token.userId },
   });
+  // Guest checkout records (role GUEST, see src/lib/guest.ts) are never a signed-in user.
+  return user && user.role !== "GUEST" && await passwordTag(user.passwordHash) === token.credentialTag ? user : null;
 });
 
 /** Session details of the signed-in user, taken from the database (current role and name), or null. */

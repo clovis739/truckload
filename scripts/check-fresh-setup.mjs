@@ -12,7 +12,7 @@ for (const p of catalog.products) {
   assert.equal(typeof p.featured, 'boolean');
   assert(categories.has(p.categorySlug));
   assert.match(p.sku, /^PP-[0-9A-F]{12}$/);
-  assert.equal(p.shipsFrom, '1150 Corrugated Way, Columbus, OH 43201, USA');
+  assert.equal(p.shipsFrom, 'United States');
   for (const image of p.images) assert(image.startsWith('/') && existsSync(`public${image}`));
 }
 const forbidden = new Set(['passwordHash', 'email', 'userId', 'orders', 'shipAddress', 'phone', 'referredBy']);

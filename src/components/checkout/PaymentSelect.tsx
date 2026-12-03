@@ -107,7 +107,7 @@ export function PaymentSelect({ name, options, value, onChange }: { name: string
           id={`${uid}-list`}
           role="listbox"
           aria-labelledby={`${uid}-label`}
-          className="absolute inset-x-0 top-full z-30 mt-1 max-h-80 overflow-y-auto overscroll-contain rounded-xl bg-white p-1.5 ring-1 ring-line"
+          className="absolute inset-x-0 top-full z-30 mt-1 max-h-80 overflow-y-auto overscroll-contain rounded-xl border border-line bg-white p-1.5 ring-1 ring-line"
           data-lenis-prevent
         >
           {options.map((o, i) => {

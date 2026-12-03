@@ -1,5 +1,6 @@
 import { FaqAccordion } from "@/components/content/FaqAccordion";
 import { InquiryForm } from "./InquiryForm";
+import { PageHero } from "@/components/content/PageHero";
 import { JsonLd } from "./JsonLd";
 import { faqJsonLd } from "@/lib/seo";
 import { getBrand } from "@/lib/brand";
@@ -14,7 +15,8 @@ function ProgramPageView({
   eyebrow,
   title,
   lead,
-  hue,
+  hue: _hue,
+  bg = "heroWarehouse",
   benefits,
   steps,
   faqs,
@@ -28,7 +30,10 @@ function ProgramPageView({
   eyebrow: string;
   title: string;
   lead: string;
+  /** Kept for compatibility with existing callers; the hero now uses `bg`. */
   hue: number;
+  /** Hero background image ref (stock key, media URL or https URL). */
+  bg?: string;
   benefits: [string, string][];
   steps?: string[];
   faqs?: [string, string][];
@@ -42,19 +47,18 @@ function ProgramPageView({
   return (
     <>
       {faqs && <JsonLd data={faqJsonLd(faqs.map(([q, a]) => ({ q, a })))} />}
-      <section className="text-white" style={{ background: `hsl(${hue} 45% 22%)` }}>
-        <div className="container-pp grid grid-cols-1 gap-8 py-10 sm:py-16 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10">
-          <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-widest text-signal">{eyebrow}</p>
-            <h1 className="mt-2 break-words font-display text-3xl font-bold leading-tight sm:text-5xl">{title}</h1>
-            <p className="mt-4 max-w-xl text-white/75">{lead}</p>
-          </div>
-          <div className="min-w-0 rounded-2xl bg-white/10 p-5 sm:p-6">
+      <PageHero
+        bg={bg}
+        eyebrow={eyebrow}
+        title={title}
+        subtitle={lead}
+        aside={
+          <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md sm:p-6">
             <p className="mb-4 font-display text-lg font-bold">{formTitle}</p>
             <InquiryForm topic={topic} dark submitLabel={formCta} bodyLabel={bodyLabel ?? labels.body} />
           </div>
-        </div>
-      </section>
+        }
+      />
       <section className="container-pp py-10 sm:py-14">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map(([t, d]) => (

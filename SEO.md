@@ -18,6 +18,8 @@ What the code does, what you configure, and what only you can do off-site. Nothi
   - Pro, Volume, Affiliates, Events and Integrations: FAQPage from their visible "Questions" block.
   - About and Contact: AboutPage and ContactPage.
   - There is no Review or AggregateRating markup.
+- **Twitter/X attribution**: add an X (twitter.com / x.com) profile to Admin → Business profile → social links and every page gets `twitter:site` / `twitter:creator`.
+- **AI answer engines (AIO/GEO)**: the Organization JSON-LD carries `slogan`, `areaServed`, `knowsAbout` and `makesOffer` (truckloads, pallets, case packs). robots.txt also allows Amazonbot, DuckAssistBot, Meta-ExternalAgent and MistralAI-User.
 - **Social cards**: `src/app/opengraph-image.tsx` is the default card. `src/app/lots/[slug]/opengraph-image.tsx` makes a card per lot showing title, price, % of retail and condition, with text only and no product photo.
 - **Icons and manifest**: `src/app/icon.svg` (favicon), `/logo.png` (a 512px PNG used as the Organization logo), and `src/app/manifest.ts`.
 - **`/robots.txt`**:
@@ -44,6 +46,8 @@ All of these are optional except `APP_URL` in production. Business facts are onl
 | `STORE_STREET`, `STORE_POSTAL`, `STORE_COUNTRY` | Full warehouse address. The city and state come from the store record's `location`. |
 | `STORE_HOURS` | Pickup hours, e.g. `Mo-Fr 08:00-18:00; Sa 09:00-12:00`. Only used when `STORE_STREET` is set and pickup is enabled. |
 | `STORE_SAME_AS` | Comma-separated official profile URLs (Google Business Profile, LinkedIn, Facebook…). |
+| `BING_SITE_VERIFICATION` | Bing Webmaster Tools verification code (`msvalidate.01` meta tag). Bing also feeds ChatGPT search, Copilot and DuckDuckGo. |
+| `YANDEX_SITE_VERIFICATION` | Yandex Webmaster verification code. |
 | `ALLOW_AI_CRAWLERS` | Set to `false` to block AI crawlers in robots.txt. It is your choice. The default is to allow them. |
 
 ## How to verify

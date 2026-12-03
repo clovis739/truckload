@@ -27,7 +27,7 @@ export function FaqAccordion({ items, defaultOpen = 0, className = "mt-5" }: { i
         return (
           <div
             key={i}
-            className={`rounded-2xl transition-colors duration-300 ${isOpen ? "bg-signal/10" : "bg-sand hover:bg-signal/5"}`}
+            className={`rounded-xl transition-[border-color,box-shadow] duration-300 border ${isOpen ? "border-signal/40 bg-white shadow-[0_8px_24px_rgba(0,55,112,0.08)]" : "border-line bg-white hover:border-[#cdd8e6]"}`}
           >
             <h3 className="m-0">
               <button

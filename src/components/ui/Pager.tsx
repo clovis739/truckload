@@ -30,7 +30,7 @@ function windowed(page: number, pages: number): (number | null)[] {
 }
 
 /**
- * Storefront pagination (server): Prev · 1 … 4 5 6 … 12 · Next, plus "Showing 25–48 of 280".
+ * Storefront pagination (server): Prev · 1 … 4 5 6 … 12 · Next.
  * `params` are the other search params to keep; page 1 drops the page param so it has one URL.
  *
  *   <Pager base="/new" params={{}} page={page} perPage={24} total={total} />
@@ -44,7 +44,6 @@ export async function Pager({
   page,
   perPage,
   total,
-  noun = "lots",
   className = "mt-10",
 }: {
   base: string;
@@ -54,6 +53,7 @@ export async function Pager({
   page: number;
   perPage: number;
   total: number;
+  /** No longer shown (the "Showing x–y of n" line was removed); kept so existing callers still compile. */
   noun?: string;
   className?: string;
 }) {
@@ -67,14 +67,12 @@ export async function Pager({
     const s = u.toString();
     return `${lh(base)}${s ? `?${s}` : ""}${hash ? `#${hash}` : ""}`;
   };
-  const from = (page - 1) * perPage + 1;
-  const to = Math.min(total, page * perPage);
   const num = "h-10 min-w-10 items-center justify-center rounded-full px-3 text-sm font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-signal";
   const step = "inline-flex h-10 items-center rounded-full bg-white px-4 text-sm font-semibold hover:bg-signal hover:text-white focus-visible:outline-2 focus-visible:outline-signal";
   const off = "inline-flex h-10 items-center rounded-full bg-sand/60 px-4 text-sm font-semibold text-muted/60";
 
   return (
-    <nav aria-label={t("Pagination")} className={`flex flex-col items-center gap-3 ${className}`}>
+    <nav aria-label={t("Pagination")} className={`flex flex-col items-center ${className}`}>
       <div className="flex items-center justify-center gap-1.5">
         {page > 1 ? (
           <Link href={href(page - 1)} rel="prev" className={step} aria-label={t("Previous page")}><PrevIcon />{t("Prev")}</Link>
@@ -87,7 +85,7 @@ export async function Pager({
           n === null ? (
             <span key={`gap${i}`} aria-hidden className="hidden px-1 text-muted sm:inline">…</span>
           ) : n === page ? (
-            <span key={n} aria-current="page" className={`${num} hidden bg-ink text-white sm:inline-flex`}>{n}</span>
+            <span key={n} aria-current="page" className={`${num} hidden bg-navy text-white sm:inline-flex`}>{n}</span>
           ) : (
             <Link key={n} href={href(n)} aria-label={t("Page {n}", { n })} className={`${num} hidden bg-white hover:bg-sand sm:inline-flex`}>{n}</Link>
           ),
@@ -98,9 +96,6 @@ export async function Pager({
           <span className={off} aria-disabled="true">{t("Next")}<NextIcon /></span>
         )}
       </div>
-      <p className="text-xs text-muted">
-        {t("Showing {from}–{to} of {total} {noun}", { from: from.toLocaleString(), to: to.toLocaleString(), total: total.toLocaleString(), noun: t(noun) })}
-      </p>
     </nav>
   );
 }

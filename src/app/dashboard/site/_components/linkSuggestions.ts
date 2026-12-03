@@ -27,7 +27,6 @@ const STATIC: [string, string][] = [
   ["PalletPort Pro", "/pro"],
   ["Volume buyers", "/volume-buyers"],
   ["Affiliates", "/affiliates"],
-  ["Columbus, Ohio pallets", "/liquidation-pallets-columbus-ohio"],
   ["About", "/about"],
   ["Contact", "/contact"],
   ["Create an account", "/register"],

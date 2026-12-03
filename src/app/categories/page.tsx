@@ -4,6 +4,7 @@ import { SiteImage } from "@/components/content/SiteImage";
 import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { getBrand } from "@/lib/brand";
 import { getI18n } from "@/i18n/server";
+import { PageHero } from "@/components/content/PageHero";
 
 export const generateMetadata = () => pageMetadata({
   title: "Shop liquidation pallets by category",
@@ -20,29 +21,28 @@ export default async function CategoriesPage() {
   const { t, lh } = await getI18n();
   const groups = await getCategoryGroups();
   return (
-    <div className="container-pp py-10">
-      <JsonLd data={breadcrumbJsonLd([{ name: "Categories", path: "/categories" }])} />
-      <h1 className="font-display text-3xl font-bold">{t("All categories")}</h1>
-      <p className="text-muted">{t("Every lot on {brand}, organised by department and what's inside.", { brand })}</p>
-
+    <>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Categories", path: "/categories" }])} />
+    <PageHero bg="boxesOnRacks" size="sm" eyebrow={t("Departments")} title={t("All categories")} subtitle={t("Every lot on {brand}, organised by department and what's inside.", { brand })}>
       {groups.length > 1 && (
-        <nav aria-label={t("Departments")} className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <nav aria-label={t("Departments")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
           {groups.map((g) => (
-            <a key={g.group} href={`#${anchor(g.group)}`} className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-sand px-3.5 py-1.5 text-xs font-semibold hover:bg-line">
+            <a key={g.group} href={`#${anchor(g.group)}`} className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm hover:bg-white/20">
               {t(g.group)}
             </a>
           ))}
         </nav>
       )}
-
-      <div className="mt-8 space-y-12">
+    </PageHero>
+    <div className="container-pp py-10">
+      <div className="space-y-12">
         {groups.map((g) => (
           <section key={g.group} id={anchor(g.group)} aria-labelledby={`h-${anchor(g.group)}`} className="scroll-mt-24">
             <h2 id={`h-${anchor(g.group)}`} className="mb-4 font-display text-xl font-bold sm:text-2xl">{t(g.group)}</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((c) => (
-                <div key={c.id} className="card overflow-hidden">
-                  <Link href={lh(`/c/${c.slug}`)} className="block" tabIndex={-1} aria-hidden>
+                <div key={c.id} className="group card overflow-hidden">
+                  <Link href={lh(`/c/${c.slug}`)} className="pp-img block" tabIndex={-1} aria-hidden>
                     <SiteImage src={categoryImage(c)} alt="" width={640} ratio={16 / 7} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="aspect-[16/7] w-full" />
                   </Link>
                   <div className="p-5">
@@ -65,5 +65,6 @@ export default async function CategoriesPage() {
         ))}
       </div>
     </div>
+    </>
   );
 }

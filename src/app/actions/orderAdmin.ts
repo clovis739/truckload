@@ -8,6 +8,7 @@ import { requireStaff } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 import { withFlash } from "@/components/admin/flashUrl";
 import { notifyOrderEvent } from "@/lib/status-email";
+import { isPaid } from "@/lib/commerce";
 
 /**
  * Admin order workflow (staff with the "orders" permission). Buyer-facing flows stay in ./orders.ts.
@@ -38,6 +39,7 @@ export async function confirmOrder(fd: FormData) {
   if (order.status !== "PENDING") redirect(withFlash(back, "Only pending orders can be confirmed", "error"));
   await db.order.update({ where: { id: order.id }, data: { status: "CONFIRMED" } });
   await logAudit(user, "order.confirm", order.number, "PENDING → CONFIRMED");
+  await notifyOrderEvent(order.id, "confirmed");
   refresh(order.id);
   redirect(withFlash(back, "Order confirmed"));
 }
@@ -57,6 +59,7 @@ export async function markOrderPaid(fd: FormData) {
   }
   await db.order.update({ where: { id: order.id }, data: { paidAt: new Date(), amountPaidCents: order.totalCents, paymentMethod: method, status } });
   await logAudit(user, "order.paid", order.number, `${method}${status !== order.status ? ` · ${order.status} → ${status}` : ""}`);
+  await notifyOrderEvent(order.id, "paid");
   refresh(order.id);
   redirect(withFlash(back, "Payment recorded"));
 }
@@ -72,6 +75,7 @@ export async function markOrderShipped(fd: FormData) {
   if (!parsed.success) redirect(withFlash(back, "Tracking number or carrier is too long", "error"));
   const { trackingNo, carrier } = parsed.data;
   if (order.status !== "CONFIRMED" && order.status !== "SHIPPED") redirect(withFlash(back, "Confirm the order before shipping it", "error"));
+  if (order.status !== "SHIPPED" && order.paymentMethod !== "NET30" && !isPaid(order)) redirect(withFlash(back, "Record the payment before shipping this order", "error"));
   if (order.deliveryMethod !== "PICKUP" && !trackingNo) redirect(withFlash(back, "Enter the freight PRO / tracking number", "error"));
   const updating = order.status === "SHIPPED";
   await db.order.update({

@@ -46,7 +46,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   const page = parsePage(sp.page);
   const where = orderWhere(f);
 
-  const [total, orders, counts] = await Promise.all([
+  const [total, orders, counts, unpaid] = await Promise.all([
     db.order.count({ where }),
     db.order.findMany({
       where,
@@ -56,6 +56,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
       take: PER_PAGE,
     }),
     db.order.groupBy({ by: ["status"], where: orderWhere({ ...f, status: "" }), _count: { _all: true } }),
+    db.order.count({ where: orderWhere({ ...f, status: "UNPAID" }) }),
   ]);
   const count = (s: string) => counts.find((c) => c.status === s)?._count._all ?? 0;
   const allCount = counts.reduce((a, c) => a + c._count._all, 0);
@@ -88,6 +89,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
         items={[
           { value: "ALL", label: "All", href: tabHref(""), count: allCount },
           { value: "OPEN", label: "Needs action", href: tabHref("OPEN"), count: count("PENDING") + count("CONFIRMED") },
+          { value: "UNPAID", label: "Awaiting payment", href: tabHref("UNPAID"), count: unpaid },
           ...ORDER_STATUSES.map((s) => ({ value: s, label: ORDER_STATUS_LABEL[s], href: tabHref(s), count: count(s) })),
         ]}
       />

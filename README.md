@@ -1,4 +1,4 @@
-# PalletPort
+# truckload
 
 A wholesale marketplace for liquidation pallets. Resellers browse manifested lots from verified sellers, check out with card, wire or Net 30, and track freight. Sellers open a store, list pallets with a pasted manifest, and move orders through fulfilment.
 
@@ -61,5 +61,11 @@ src/middleware.ts         redirects signed-out users away from protected routes
 7. Rate-limit the login route and add password reset.
 
 ## Deploy
+
+Language detection uses the existing English and Spanish dictionaries. A saved `pp_locale` preference or a selection in the language switcher takes priority; explicit `/es` links render Spanish. On a first visit, Spanish-speaking countries use Spanish and other known countries use English. If the IP country is unavailable, the browser's supported language preference is used, then English.
+
+Netlify runs `netlify/edge-functions/language-detection.js` (declared in `netlify.toml`) after its framework-generated middleware. On Netlify, the Next.js middleware defers first-visit detection to this handler, which uses `context.geo.country.code` before the page is rendered. This follows [Netlify's function processing order](https://docs.netlify.com/build/edge-functions/declarations/#declaration-processing-order) and uses [built-in geolocation](https://docs.netlify.com/build/edge-functions/api/#geo), without an external IP lookup API, API key, or application storage of raw IPs. Vercel's `x-vercel-ip-country` and Cloudflare's `cf-ipcountry` are also supported when hosting behind those providers. Country headers are presentation hints, never authorization.
+
+Use `node --import tsx scripts/check-locale-detection.mjs` for routing and preference checks. For local rendering checks, start Next.js with its default hostname (`npm run dev`, or `next dev --hostname localhost`) and open `http://localhost:3000`. Binding explicitly to `127.0.0.1` can make Next.js normalize rewrites to `localhost` and treat them as external requests, losing the locale override. Localhost has no real IP geolocation; use the browser language or simulate `x-site-country: MX` in a local HTTP request. Locale redirects are temporary and private; bots, prefetched requests, form submissions, admin pages, APIs, and static files skip automatic detection.
 
 Works on Vercel or any Node host. Set `DATABASE_URL` and `AUTH_SECRET`, then `npm run build && npm start`.

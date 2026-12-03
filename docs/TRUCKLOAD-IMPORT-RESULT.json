@@ -1,0 +1,49 @@
+{
+  "importedAt": "2026-12-03T03:44:00.161Z",
+  "created": 8,
+  "existingPreserved": 605,
+  "verified": 19,
+  "products": [
+    {
+      "id": "cmx70fxeo0001jeqskipns90h",
+      "slug": "select-whatnot-truckloads",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx70fxpo0003jeqsc5bwx42a",
+      "slug": "select-mixed-grocery",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx70fy0h0005jeqstm5johgt",
+      "slug": "select-walmart-bicycles",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx70fycn0007jeqsxwakg0m2",
+      "slug": "select-wayfair-furniture",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx70fyno0009jeqsijsglk8n",
+      "slug": "select-wen-tools",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx70fyyv000bjeqsj7i6d64y",
+      "slug": "select-baby-merchandise",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx70fzaq000djeqs86kk62rb",
+      "slug": "select-kohls-apparel",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx70fzqf000fjeqstkdp9ikn",
+      "slug": "select-walmart-appliances",
+      "status": "ACTIVE"
+    }
+  ],
+  "backup": "tmp/truckload-import-1796269433118.json"
+}

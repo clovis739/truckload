@@ -2,10 +2,9 @@ import "server-only";
 import { cache } from "react";
 import { cachedPublic } from "./public-cache";
 import { db } from "./db";
-import { WAREHOUSE_ADDRESS } from "./warehouse";
 
 /**
- * PalletPort is a single-seller store: every lot is sold by the company from its own warehouse.
+ * PalletPort is a single-seller store: every lot is sold by the company itself.
  * Internally that company is one row in the Seller table, owned by the admin account.
  */
 export const getStore = cache(async () => {
@@ -18,10 +17,10 @@ export const getStore = cache(async () => {
     data: {
       name: process.env.STORE_NAME ?? "PalletPort",
       slug: "store",
-      location: process.env.WAREHOUSE_LOCATION ?? WAREHOUSE_ADDRESS,
-      bio: "Manifested liquidation pallets sold direct from our own warehouse.",
+      location: process.env.WAREHOUSE_LOCATION ?? "United States",
+      bio: "Truckload and pallet liquidation deals, manifested and shipped across the US.",
       verified: true,
-      pickup: false, // pickup is by appointment on request; turn on in Business settings to offer it at checkout
+      pickup: false, // there is no warehouse pickup
     },
   });
 });

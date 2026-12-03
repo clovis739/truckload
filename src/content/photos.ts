@@ -1,6 +1,7 @@
 // Representative supplier photography, served from local verified image files.
 // Legacy image keys remain stable for saved settings and content references.
 import sourcePhotos from "./source-photos.json";
+import { REMEX_COVERS } from "./remex-blog";
 import { displayImage } from "@/lib/mediaUrls";
 
 export type StockPhoto = {
@@ -185,6 +186,7 @@ export const CATEGORY_HERO_PHOTOS: Record<string, PhotoKey> = {
 };
 
 export const BLOG_PHOTOS: Record<string, PhotoKey> = {
+  ...(REMEX_COVERS as Record<string, PhotoKey>),
   "liquidation-myths-vs-facts": "warehouseBig",
   "how-to-read-a-manifest": "checklist",
   "buying-strategy": "clipboard",
@@ -380,5 +382,6 @@ export function photoKeyFor(key: string, map?: Record<string, PhotoKey>): PhotoK
 
 /** Local representative image. Layout cropping is handled by the image component. */
 export function photoSrc(photo: StockPhoto, _width = 800, _ratio?: number) {
-  return displayImage(photo.cdnSrc ?? photo.src, _width);
+  const source = process.env.NEXT_PUBLIC_IMAGE_DELIVERY === "cdn" ? photo.cdnSrc ?? photo.src : photo.src;
+  return displayImage(source, _width);
 }

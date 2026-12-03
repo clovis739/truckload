@@ -22,13 +22,13 @@ export default async function LotOgImage({ params }: { params: Promise<{ slug: s
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#13233f", color: "#fbf8f1", padding: 64 }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0d253d", color: "#ffffff", padding: 64 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", fontSize: 36, fontWeight: 700 }}>
             {brand.accent && brand.name.includes(brand.accent) ? (
               <>
                 <span>{brand.name.slice(0, brand.name.lastIndexOf(brand.accent))}</span>
-                <span style={{ color: "#f0641e" }}>{brand.accent}</span>
+                <span style={{ color: "#0b45c4" }}>{brand.accent}</span>
                 <span>{brand.name.slice(brand.name.lastIndexOf(brand.accent) + brand.accent.length)}</span>
               </>
             ) : (
@@ -37,7 +37,7 @@ export default async function LotOgImage({ params }: { params: Promise<{ slug: s
           </div>
           {visible && (
             <div style={{ display: "flex", gap: 12, fontSize: 24 }}>
-              <span style={{ display: "flex", padding: "8px 16px", borderRadius: 8, background: "#f0641e", color: "#fbf8f1", fontWeight: 700 }}>
+              <span style={{ display: "flex", padding: "8px 16px", borderRadius: 8, background: "#0b45c4", color: "#ffffff", fontWeight: 700 }}>
                 {lot.status === "ACTIVE" ? "IN STOCK" : "SOLD OUT"}
               </span>
               <span style={{ display: "flex", padding: "8px 16px", borderRadius: 8, border: "2px solid rgba(251,248,241,0.4)" }}>{conditionLabel(lot.condition)}</span>
@@ -49,7 +49,7 @@ export default async function LotOgImage({ params }: { params: Promise<{ slug: s
           <div style={{ display: "flex", alignItems: "flex-end", gap: 56 }}>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: 24, color: "rgba(251,248,241,0.65)" }}>{priceLabel}</span>
-              <span style={{ fontSize: 72, fontWeight: 700, color: "#f0641e" }}>{money(lot.priceCents)}</span>
+              <span style={{ fontSize: 72, fontWeight: 700, color: "#0b45c4" }}>{money(lot.priceCents)}</span>
             </div>
             {lot.msrpCents > 0 && (
               <div style={{ display: "flex", flexDirection: "column" }}>
