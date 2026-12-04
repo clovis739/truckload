@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
+import { cachedPublic } from "@/lib/public-cache";
 import { COLLECTIONS, getCollection } from "@/lib/collections";
 import { LotCard } from "@/components/LotCard";
 import { Pager, pageCount, pageParam } from "@/components/ui/Pager";
@@ -22,21 +23,27 @@ export async function generateMetadata({ params }: { params: Params }) {
   });
 }
 
-export default async function CollectionPage({ params, searchParams }: { params: Params; searchParams: Promise<{ page?: string }> }) {
-  const { slug } = await params;
-  const c = getCollection(slug);
-  if (!c) notFound();
-  const { t, lh } = await getI18n();
-  const where = { ...c.where, status: "ACTIVE" as const };
-  const total = await db.lot.count({ where });
-  const page = pageParam((await searchParams).page, pageCount(total, PER_PAGE));
-  const lots = await db.lot.findMany({
-    where,
+// Public reads, cached 5 minutes and cleared when lots change. Keyed by slug (the filter is rebuilt inside).
+const collectionTotal = cachedPublic((slug: string) => db.lot.count({ where: { ...getCollection(slug)!.where, status: "ACTIVE" } }), "collection-total");
+const collectionLots = cachedPublic((slug: string, page: number) => {
+  const c = getCollection(slug)!;
+  return db.lot.findMany({
+    where: { ...c.where, status: "ACTIVE" },
     include: { category: true, seller: true },
     orderBy: [c.orderBy ?? { createdAt: "desc" }, { id: "desc" }],
     skip: (page - 1) * PER_PAGE,
     take: PER_PAGE,
   });
+}, "collection-lots");
+
+export default async function CollectionPage({ params, searchParams }: { params: Params; searchParams: Promise<{ page?: string }> }) {
+  const { slug } = await params;
+  const c = getCollection(slug);
+  if (!c) notFound();
+  const { t, lh } = await getI18n();
+  const total = await collectionTotal(c.slug);
+  const page = pageParam((await searchParams).page, pageCount(total, PER_PAGE));
+  const lots = await collectionLots(c.slug, page);
   const others = COLLECTIONS.filter((x) => x.slug !== c.slug).slice(0, 4);
 
   return (

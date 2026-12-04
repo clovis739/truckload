@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
+import { cachedPublic } from "@/lib/public-cache";
 import { LotCard } from "@/components/LotCard";
 import { SiteImage } from "@/components/content/SiteImage";
 import { SUBCATEGORY_ORDER, brandCounts, categoryImage, getVisibleCategories } from "@/lib/catalog";
@@ -18,7 +19,7 @@ type Params = Promise<{ slug: string }>;
 export async function generateMetadata({ params }: { params: Params }) {
   const { slug } = await params;
   const { t } = await getI18n();
-  const c = await db.category.findUnique({ where: { slug }, select: { name: true, blurb: true, _count: { select: { lots: { where: { status: "ACTIVE" } } } } } });
+  const c = await categoryMeta(slug);
   if (!c) return { title: t("Category not found"), robots: { index: false } };
   return pageMetadata({
     // Matches how buyers search ("automotive liquidation pallets for sale").
@@ -30,23 +31,29 @@ export async function generateMetadata({ params }: { params: Params }) {
 
 const lotInclude = { category: true, seller: true } as const;
 
+// Public catalogue reads, cached 5 minutes and cleared whenever lots or categories change (see src/lib/public-cache.ts).
+const categoryMeta = cachedPublic((slug: string) =>
+  db.category.findUnique({ where: { slug }, select: { name: true, blurb: true, _count: { select: { lots: { where: { status: "ACTIVE" } } } } } }), "category-meta");
+const categoryBySlug = cachedPublic((slug: string) =>
+  db.category.findUnique({
+    where: { slug },
+    include: { subcategories: { orderBy: SUBCATEGORY_ORDER, include: { _count: { select: { lots: { where: { status: "ACTIVE" } } } } } } },
+  }), "category-landing");
+const categoryLots = cachedPublic((categoryId: string) => db.lot.findMany({ where: { categoryId, status: "ACTIVE" }, include: lotInclude }), "category-lots");
+
 const NEW_PER_PAGE = 8;
 const VALUE_PER_PAGE = 4;
 
 export default async function CategoryLanding({ params, searchParams }: { params: Params; searchParams: Promise<{ page?: string; value?: string }> }) {
   const sp = await searchParams;
   const { slug } = await params;
-  const category = await db.category.findUnique({
-    where: { slug },
-    include: { subcategories: { orderBy: SUBCATEGORY_ORDER, include: { _count: { select: { lots: { where: { status: "ACTIVE" } } } } } } },
-  });
+  const category = await categoryBySlug(slug);
   if (!category) notFound();
   const { t, lh } = await getI18n();
   const name = t(category.name);
 
-  const base = { categoryId: category.id, status: "ACTIVE" };
   const [bestValue, brands, allCategories] = await Promise.all([
-    db.lot.findMany({ where: base, include: lotInclude }),
+    categoryLots(category.id),
     brandCounts({ categoryId: category.id }),
     getVisibleCategories(),
   ]);

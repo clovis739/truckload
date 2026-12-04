@@ -9,7 +9,7 @@ const cfg = {
   key: match?.[1] || process.env.CLOUDINARY_API_KEY,
   secret: match?.[2] || process.env.CLOUDINARY_API_SECRET,
   cloud: match?.[3] || process.env.CLOUDINARY_CLOUD_NAME,
-  folder: (process.env.CLOUDINARY_FOLDER || "palletport").replace(/^\/+|\/+$/g, ""),
+  folder: (process.env.CLOUDINARY_FOLDER || "truckload").replace(/^\/+|\/+$/g, ""),
 };
 if (!cfg.key || !cfg.secret || !cfg.cloud) throw new Error("Cloudinary credentials are missing or invalid. Set CLOUDINARY_URL or the three CLOUDINARY_* settings.");
 const types = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".avif": "image/avif", ".ico": "image/x-icon" };

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { cachedPublic } from "@/lib/public-cache";
 import { COLLECTIONS } from "@/lib/collections";
 import { LEGAL } from "@/content/legal";
 import { GUIDES } from "@/content/guides";
@@ -14,10 +15,13 @@ export const generateMetadata = () => pageMetadata({
 });
 export const dynamic = "force-dynamic";
 
+const visibleCategoryTree = cachedPublic(() =>
+  db.category.findMany({ where: { hidden: false }, orderBy: [{ position: "asc" }, { name: "asc" }], include: { subcategories: { orderBy: [{ position: "asc" }, { name: "asc" }] } } }), "site-map-categories");
+
 export default async function SiteMap() {
   const brand = await getBrand();
   const [categories] = await Promise.all([
-    db.category.findMany({ where: { hidden: false }, orderBy: [{ position: "asc" }, { name: "asc" }], include: { subcategories: { orderBy: [{ position: "asc" }, { name: "asc" }] } } }),
+    visibleCategoryTree(),
   ]);
   const groups: [string, [string, string][]][] = [
     ["Shop", [["Truckloads", "/truckloads"], ["Pallets", "/pallets"], ["Case packs", "/case-packs"], ["All lots", "/lots"], ["Categories", "/categories"], ["New arrivals", "/new"], ["Trending", "/trending"], ["Collections", "/collections"]]],

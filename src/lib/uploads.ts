@@ -7,7 +7,7 @@ import { isBlobUrl, isCloudinaryUrl } from "./mediaUrls";
 
 // Where uploaded files go (first one configured wins):
 // 1. Cloudinary when CLOUDINARY_URL (cloudinary://KEY:SECRET@CLOUD) or CLOUDINARY_CLOUD_NAME + CLOUDINARY_API_KEY +
-//    CLOUDINARY_API_SECRET are set. Files go to <CLOUDINARY_FOLDER or "palletport">/lots and /media, public CDN URLs.
+//    CLOUDINARY_API_SECRET are set. Files go to <CLOUDINARY_FOLDER or "truckload">/lots and /media, public CDN URLs.
 //    Recommended for Netlify (photos load from Cloudinary, so they don't use the site's own bandwidth).
 // 2. Vercel Blob when BLOB_READ_WRITE_TOKEN is set. Files: lots/<file> and media/<file>, public URLs.
 // 3. Otherwise the local disk (development): <project>/uploads/lots → /media/lots/[file],
@@ -17,7 +17,7 @@ import { isBlobUrl, isCloudinaryUrl } from "./mediaUrls";
 type CloudinaryCfg = { cloud: string; key: string; secret: string; folder: string };
 
 function cloudinaryCfg(): CloudinaryCfg | null {
-  const folder = (process.env.CLOUDINARY_FOLDER || "palletport").replace(/^\/+|\/+$/g, "");
+  const folder = (process.env.CLOUDINARY_FOLDER || "truckload").replace(/^\/+|\/+$/g, "");
   const url = process.env.CLOUDINARY_URL?.trim();
   if (url) {
     const m = url.match(/^cloudinary:\/\/([^:]+):([^@]+)@(.+)$/);

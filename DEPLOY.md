@@ -15,6 +15,16 @@ Save Netlify credits: every production deploy costs credits, so push to GitHub i
 1. Sign up at cloudinary.com (free).
 2. Dashboard → **API Keys** → copy the **API environment variable** (`cloudinary://KEY:SECRET@CLOUD_NAME`).
 3. You'll paste it into Netlify as `CLOUDINARY_URL` (step 2.3). Locally you can leave it empty (photos then save to `./uploads`).
+4. Use `CLOUDINARY_FOLDER="truckload"` for this project. New uploads use `truckload/lots`, `truckload/media` and `truckload/project-images`; other applications sharing the account should use their own folder names. Existing images are not moved by this setting.
+5. For credential rotation, generate a new key in Cloudinary **Settings → API Keys**, update the local and deployed environment variables for every application using the old key, and test uploads before disabling that old key. Do not paste API secrets into chat or commit them. See [Cloudinary's rotation instructions](https://cloudinary.com/documentation/ts_how_to_rotate_api_keys_in_the_console).
+
+Connection checks (credentials are never printed):
+
+```powershell
+node --env-file=.env scripts/check-cloudinary-storage.mjs
+# Upload and remove only a temporary diagnostic image in this project's folder:
+node --env-file=.env scripts/check-cloudinary-storage.mjs --test-upload
+```
 
 ## 2. Netlify (hosting)
 1. Sign up at netlify.com with GitHub → **Add new project → Import an existing project → GitHub → clovis739/palletport**.
@@ -25,6 +35,7 @@ Save Netlify credits: every production deploy costs credits, so push to GitHub i
    - `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO`
    - `APP_URL` = your domain once connected (e.g. `https://liquidationpalletssale.com`); until then leave it out and the site uses its netlify.app address
    - `CLOUDINARY_URL`
+   - `CLOUDINARY_FOLDER` = `truckload`
 4. **Deploy**. Then **Domain management → Add a domain** for liquidationpalletssale.com and follow the DNS steps. Keep the Resend DNS records.
 
 ### If Netlify secret scanning blocks a deploy

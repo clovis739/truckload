@@ -5,6 +5,15 @@ import LOT_REDIRECTS from "@/content/lot-redirects.json";
 /** Old lot addresses (renamed, or duplicates merged into another lot) → current slug. Permanent (308) redirects. */
 const movedTo = (slug: string): string | undefined => (LOT_REDIRECTS as Record<string, string>)[slug];
 import { db } from "@/lib/db";
+import { cachedPublic } from "@/lib/public-cache";
+
+/** Other listed lots whose search title would read the same (cached 5 min; it only shapes the page title). */
+const countTitleTwins = cachedPublic((lotId: string, title: string, prefix: string) =>
+  db.lot.count({ where: { title: prefix ? { startsWith: prefix } : { equals: title }, status: { not: "DRAFT" }, NOT: { id: lotId } } }), "lot-title-twins");
+
+/** Latest 3 public reviews for the seller (cached 5 min; reviews are public). */
+const sellerReviews = cachedPublic((sellerId: string) =>
+  db.review.findMany({ where: { sellerId }, include: { user: { select: { businessName: true, name: true } } }, orderBy: { createdAt: "desc" }, take: 3 }), "seller-reviews");
 import { getPublicLot, getRelatedCards } from "@/lib/storefront-products";
 import { getSession } from "@/lib/auth";
 import { LotCard } from "@/components/LotCard";
@@ -53,8 +62,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   let short = fit(suffix);
   // Lots whose search title would read the same as another lot's (same title, or the same start once shortened)
   // get their lot number added, so each result in Google is distinct.
-  const shared = short.endsWith("…") ? { startsWith: short.slice(0, -1) } : { equals: lot.title };
-  const twins = await db.lot.count({ where: { title: shared, status: { not: "DRAFT" }, NOT: { id: lot.id } } });
+  const twins = await countTitleTwins(lot.id, lot.title, short.endsWith("…") ? short.slice(0, -1) : "");
   if (twins) {
     suffix += ` · #${lotNumber(lot)}`;
     short = fit(suffix);
@@ -112,7 +120,7 @@ export default async function LotPage({ params }: { params: Params }) {
   const [session, business, siteUrl] = await Promise.all([getSession(), getSetting("business"), requestSiteUrl()]);
   const [saved, reviews, me, related] = await Promise.all([
     session ? db.favorite.findUnique({ where: { userId_lotId: { userId: session.userId, lotId: lot.id } } }) : null,
-    db.review.findMany({ where: { sellerId: lot.sellerId }, include: { user: { select: { businessName: true, name: true } } }, orderBy: { createdAt: "desc" }, take: 3 }),
+    sellerReviews(lot.sellerId),
     session ? db.user.findUnique({ where: { id: session.userId }, select: { shipPostal: true } }) : null,
     getRelatedCards(lot.categoryId, lot.id),
   ]);

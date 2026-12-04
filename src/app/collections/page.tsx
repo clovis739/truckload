@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { cachedPublic } from "@/lib/public-cache";
 import { COLLECTIONS } from "@/lib/collections";
 import { Photo } from "@/components/Photo";
 import { COLLECTION_PHOTOS, photoFor } from "@/content/photos";
@@ -16,9 +17,12 @@ export const generateMetadata = () => pageMetadata({
 });
 export const dynamic = "force-dynamic";
 
+/** Active-lot count per collection (cached 5 min; cleared when lots change). */
+const collectionCounts = cachedPublic(() => Promise.all(COLLECTIONS.map((c) => db.lot.count({ where: { ...c.where, status: "ACTIVE" } }))), "collection-counts");
+
 export default async function CollectionsPage() {
   const { t, lh } = await getI18n();
-  const counts = await Promise.all(COLLECTIONS.map((c) => db.lot.count({ where: { ...c.where, status: "ACTIVE" } })));
+  const counts = await collectionCounts();
   return (
     <>
     <PageHero bg="storeShelf" size="sm" title={t("Collections")} subtitle={t("Curated groups of lots for specific store types, budgets and seasons.")} />

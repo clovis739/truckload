@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Boxes, DollarSign, FileText, Leaf, MessageCircle, Package, Receipt, ShieldCheck, ShoppingCart, Star, Store, Tags, TrendingUp, Truck, type LucideIcon } from "lucide-react";
 import { db } from "@/lib/db";
+import { cachedPublic } from "@/lib/public-cache";
 import { getPublicStore as getStore } from "@/lib/store";
 import { money } from "@/lib/format";
 import { getPublishedGuides } from "@/lib/content";
@@ -34,18 +35,31 @@ const TRANSPARENT_ICONS = [FileText, Tags, Truck, ShieldCheck];
 const ADVANTAGE_ICONS = [BadgeCheck, Receipt, TrendingUp];
 const THANKS_ICONS = [ShoppingCart, Store, MessageCircle];
 
+/** Store-wide figures for the About page: one cached read (5 min) instead of seven queries per visit. */
+const aboutStats = cachedPublic(async () => {
+  const [lots, buyers, sold, reviews] = await Promise.all([
+    db.lot.aggregate({ _count: { _all: true }, _sum: { msrpCents: true, units: true } }),
+    db.user.count({ where: { role: "BUYER" } }),
+    db.lot.count({ where: { status: "SOLD_OUT" } }),
+    db.review.aggregate({ _count: { _all: true }, _avg: { rating: true } }),
+  ]);
+  return [
+    buyers,
+    lots._count._all,
+    sold,
+    { _sum: { msrpCents: lots._sum.msrpCents } },
+    { _sum: { units: lots._sum.units } },
+    reviews._count._all,
+    { _avg: { rating: reviews._avg.rating } },
+  ] as const;
+}, "about-stats");
+
 export default async function About() {
   const [store, about, guides, buyers, lotsListed, soldLots, retail, units, reviews, avgRating, checkout, business] = await Promise.all([
     getStore(),
     getSetting("about"),
     getPublishedGuides(),
-    db.user.count({ where: { role: "BUYER" } }),
-    db.lot.count(),
-    db.lot.count({ where: { status: "SOLD_OUT" } }),
-    db.lot.aggregate({ _sum: { msrpCents: true } }),
-    db.lot.aggregate({ _sum: { units: true } }),
-    db.review.count(),
-    db.review.aggregate({ _avg: { rating: true } }),
+    ...(await aboutStats()),
     getSetting("checkout"),
     getSetting("business"),
   ]);

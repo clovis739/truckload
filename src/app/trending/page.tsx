@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { cachedPublic } from "@/lib/public-cache";
 import { LotCard } from "@/components/LotCard";
 import { COLLECTIONS } from "@/lib/collections";
 import { TrendingUp } from "lucide-react";
@@ -22,14 +23,21 @@ const SEARCHES = ["air fryer", "power tools", "earbuds", "office chair", "sneake
 
 const PER_PAGE = 8;
 
+// Public reads, cached 5 minutes (views and saves change slowly); cleared when lots change.
+const activeTotal = cachedPublic(() => db.lot.count({ where: { status: "ACTIVE" } }), "trending-total");
+const mostViewedLots = cachedPublic((page: number) =>
+  db.lot.findMany({ where: { status: "ACTIVE" }, include: { category: true, seller: true }, orderBy: [{ views: "desc" }, { id: "desc" }], skip: (page - 1) * PER_PAGE, take: PER_PAGE }), "trending-viewed");
+const mostSavedLots = cachedPublic(() =>
+  db.lot.findMany({ where: { status: "ACTIVE", favorites: { some: {} } }, include: { category: true, seller: true, _count: { select: { favorites: true } } }, orderBy: { favorites: { _count: "desc" } }, take: 4 }), "trending-saved");
+
 export default async function Trending({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const brand = await getBrand();
   const { t, lh } = await getI18n();
-  const total = await db.lot.count({ where: { status: "ACTIVE" } });
+  const total = await activeTotal();
   const page = pageParam((await searchParams).page, pageCount(total, PER_PAGE));
   const [mostViewed, mostSaved] = await Promise.all([
-    db.lot.findMany({ where: { status: "ACTIVE" }, include: { category: true, seller: true }, orderBy: [{ views: "desc" }, { id: "desc" }], skip: (page - 1) * PER_PAGE, take: PER_PAGE }),
-    db.lot.findMany({ where: { status: "ACTIVE", favorites: { some: {} } }, include: { category: true, seller: true, _count: { select: { favorites: true } } }, orderBy: { favorites: { _count: "desc" } }, take: 4 }),
+    mostViewedLots(page),
+    mostSavedLots(),
   ]);
 
   return (

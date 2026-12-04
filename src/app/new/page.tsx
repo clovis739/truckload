@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { cachedPublic } from "@/lib/public-cache";
 import { LotCard } from "@/components/LotCard";
 import { pageMetadata } from "@/lib/seo";
 import { Pager, pageCount, pageParam } from "@/components/ui/Pager";
@@ -16,19 +17,22 @@ export const generateMetadata = () => pageMetadata({
 });
 export const dynamic = "force-dynamic";
 
+// Lots listed in the last 14 days (cached 5 minutes; cleared when lots change).
+const recentWhere = () => ({ status: "ACTIVE" as const, createdAt: { gte: new Date(Date.now() - 14 * 86400000) } });
+const newTotal = cachedPublic(() => db.lot.count({ where: recentWhere() }), "new-total");
+const newLots = cachedPublic((page: number) => db.lot.findMany({
+  where: recentWhere(),
+  include: { category: true, seller: true },
+  orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+  skip: (page - 1) * PER_PAGE,
+  take: PER_PAGE,
+}), "new-lots");
+
 export default async function NewArrivals({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { t, lh } = await getI18n();
-  const since = new Date(Date.now() - 14 * 86400000);
-  const where = { status: "ACTIVE" as const, createdAt: { gte: since } };
-  const total = await db.lot.count({ where });
+  const total = await newTotal();
   const page = pageParam((await searchParams).page, pageCount(total, PER_PAGE));
-  const lots = await db.lot.findMany({
-    where,
-    include: { category: true, seller: true },
-    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-    skip: (page - 1) * PER_PAGE,
-    take: PER_PAGE,
-  });
+  const lots = await newLots(page);
 
   const groups = new Map<string, typeof lots>();
   for (const l of lots) {

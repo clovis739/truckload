@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getGuide } from "@/lib/content";
 import { getCollection } from "@/lib/collections";
 import { db } from "@/lib/db";
+import { cachedPublic } from "@/lib/public-cache";
 import { Blocks } from "@/components/content/Blocks";
 import { PreviewBanner } from "@/components/content/PreviewBanner";
 import { LotCard } from "@/components/LotCard";
@@ -32,6 +33,14 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   return preview ? { ...md, robots: PREVIEW_ROBOTS } : md;
 }
 
+/** Top 4 active lots in the guide's categories (cached 5 min; cleared when lots change). */
+const guideLots = cachedPublic((slugs: string) => db.lot.findMany({
+  where: { status: "ACTIVE", category: { slug: { in: slugs.split(",") } } },
+  include: { category: true, seller: true },
+  orderBy: { views: "desc" },
+  take: 4,
+}), "guide-lots");
+
 export default async function GuidePage({ params, searchParams }: { params: Params; searchParams: Search }) {
   const { slug } = await params;
   const preview = await canPreview(searchParams);
@@ -40,12 +49,7 @@ export default async function GuidePage({ params, searchParams }: { params: Para
   const { t, lh } = await getI18n();
   const categories = g.categories ?? [];
   const lots = categories.length
-    ? await db.lot.findMany({
-        where: { status: "ACTIVE", category: { slug: { in: categories } } },
-        include: { category: true, seller: true },
-        orderBy: { views: "desc" },
-        take: 4,
-      })
+    ? await guideLots(categories.join(","))
     : [];
   const collection = g.collection ? getCollection(g.collection) : undefined;
   return (
