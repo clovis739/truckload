@@ -24,7 +24,7 @@ export function LotGallery({ images, badge }: { images: LotImage[]; badge?: Reac
           height={750}
           loading="eager"
           fetchPriority={active === 0 ? "high" : undefined}
-          className="aspect-[16/10] w-full object-cover"
+          className="aspect-[16/10] w-full object-contain"
         />
         {badge && <div className="absolute left-3 top-3 flex gap-1.5">{badge}</div>}
         {n > 1 && (

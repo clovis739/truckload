@@ -16,4 +16,7 @@ assert.equal(changed, 'Product facts\nFOB: New warehouse, City, USA\nQuantity: 1
 assert.equal(updateProductFob(changed, 'New warehouse, City, USA', 'old address'), changed);
 assert.equal(purchasePrice({status: 'ACTIVE', priceCents: 6500}), 6500);
 assert.equal(purchasePrice({status: 'SOLD_OUT', priceCents: 6500}), null);
+assert.equal(purchasePrice({status:'QUOTE_ONLY',priceCents:0,available:0}),null);
+assert.equal(purchasePrice({status:'ACTIVE',priceCents:0,available:1}),null);
+assert.equal(purchasePrice({status:'ACTIVE',priceCents:6500,available:0}),null);
 console.log('Product sale pricing, input bounds, active checkout price and FOB consistency checks passed.');

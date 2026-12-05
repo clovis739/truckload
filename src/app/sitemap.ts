@@ -68,7 +68,7 @@ const getSitemapInventory = cachedPublic(async () => {
   // SOLD_OUT candidates: anything that could still be inside the window (lotIndexable() makes the final call).
   const lotWhere: Prisma.LotWhereInput = {
     OR: [
-      { status: "ACTIVE" },
+      { status: { in: ["ACTIVE", "QUOTE_ONLY"] } },
       { status: "SOLD_OUT", OR: [{ createdAt: { gte: soldCutoff } }, { orderItems: { some: { order: { createdAt: { gte: soldCutoff } } } } }] },
     ],
   };
@@ -119,7 +119,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Category pages list active lots: lastModified = newest active lot in the category.
   const catUpdated = new Map<string, Date>();
   for (const l of lots) {
-    if (l.status !== "ACTIVE") continue;
+    if (l.status !== "ACTIVE" && l.status !== "QUOTE_ONLY") continue;
     const prev = catUpdated.get(l.category.slug);
     if (!prev || prev < l.createdAt) catUpdated.set(l.category.slug, l.createdAt);
   }

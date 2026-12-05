@@ -3,7 +3,7 @@ import { ProductPhoto } from "./lot/ProductPhoto";
 import { lotCover } from "@/lib/lotImages";
 import { getI18n } from "@/i18n/server";
 import { CardAddToCart } from "./lot/CardAddToCart";
-import { CONDITIONS, LOT_SIZES, money, pctOfRetail } from "@/lib/format";
+import { CONDITIONS, LOT_SIZES, money, pctOfRetail, isQuoteOnly } from "@/lib/format";
 import { compareAtPrice } from "@/lib/sale";
 import { ArrowRight } from "lucide-react";
 
@@ -40,7 +40,8 @@ export async function LotCard({ lot, priority = false }: { lot: LotCardData; pri
   const was = compareAtPrice(lot);
   const discount = was ? Math.round((1 - lot.priceCents / was) * 100) : 0;
   const cover = lotCover(lot);
-  const soldOut = lot.status !== "ACTIVE";
+  const quoteOnly = isQuoteOnly(lot);
+  const soldOut = lot.status !== "ACTIVE" && !quoteOnly;
   const stock = lot.available ?? 1;
   const perUnit = lot.units > 0 ? Math.round(lot.priceCents / lot.units) : 0;
   const href = lh(`/lots/${lot.slug}`);
@@ -113,7 +114,7 @@ export async function LotCard({ lot, priority = false }: { lot: LotCardData; pri
 
         <div className="mt-auto flex items-end justify-between gap-2 border-t border-line pt-3">
           <div className="min-w-0">
-            <p className="text-[22px] font-bold leading-none tracking-[-0.02em] text-ink tabular-nums">{money(lot.priceCents)}</p>
+            <p className="text-[22px] font-bold leading-none tracking-[-0.02em] text-ink tabular-nums">{quoteOnly ? t("Contact for price") : money(lot.priceCents)}</p>
             {was > 0 ? (
               <p className="mt-1 text-xs text-muted"><span className="line-through decoration-muted/60">{money(was)}</span></p>
             ) : perUnit ? (
@@ -127,6 +128,8 @@ export async function LotCard({ lot, priority = false }: { lot: LotCardData; pri
 
         {soldOut ? (
           <span className="inline-flex h-10 w-full items-center justify-center rounded-full bg-sand text-sm font-semibold text-muted">{t("Sold out")}</span>
+        ) : quoteOnly ? (
+          <Link prefetch={false} href={href} className="btn-ghost h-10 w-full text-sm">{t("Request a quote")}</Link>
         ) : lot.id ? (
           <CardAddToCart lotId={lot.id} title={lot.title} />
         ) : null}

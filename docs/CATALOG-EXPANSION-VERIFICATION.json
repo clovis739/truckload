@@ -1,0 +1,29 @@
+{
+  "pages": 41,
+  "images": 177,
+  "checkoutTests": [
+    "select-walmart-appliances",
+    "l4s-lowes-gm-truckload",
+    "tll-amazon-7-foot-high-piece-truckload"
+  ],
+  "quoteTests": 1,
+  "retiredRedirect": 308,
+  "checkedAt": "2026-12-05T03:17:27.833Z",
+  "ordersCreated": 0,
+  "catalogProducts": 209,
+  "activeProducts": 196,
+  "quoteOnlyProducts": 13,
+  "newProducts": 38,
+  "uniqueLocalImages": 594,
+  "galleryEntries": 655,
+  "supplierFeedbackSummaries": 15,
+  "supplierTestimonialLinks": 1,
+  "existingPricesPreserved": true,
+  "idempotenceVerified": true,
+  "typecheckPassed": true,
+  "notes": [
+    "HTTP checks cover every added product plus the enriched electronics gallery, one existing REMEX page and one quote-only page.",
+    "Sequential verification passed after intermittent database connection-pool timeouts in the initial run.",
+    "No orders, payments or emails submitted; temporary guest cart cleaned up."
+  ]
+}

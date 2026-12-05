@@ -1,0 +1,16 @@
+{
+  "selected": 171,
+  "checkoutReady": 158,
+  "quoteOnly": 13,
+  "euroConverted": 31,
+  "exchangeRate": {
+    "date": "2026-12-04",
+    "base": "EUR",
+    "quote": "USD",
+    "rate": 1.0801,
+    "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+  },
+  "imagesVerified": true,
+  "appliedAt": "2026-12-04T23:08:56.487Z",
+  "backup": "tmp/storefront-rollout/backup-1796425733436"
+}

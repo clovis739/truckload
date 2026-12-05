@@ -1,0 +1,1596 @@
+{
+  "operation": "selected-truckloads-add-usd10000-only-under-usd6000-2026-12-05",
+  "appliedAt": "2026-12-05T02:43:44.616Z",
+  "amountCents": 1000000,
+  "belowPriceCents": 600000,
+  "selected": 171,
+  "pricedProducts": 158,
+  "increasedOnlyBelow6000": 11,
+  "restoredOriginalAtOrAbove6000": 147,
+  "quoteOnlyUnchanged": 13,
+  "alreadyApplied": false,
+  "backup": "tmp/price-correction-1796438620109",
+  "originalBackup": "tmp/price-increase-1796438299541",
+  "products": [
+    {
+      "id": "cmx9g2naa0001jeg0r9bjhh0y",
+      "externalSku": "L4S-TL-10",
+      "slug": "l4s-ecom-undeliverables-monster-truckload",
+      "basePriceCents": 1200000,
+      "previousPriceCents": 2200000,
+      "priceCents": 1200000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2o270003jeg01chnp9yq",
+      "externalSku": "L4S-TL-11",
+      "slug": "l4s-ecom-undeliverables-smalls-tall-truckload",
+      "basePriceCents": 2100000,
+      "previousPriceCents": 3100000,
+      "priceCents": 2100000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2oto0005jeg0z5trjwzr",
+      "externalSku": "L4S-TL-12",
+      "slug": "l4s-ecom-undeliverables-mediums-truckload",
+      "basePriceCents": 1700000,
+      "previousPriceCents": 2700000,
+      "priceCents": 1700000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2pld0007jeg0xmqre7b6",
+      "externalSku": "L4S-TL-13",
+      "slug": "l4s-ecom-undeliverables-apparel-truckload",
+      "basePriceCents": 1800000,
+      "previousPriceCents": 2800000,
+      "priceCents": 1800000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2qd70009jeg0b9h5mwqx",
+      "externalSku": "L4S-TL-14",
+      "slug": "l4s-ecom-undeliverables-usps-truckload",
+      "basePriceCents": 1900000,
+      "previousPriceCents": 2900000,
+      "priceCents": 1900000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2r50000bjeg0rcunqf78",
+      "externalSku": "L4S-TL-15",
+      "slug": "l4s-amazon-salvage-truckload",
+      "basePriceCents": 350000,
+      "previousPriceCents": 1350000,
+      "priceCents": 1350000,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g2rwo000djeg085s3clfv",
+      "externalSku": "L4S-TL-16",
+      "slug": "l4s-amazon-lpn-hpc-truckload",
+      "basePriceCents": 1499500,
+      "previousPriceCents": 2499500,
+      "priceCents": 1499500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2soe000fjeg0wtgbbcoy",
+      "externalSku": "L4S-TL-17",
+      "slug": "l4s-target-gm-xl-truckload",
+      "basePriceCents": 1290000,
+      "previousPriceCents": 2290000,
+      "priceCents": 1290000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2tfr000hjeg087nc6mam",
+      "externalSku": "L4S-TL-18",
+      "slug": "l4s-amazon-mediums-monster-truckload",
+      "basePriceCents": 1500000,
+      "previousPriceCents": 2500000,
+      "priceCents": 1500000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2u82000jjeg0zwms58qr",
+      "externalSku": "L4S-TL-20",
+      "slug": "l4s-donations-apparel-truckload",
+      "basePriceCents": 450000,
+      "previousPriceCents": 1450000,
+      "priceCents": 1450000,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g2uzz000ljeg055t9w9om",
+      "externalSku": "L4S-TL-21",
+      "slug": "l4s-amazon-lpn-apparel-truckload",
+      "basePriceCents": 1200000,
+      "previousPriceCents": 2200000,
+      "priceCents": 1200000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2vrw000njeg0k4akbh73",
+      "externalSku": "L4S-TL-23",
+      "slug": "l4s-target-apparel-undergarments-truckload",
+      "basePriceCents": 4440000,
+      "previousPriceCents": 5440000,
+      "priceCents": 4440000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2wp5000pjeg0xx5lpbvf",
+      "externalSku": "L4S-TL-24",
+      "slug": "l4s-target-shoes-truckload",
+      "basePriceCents": 1800000,
+      "previousPriceCents": 2800000,
+      "priceCents": 1800000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2xwk000rjeg0b63dcjeg",
+      "externalSku": "L4S-TL-25",
+      "slug": "l4s-small-appliances-baby-merchandise-truckload",
+      "basePriceCents": 1500000,
+      "previousPriceCents": 2500000,
+      "priceCents": 1500000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2yoc000tjeg011e82uk8",
+      "externalSku": "L4S-TL-27",
+      "slug": "l4s-off-price-gm-truckload",
+      "basePriceCents": 1490000,
+      "previousPriceCents": 2490000,
+      "priceCents": 1490000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g2zgk000vjeg08jemrgdn",
+      "externalSku": "L4S-TL-28",
+      "slug": "l4s-amazon-lpn-electronics-manifested-truckload",
+      "basePriceCents": 3599500,
+      "previousPriceCents": 4599500,
+      "priceCents": 3599500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3082000xjeg0dovjik03",
+      "externalSku": "L4S-TL-4",
+      "slug": "l4s-target-gm-hpc-truckload",
+      "basePriceCents": 1500000,
+      "previousPriceCents": 2500000,
+      "priceCents": 1500000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g30zh000zjeg09gsk1113",
+      "externalSku": "L4S-TL-5",
+      "slug": "l4s-target-apparel-truckload",
+      "basePriceCents": 1848000,
+      "previousPriceCents": 2848000,
+      "priceCents": 1848000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g31rp0011jeg0ut29bt4k",
+      "externalSku": "L4S-TL-6",
+      "slug": "l4s-target-gm-premium-truckload",
+      "basePriceCents": 1199500,
+      "previousPriceCents": 2199500,
+      "priceCents": 1199500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g32rt0013jeg0nwfqtrnq",
+      "externalSku": "L4S-TL-9",
+      "slug": "l4s-amazon-fc-hpc-truckload",
+      "basePriceCents": 1199500,
+      "previousPriceCents": 2199500,
+      "priceCents": 1199500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g33ji0015jeg0exrbefgp",
+      "externalSku": "REMEX-TL-10138979107128",
+      "slug": "remex-electric-bike-wholesale-lot-manifested-untested-inventory",
+      "basePriceCents": 1948200,
+      "previousPriceCents": 2948200,
+      "priceCents": 1948200,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g34bb0017jeg0gb12pr4b",
+      "externalSku": "REMEX-TL-10138981269816",
+      "slug": "remex-refurbished-a-c-units-lg-other-trusted-brands",
+      "basePriceCents": 850000,
+      "previousPriceCents": 1850000,
+      "priceCents": 850000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g352q0019jeg0apl3ofvv",
+      "externalSku": "REMEX-TL-10329667141944",
+      "slug": "remex-target-electronics-high-value-p4",
+      "basePriceCents": 2240727,
+      "previousPriceCents": 3240727,
+      "priceCents": 2240727,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g35ud001bjeg0r4jxdogo",
+      "externalSku": "REMEX-TL-10329667371320",
+      "slug": "remex-target-electronics-high-value-p2",
+      "basePriceCents": 5794500,
+      "previousPriceCents": 6794500,
+      "priceCents": 5794500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g36lt001djeg0dh6kub6m",
+      "externalSku": "REMEX-TL-10329667567928",
+      "slug": "remex-target-electronics-high-value-p6",
+      "basePriceCents": 896521,
+      "previousPriceCents": 1896521,
+      "priceCents": 896521,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g37d5001fjeg0g67j7lyg",
+      "externalSku": "REMEX-TL-10329668354360",
+      "slug": "remex-target-electronics-high-value-p12",
+      "basePriceCents": 2411100,
+      "previousPriceCents": 3411100,
+      "priceCents": 2411100,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g38pz001hjeg08wls4u3p",
+      "externalSku": "REMEX-TL-10329668583736",
+      "slug": "remex-amazon-home-goods-electronics-mixed",
+      "basePriceCents": 35000,
+      "previousPriceCents": 1035000,
+      "priceCents": 1035000,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g39ii001jjeg0ju4plgew",
+      "externalSku": "REMEX-TL-10329668845880",
+      "slug": "remex-mixed-amazon-half-pallet",
+      "basePriceCents": 900000,
+      "previousPriceCents": 1900000,
+      "priceCents": 900000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3aad001ljeg0yb5num2m",
+      "externalSku": "REMEX-TL-10762099851576",
+      "slug": "remex-amazon-premium-lpn",
+      "basePriceCents": 3120000,
+      "previousPriceCents": 4120000,
+      "priceCents": 3120000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3b2k001njeg0j10w950o",
+      "externalSku": "REMEX-TL-10762974396728",
+      "slug": "remex-target-mixed-electronics-truckloads-etl-29",
+      "basePriceCents": 6162500,
+      "previousPriceCents": 7162500,
+      "priceCents": 6162500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3bul001pjeg0e0v4oqgp",
+      "externalSku": "REMEX-TL-10799992275256",
+      "slug": "remex-itad-laptop-computer-tablet-ssd",
+      "basePriceCents": 1000000,
+      "previousPriceCents": 2000000,
+      "priceCents": 1000000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3clo001rjeg092rqqjuh",
+      "externalSku": "REMEX-TL-10820904649016",
+      "slug": "remex-amazon-medium-merchandise-truckload-4ft-heigh-unmanifested-dallas-tx",
+      "basePriceCents": 800000,
+      "previousPriceCents": 1800000,
+      "priceCents": 800000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3dd4001tjeg0rbvgwlem",
+      "externalSku": "REMEX-TL-10823956922680",
+      "slug": "remex-target-toys-truckload-dallas-tx",
+      "basePriceCents": 3958000,
+      "previousPriceCents": 4958000,
+      "priceCents": 3958000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3e6a001vjeg0qfxzkd5g",
+      "externalSku": "REMEX-TL-9972298580280",
+      "slug": "remex-hpc-loadout-14970",
+      "basePriceCents": 2214259,
+      "previousPriceCents": 3214259,
+      "priceCents": 2214259,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3fd2001xjeg0mi1bzcsx",
+      "externalSku": "SCANDI-TL-162",
+      "slug": "scandi-nike-elite-socks-truckload-liquidation-pallet",
+      "basePriceCents": 1782165,
+      "previousPriceCents": 2782165,
+      "priceCents": 1782165,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3g8m001zjeg05ephcn86",
+      "externalSku": "SCANDI-TL-165",
+      "slug": "scandi-home-essentials-truckload-liquidation-pallet",
+      "basePriceCents": 966690,
+      "previousPriceCents": 1966690,
+      "priceCents": 966690,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3h6v0021jeg0nhi1okhx",
+      "externalSku": "SCANDI-TL-171",
+      "slug": "scandi-amazon-shoes-truckload-liquidation-pallet",
+      "basePriceCents": 1717359,
+      "previousPriceCents": 2717359,
+      "priceCents": 1717359,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3i4x0023jeg0xyx3kvdj",
+      "externalSku": "SCANDI-TL-173",
+      "slug": "scandi-amazon-clothing-truckload-liquidation-pallet",
+      "basePriceCents": 2657046,
+      "previousPriceCents": 3657046,
+      "priceCents": 2657046,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3j980025jeg07d6x35vb",
+      "externalSku": "SCANDI-TL-174",
+      "slug": "scandi-amazon-mystery-box-truckload-liquidation-pallet",
+      "basePriceCents": 1684956,
+      "previousPriceCents": 2684956,
+      "priceCents": 1684956,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3k170027jeg0eqbupr03",
+      "externalSku": "SCANDI-TL-177",
+      "slug": "scandi-amazon-high-piece-truckload-liquidation-pallet",
+      "basePriceCents": 1252916,
+      "previousPriceCents": 2252916,
+      "priceCents": 1252916,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3l1n0029jeg0rx3d1jj8",
+      "externalSku": "SCANDI-TL-181",
+      "slug": "scandi-amazon-medium-general-merchandise-truckloads-liquidation-pallet",
+      "basePriceCents": 2700250,
+      "previousPriceCents": 3700250,
+      "priceCents": 2700250,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3lyf002bjeg0cejb4jg3",
+      "externalSku": "SCANDI-TL-182",
+      "slug": "scandi-target-premium-truckloads-liquidation-pallet",
+      "basePriceCents": 1728160,
+      "previousPriceCents": 2728160,
+      "priceCents": 1728160,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3mr7002djeg0bdzom5bd",
+      "externalSku": "SCANDI-TL-185",
+      "slug": "scandi-whatnot-truckloads-liquidation-pallet",
+      "basePriceCents": 1080100,
+      "previousPriceCents": 2080100,
+      "priceCents": 1080100,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3nky002fjeg0rt6k9yqb",
+      "externalSku": "SCANDI-TL-188",
+      "slug": "scandi-mystery-box-truckload-liquidation-pallet",
+      "basePriceCents": 1134105,
+      "previousPriceCents": 2134105,
+      "priceCents": 1134105,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3oig002hjeg0ghihgaer",
+      "externalSku": "SCANDI-TL-191",
+      "slug": "scandi-amazon-mediums-truckload-liquidation-pallet",
+      "basePriceCents": 594055,
+      "previousPriceCents": 1594055,
+      "priceCents": 1594055,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g3pca002jjeg0y68aqwk7",
+      "externalSku": "SCANDI-TL-193",
+      "slug": "scandi-6ft-amazon-hpc-truckload-liquidation-pallet",
+      "basePriceCents": 1620150,
+      "previousPriceCents": 2620150,
+      "priceCents": 1620150,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3q5h002ljeg0r2mcf04v",
+      "externalSku": "SCANDI-TL-194",
+      "slug": "scandi-buy-manifested-lowes-load-liquidation-pallet",
+      "basePriceCents": 594055,
+      "previousPriceCents": 1594055,
+      "priceCents": 1594055,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g3r08002njeg0ufgns0ob",
+      "externalSku": "SCANDI-TL-197",
+      "slug": "scandi-tv-truckload-liquidation-pallet",
+      "basePriceCents": 1026095,
+      "previousPriceCents": 2026095,
+      "priceCents": 1026095,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3rtv002pjeg07a09moq9",
+      "externalSku": "SCANDI-TL-198",
+      "slug": "scandi-harbor-freight-generators-truckload-liquidation-pallet",
+      "basePriceCents": 2052190,
+      "previousPriceCents": 3052190,
+      "priceCents": 2052190,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3smi002rjeg078bfy1gl",
+      "externalSku": "SCANDI-TL-205",
+      "slug": "scandi-target-toy-pallet-loads-liquidation-pallet",
+      "basePriceCents": 971010,
+      "previousPriceCents": 1971010,
+      "priceCents": 971010,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3tfx002tjeg0quntf7lh",
+      "externalSku": "SCANDI-TL-210",
+      "slug": "scandi-amazon-fc-clothing-liquidation-pallet",
+      "basePriceCents": 864080,
+      "previousPriceCents": 1864080,
+      "priceCents": 864080,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3u91002vjeg0082gw9df",
+      "externalSku": "SCANDI-TL-212",
+      "slug": "scandi-target-high-piece-count-liquidation-pallet",
+      "basePriceCents": 1026095,
+      "previousPriceCents": 2026095,
+      "priceCents": 1026095,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3v11002xjeg01mzjgua5",
+      "externalSku": "SCANDI-TL-214",
+      "slug": "scandi-mixed-frigidaire-appliance-truckloads-liquidation-pallet",
+      "basePriceCents": 972090,
+      "previousPriceCents": 1972090,
+      "priceCents": 972090,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3vu4002zjeg066i8pxit",
+      "externalSku": "SCANDI-TL-217",
+      "slug": "scandi-walmart-general-merchandise-truckload-liquidation-pallet",
+      "basePriceCents": 810075,
+      "previousPriceCents": 1810075,
+      "priceCents": 810075,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3wm00031jeg0cyau17zn",
+      "externalSku": "SCANDI-TL-218",
+      "slug": "scandi-premium-shoe-load-liquidation-pallet",
+      "basePriceCents": 1998185,
+      "previousPriceCents": 2998185,
+      "priceCents": 1998185,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3xj70033jeg0c6yex0qw",
+      "externalSku": "SCANDI-TL-220",
+      "slug": "scandi-amazon-lpn-clean-load-liquidation-pallet",
+      "basePriceCents": 1674155,
+      "previousPriceCents": 2674155,
+      "priceCents": 1674155,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3yav0035jeg0i1wj953d",
+      "externalSku": "SCANDI-TL-223",
+      "slug": "scandi-wholesale-liquidation-deal-amz-fc-hpc-manifested-load-liquidation-pallet",
+      "basePriceCents": 1458135,
+      "previousPriceCents": 2458135,
+      "priceCents": 1458135,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3z2k0037jeg0w3nra8px",
+      "externalSku": "SCANDI-TL-226",
+      "slug": "scandi-amazon-lpn-clean-load-liquidation-pallet-2",
+      "basePriceCents": 1674155,
+      "previousPriceCents": 2674155,
+      "priceCents": 1674155,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g3zu20039jeg0usr0oic5",
+      "externalSku": "SCANDI-TL-79",
+      "slug": "scandi-shark-ninja-appliance-truckload-liquidation-pallet",
+      "basePriceCents": 4104380,
+      "previousPriceCents": 5104380,
+      "priceCents": 4104380,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g40m9003bjeg0o4rtrhcy",
+      "externalSku": "SCANDI-TL-80",
+      "slug": "scandi-baby-merchandise-truckloads-liquidation-pallet",
+      "basePriceCents": 675063,
+      "previousPriceCents": 1675063,
+      "priceCents": 675063,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g41fn003djeg0bitd3615",
+      "externalSku": "SCANDI-TL-84",
+      "slug": "scandi-target-general-merchandise-truckloads-liquidation-pallet",
+      "basePriceCents": 1188110,
+      "previousPriceCents": 2188110,
+      "priceCents": 1188110,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4280003fjeg0ej540qop",
+      "externalSku": "SCANDI-TL-85",
+      "slug": "scandi-lowes-tools-general-merchandise-truckload-liquidation-pallet",
+      "basePriceCents": 702065,
+      "previousPriceCents": 1702065,
+      "priceCents": 702065,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g430r003hjeg04uzgty9c",
+      "externalSku": "SCANDI-TL-91",
+      "slug": "scandi-target-high-piece-count-truckload-liquidation-pallet",
+      "basePriceCents": 1377128,
+      "previousPriceCents": 2377128,
+      "priceCents": 1377128,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g43t2003jjeg0bqwd1rtt",
+      "externalSku": "SCANDI-TL-95",
+      "slug": "scandi-target-general-merchandise-truckloads-liquidation-pallet-2",
+      "basePriceCents": 702065,
+      "previousPriceCents": 1702065,
+      "priceCents": 702065,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g44mx003ljeg0wjtdzx9k",
+      "externalSku": "SCANDI-TL-97",
+      "slug": "scandi-tools-truckload-liquidation-pallet",
+      "basePriceCents": 8856820,
+      "previousPriceCents": 9856820,
+      "priceCents": 8856820,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g45el003njeg0ba79e40j",
+      "externalSku": "SELECT-TL-8781339656468",
+      "slug": "select-home-depot-turbo",
+      "basePriceCents": 1350000,
+      "previousPriceCents": 2350000,
+      "priceCents": 1350000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4675003pjeg08ypwzlj9",
+      "externalSku": "SELECT-TL-8781341229332",
+      "slug": "select-sams-club-general-merchandise-truckload",
+      "basePriceCents": 1750000,
+      "previousPriceCents": 2750000,
+      "priceCents": 1750000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g46zp003rjeg0jssg8xb8",
+      "externalSku": "SELECT-TL-8781344604436",
+      "slug": "select-lowes-tools",
+      "basePriceCents": 550000,
+      "previousPriceCents": 1550000,
+      "priceCents": 1550000,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g47rq003tjeg0udmxe7d9",
+      "externalSku": "SELECT-TL-8781999964436",
+      "slug": "select-mixed-retailer-gm",
+      "basePriceCents": 1250000,
+      "previousPriceCents": 2250000,
+      "priceCents": 1250000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g48je003vjeg0u470r5zu",
+      "externalSku": "SELECT-TL-8784947020052",
+      "slug": "select-banana-box",
+      "basePriceCents": 1250000,
+      "previousPriceCents": 2250000,
+      "priceCents": 1250000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g49g8003xjeg0finljafb",
+      "externalSku": "SELECT-TL-8785319723284",
+      "slug": "select-walmart-turbo",
+      "basePriceCents": 1650000,
+      "previousPriceCents": 2650000,
+      "priceCents": 1650000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4a7x003zjeg0fe3eq8fa",
+      "externalSku": "SELECT-TL-8785438507284",
+      "slug": "select-dollar-general",
+      "basePriceCents": 1250000,
+      "previousPriceCents": 2250000,
+      "priceCents": 1250000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4azu0041jeg0hqaw0kn4",
+      "externalSku": "SELECT-TL-8785936810260",
+      "slug": "select-walmart-electronics-truckload",
+      "basePriceCents": 1320000,
+      "previousPriceCents": 2320000,
+      "priceCents": 1320000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4brx0043jeg0q7qoi8q4",
+      "externalSku": "SELECT-TL-8785937432852",
+      "slug": "select-walmart-toys",
+      "basePriceCents": 950000,
+      "previousPriceCents": 1950000,
+      "priceCents": 950000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4cjy0045jeg0282pezl5",
+      "externalSku": "SELECT-TL-8785938383124",
+      "slug": "select-amazon-premium",
+      "basePriceCents": 1200000,
+      "previousPriceCents": 2200000,
+      "priceCents": 1200000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4dbr0047jeg0v7l8d6g2",
+      "externalSku": "SELECT-TL-8785938678036",
+      "slug": "select-costway-general-merchandise-truckload",
+      "basePriceCents": 1150000,
+      "previousPriceCents": 2150000,
+      "priceCents": 1150000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4e3f0049jeg0s0qhb6gw",
+      "externalSku": "SELECT-TL-8787088113940",
+      "slug": "select-amazon-new",
+      "basePriceCents": 1300000,
+      "previousPriceCents": 2300000,
+      "priceCents": 1300000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4eve004bjeg02ch0v359",
+      "externalSku": "SELECT-TL-8787089195284",
+      "slug": "select-amazon-returns",
+      "basePriceCents": 850000,
+      "previousPriceCents": 1850000,
+      "priceCents": 850000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4fna004djeg0vp3686bg",
+      "externalSku": "SELECT-TL-8793363218708",
+      "slug": "select-target-casepack",
+      "basePriceCents": 1350000,
+      "previousPriceCents": 2350000,
+      "priceCents": 1350000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4gf6004fjeg0tgem7fl9",
+      "externalSku": "SELECT-TL-8793363546388",
+      "slug": "select-amazon-mediums",
+      "basePriceCents": 950000,
+      "previousPriceCents": 1950000,
+      "priceCents": 950000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4h7c004hjeg02ytwwnfn",
+      "externalSku": "SELECT-TL-8793364136212",
+      "slug": "select-amazon-monsters",
+      "basePriceCents": 1450000,
+      "previousPriceCents": 2450000,
+      "priceCents": 1450000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4hzm004jjeg0g0i0qnas",
+      "externalSku": "SELECT-TL-8793364758804",
+      "slug": "select-walmart-sporting-goods",
+      "basePriceCents": 890000,
+      "previousPriceCents": 1890000,
+      "priceCents": 890000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4irx004ljeg0qvjegxe8",
+      "externalSku": "SELECT-TL-8793364955412",
+      "slug": "select-lowes-tier-2",
+      "basePriceCents": 720000,
+      "previousPriceCents": 1720000,
+      "priceCents": 720000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4jjo004njeg001zo0a4w",
+      "externalSku": "SELECT-TL-8793365250324",
+      "slug": "select-amazon-mediums-1",
+      "basePriceCents": 850000,
+      "previousPriceCents": 1850000,
+      "priceCents": 850000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4kbt004pjeg098gbbea6",
+      "externalSku": "SELECT-TL-8816782803220",
+      "slug": "select-mystery-box",
+      "basePriceCents": 1850000,
+      "previousPriceCents": 2850000,
+      "priceCents": 1850000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4la0004rjeg0iakqq7m1",
+      "externalSku": "SELECT-TL-8816786440468",
+      "slug": "select-hd-tier-1",
+      "basePriceCents": 850000,
+      "previousPriceCents": 1850000,
+      "priceCents": 850000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4m20004tjeg0oui5c3gp",
+      "externalSku": "SELECT-TL-8816788865300",
+      "slug": "select-home-depot-ope",
+      "basePriceCents": 1650000,
+      "previousPriceCents": 2650000,
+      "priceCents": 1650000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4mtx004vjeg0duqt9kii",
+      "externalSku": "SELECT-TL-8816792502548",
+      "slug": "select-hd-tier-2",
+      "basePriceCents": 1020000,
+      "previousPriceCents": 2020000,
+      "priceCents": 1020000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4nls004xjeg0a0q9rhe0",
+      "externalSku": "SELECT-TL-8816797352212",
+      "slug": "select-kohls-appliances",
+      "basePriceCents": 1350000,
+      "previousPriceCents": 2350000,
+      "priceCents": 1350000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4odc004zjeg0eemczxtj",
+      "externalSku": "SELECT-TL-8816799088916",
+      "slug": "select-home-depot-turbo-2",
+      "basePriceCents": 1150000,
+      "previousPriceCents": 2150000,
+      "priceCents": 1150000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4p590051jeg0o7qp12oy",
+      "externalSku": "SELECT-TL-8816800989460",
+      "slug": "select-kohls-premium-pallets",
+      "basePriceCents": 1390000,
+      "previousPriceCents": 2390000,
+      "priceCents": 1390000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4px10053jeg00x3hs7wr",
+      "externalSku": "SELECT-TL-8840062304532",
+      "slug": "select-target-raw-general-merchandise",
+      "basePriceCents": 1450000,
+      "previousPriceCents": 2450000,
+      "priceCents": 1450000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4qot0055jeg0kufmzxup",
+      "externalSku": "SELECT-TL-8840074920212",
+      "slug": "select-target-monsters",
+      "basePriceCents": 1550000,
+      "previousPriceCents": 2550000,
+      "priceCents": 1550000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4rgq0057jeg05w87g59n",
+      "externalSku": "SELECT-TL-8842112532756",
+      "slug": "select-costco-drinks",
+      "basePriceCents": 950000,
+      "previousPriceCents": 1950000,
+      "priceCents": 950000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4s890059jeg09oll4tev",
+      "externalSku": "SELECT-TL-8842185933076",
+      "slug": "select-costco-general-merchandise",
+      "basePriceCents": 2200000,
+      "previousPriceCents": 3200000,
+      "priceCents": 2200000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4t05005bjeg0vyk5sibl",
+      "externalSku": "SELECT-TL-8843112644884",
+      "slug": "select-target-general-merchandise-truckloads",
+      "basePriceCents": 1350000,
+      "previousPriceCents": 2350000,
+      "priceCents": 1350000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4trr005djeg0qp55hxro",
+      "externalSku": "SELECT-TL-8843116511508",
+      "slug": "select-best-buy-appliances",
+      "basePriceCents": 1800000,
+      "previousPriceCents": 2800000,
+      "priceCents": 1800000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4und005fjeg0aw0xwbpf",
+      "externalSku": "SELECT-TL-8843147477268",
+      "slug": "select-tv-truckload",
+      "basePriceCents": 550000,
+      "previousPriceCents": 1550000,
+      "priceCents": 1550000,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g4vo0005hjeg06frzawo8",
+      "externalSku": "SELECT-TL-8843165171988",
+      "slug": "select-target-high-piece-count",
+      "basePriceCents": 2400000,
+      "previousPriceCents": 3400000,
+      "priceCents": 2400000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4wnc005jjeg05p78qvvg",
+      "externalSku": "SELECT-TL-8843175723284",
+      "slug": "select-cvs-hba",
+      "basePriceCents": 1650000,
+      "previousPriceCents": 2650000,
+      "priceCents": 1650000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4xuf005ljeg0wgk73xsq",
+      "externalSku": "SELECT-TL-8843177754900",
+      "slug": "select-target-bin-store-truckload",
+      "basePriceCents": 2150000,
+      "previousPriceCents": 3150000,
+      "priceCents": 2150000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4yur005njeg0wq2g0mij",
+      "externalSku": "SELECT-TL-8843207868692",
+      "slug": "select-mcys-store-stock",
+      "basePriceCents": 1300000,
+      "previousPriceCents": 2300000,
+      "priceCents": 1300000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g4zuu005pjeg0u7fbbqjk",
+      "externalSku": "SELECT-TL-8843255480596",
+      "slug": "select-walmart-premium-gm",
+      "basePriceCents": 1150000,
+      "previousPriceCents": 2150000,
+      "priceCents": 1150000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g50uq005rjeg0k4m95yy9",
+      "externalSku": "SELECT-TL-8843381178644",
+      "slug": "select-costco-snacks",
+      "basePriceCents": 650000,
+      "previousPriceCents": 1650000,
+      "priceCents": 650000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g51ug005tjeg0b74nzmcz",
+      "externalSku": "SELECT-TL-8938711810324",
+      "slug": "select-6ft-amazon-hpc",
+      "basePriceCents": 2100000,
+      "previousPriceCents": 3100000,
+      "priceCents": 2100000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g52uc005vjeg0lps7vskc",
+      "externalSku": "SELECT-TL-8938731176212",
+      "slug": "select-target-premium-bins",
+      "basePriceCents": 1650000,
+      "previousPriceCents": 2650000,
+      "priceCents": 1650000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g53u8005xjeg08cyfvmxm",
+      "externalSku": "SELECT-TL-8942580334868",
+      "slug": "select-20mm-waterproof-flooring",
+      "basePriceCents": 3650000,
+      "previousPriceCents": 4650000,
+      "priceCents": 3650000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g54ue005zjeg01c2qpqun",
+      "externalSku": "SELECT-TL-8942581350676",
+      "slug": "select-8mm-click-lock-flooring",
+      "basePriceCents": 3490000,
+      "previousPriceCents": 4490000,
+      "priceCents": 3490000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g55ut0061jeg0lxwxzhw2",
+      "externalSku": "SELECT-TL-8942586757396",
+      "slug": "select-8mm-lvp",
+      "basePriceCents": 1650000,
+      "previousPriceCents": 2650000,
+      "priceCents": 1650000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g56os0063jeg0t2g1y2oe",
+      "externalSku": "SELECT-TL-8952054874388",
+      "slug": "select-diapers",
+      "basePriceCents": 2200000,
+      "previousPriceCents": 3200000,
+      "priceCents": 2200000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g57k80065jeg0f4amxe8b",
+      "externalSku": "SSW-TL-1106",
+      "slug": "ssw-online-returns",
+      "basePriceCents": 1098400,
+      "previousPriceCents": 2098400,
+      "priceCents": 1098400,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g58eq0067jeg0l0clck5e",
+      "externalSku": "SSW-TL-1113",
+      "slug": "ssw-amazon-cha1-lpn",
+      "basePriceCents": 1849500,
+      "previousPriceCents": 2849500,
+      "priceCents": 1849500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g597z0069jeg0vqkd5trn",
+      "externalSku": "SSW-TL-1131",
+      "slug": "ssw-amazon-fc",
+      "basePriceCents": 899500,
+      "previousPriceCents": 1899500,
+      "priceCents": 899500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5b1p006djeg0vb4ae1rm",
+      "externalSku": "SSW-TL-1137",
+      "slug": "ssw-target-fc-clothing",
+      "basePriceCents": 1335000,
+      "previousPriceCents": 2335000,
+      "priceCents": 1335000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5cpi006hjeg0cg0ibswt",
+      "externalSku": "SSW-TL-1163",
+      "slug": "ssw-amazon-sdf9-lpn",
+      "basePriceCents": 1330000,
+      "previousPriceCents": 2330000,
+      "priceCents": 1330000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5dkg006jjeg0la0p09fv",
+      "externalSku": "SSW-TL-1181",
+      "slug": "ssw-amazon-fc-ft-payne-alabama",
+      "basePriceCents": 995000,
+      "previousPriceCents": 1995000,
+      "priceCents": 995000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5fhg006njeg0d0uo1o41",
+      "externalSku": "SSW-TL-1215",
+      "slug": "ssw-rug-truckloads",
+      "basePriceCents": 750000,
+      "previousPriceCents": 1750000,
+      "priceCents": 750000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5i0s006tjeg0c3a8vrqj",
+      "externalSku": "SSW-TL-1226",
+      "slug": "ssw-grocery-truckloads",
+      "basePriceCents": 1399500,
+      "previousPriceCents": 2399500,
+      "priceCents": 1399500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5jj7006xjeg0bjvs6obz",
+      "externalSku": "SSW-TL-1249",
+      "slug": "ssw-target-general-merchandise",
+      "basePriceCents": 1228500,
+      "previousPriceCents": 2228500,
+      "priceCents": 1228500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5l0z0071jeg0d130alpy",
+      "externalSku": "SSW-TL-1271",
+      "slug": "ssw-raw-lex1-lpn-raw-fc",
+      "basePriceCents": 1530000,
+      "previousPriceCents": 2530000,
+      "priceCents": 1530000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5moj0075jeg00viccxxn",
+      "externalSku": "SSW-TL-1625",
+      "slug": "ssw-amazon-fc-2",
+      "basePriceCents": 1260000,
+      "previousPriceCents": 2260000,
+      "priceCents": 1260000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5ng70077jeg020xn2jg9",
+      "externalSku": "SSW-TL-1812",
+      "slug": "ssw-cvs-and-amazon-hba",
+      "basePriceCents": 128,
+      "previousPriceCents": 1000128,
+      "priceCents": 1000128,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g5o710079jeg0z2rgdtoc",
+      "externalSku": "SSW-TL-1860",
+      "slug": "ssw-ashley-furniture",
+      "basePriceCents": 599500,
+      "previousPriceCents": 1599500,
+      "priceCents": 1599500,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g5oxu007bjeg0xtnpweji",
+      "externalSku": "SSW-TL-1862",
+      "slug": "ssw-baby-truck-load",
+      "basePriceCents": 949500,
+      "previousPriceCents": 1949500,
+      "priceCents": 949500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5ppc007djeg0e9sslhzl",
+      "externalSku": "SSW-TL-1867",
+      "slug": "ssw-amazon-coffinbox",
+      "basePriceCents": 2600000,
+      "previousPriceCents": 3600000,
+      "priceCents": 2600000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5qgo007fjeg0kp74owtp",
+      "externalSku": "SSW-TL-2077",
+      "slug": "ssw-walmart-high-piece-count",
+      "basePriceCents": 1389600,
+      "previousPriceCents": 2389600,
+      "priceCents": 1389600,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5ryw007jjeg02vrmutsb",
+      "externalSku": "SSW-TL-356",
+      "slug": "ssw-grocery-mixed-truckloads",
+      "basePriceCents": 2063400,
+      "previousPriceCents": 3063400,
+      "priceCents": 2063400,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5sq7007ljeg0na8n6e8g",
+      "externalSku": "SSW-TL-360",
+      "slug": "ssw-home-depot-turbo",
+      "basePriceCents": 950000,
+      "previousPriceCents": 1950000,
+      "priceCents": 950000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5tip007njeg01j7jvw21",
+      "externalSku": "SSW-TL-392",
+      "slug": "ssw-target-raw-gm",
+      "basePriceCents": 1168500,
+      "previousPriceCents": 2168500,
+      "priceCents": 1168500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5v2y007rjeg0ee99u93e",
+      "externalSku": "SSW-TL-518",
+      "slug": "ssw-target-casepack",
+      "basePriceCents": 900000,
+      "previousPriceCents": 1900000,
+      "priceCents": 900000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5vuh007tjeg0vt96h4ha",
+      "externalSku": "SSW-TL-552",
+      "slug": "ssw-amazon-high-piece-count",
+      "basePriceCents": 1068000,
+      "previousPriceCents": 2068000,
+      "priceCents": 1068000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5wm0007vjeg0tb1jo12y",
+      "externalSku": "SSW-TL-580",
+      "slug": "ssw-cvs-hba",
+      "basePriceCents": 1389900,
+      "previousPriceCents": 2389900,
+      "priceCents": 1389900,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5ybh007zjeg00glisw9c",
+      "externalSku": "SSW-TL-650",
+      "slug": "ssw-target-raw-gm-2",
+      "basePriceCents": 1199500,
+      "previousPriceCents": 2199500,
+      "priceCents": 1199500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5z390081jeg0t9xmlgpr",
+      "externalSku": "SSW-TL-660",
+      "slug": "ssw-amazon-lpn-3",
+      "basePriceCents": 1950000,
+      "previousPriceCents": 2950000,
+      "priceCents": 1950000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g5zuz0083jeg0n4uc4wwb",
+      "externalSku": "SSW-TL-665",
+      "slug": "ssw-mail-truck-loads",
+      "basePriceCents": 1420000,
+      "previousPriceCents": 2420000,
+      "priceCents": 1420000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g60mq0085jeg0ic1nml58",
+      "externalSku": "SSW-TL-668",
+      "slug": "ssw-amazon-mystery-boxes",
+      "basePriceCents": 1499500,
+      "previousPriceCents": 2499500,
+      "priceCents": 1499500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g61eb0087jeg03feg8a7q",
+      "externalSku": "SSW-TL-702",
+      "slug": "ssw-walmart-gm",
+      "basePriceCents": 1020000,
+      "previousPriceCents": 2020000,
+      "priceCents": 1020000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g625t0089jeg0usuwf1tl",
+      "externalSku": "SSW-TL-743",
+      "slug": "ssw-target-hpc",
+      "basePriceCents": 1267992,
+      "previousPriceCents": 2267992,
+      "priceCents": 1267992,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g635y008bjeg0h44nftn1",
+      "externalSku": "SSW-TL-813",
+      "slug": "ssw-trget-mix-undergarments",
+      "basePriceCents": 5479200,
+      "previousPriceCents": 6479200,
+      "priceCents": 5479200,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g64qc008fjeg007udszto",
+      "externalSku": "SSW-TL-821",
+      "slug": "ssw-trget-case-pack-apparel",
+      "basePriceCents": 798500,
+      "previousPriceCents": 1798500,
+      "priceCents": 798500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6693008jjeg07jli563g",
+      "externalSku": "SSW-TL-838",
+      "slug": "ssw-amazon-casepack",
+      "basePriceCents": 1050000,
+      "previousPriceCents": 2050000,
+      "priceCents": 1050000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g670e008ljeg0rbvejbec",
+      "externalSku": "SSW-TL-871",
+      "slug": "ssw-amazon-monster-mediums",
+      "basePriceCents": 969500,
+      "previousPriceCents": 1969500,
+      "priceCents": 969500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g67t8008njeg0riyky716",
+      "externalSku": "SSW-TL-875",
+      "slug": "ssw-amazon-lpn",
+      "basePriceCents": 1232500,
+      "previousPriceCents": 2232500,
+      "priceCents": 1232500,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g68kr008pjeg0qpcg275l",
+      "externalSku": "SSW-TL-881",
+      "slug": "ssw-amazon-food-loads",
+      "basePriceCents": 725000,
+      "previousPriceCents": 1725000,
+      "priceCents": 725000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g69cj008rjeg0615cv605",
+      "externalSku": "SSW-TL-888",
+      "slug": "ssw-online-returns-truckload",
+      "basePriceCents": 685000,
+      "previousPriceCents": 1685000,
+      "priceCents": 685000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6a92008tjeg0vhcecyh4",
+      "externalSku": "SSW-TL-891",
+      "slug": "ssw-frito-truckload",
+      "basePriceCents": 575000,
+      "previousPriceCents": 1575000,
+      "priceCents": 1575000,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g6b0o008vjeg0klv3qwge",
+      "externalSku": "TLL-TL-AMZBK2",
+      "slug": "tll-amazon-bulk-returns-truckload",
+      "basePriceCents": 490000,
+      "previousPriceCents": 1490000,
+      "priceCents": 1490000,
+      "compareAtPriceCents": 0,
+      "qualifies": true
+    },
+    {
+      "id": "cmx9g6bs7008xjeg03tww2ms6",
+      "externalSku": "TLL-TL-AMZHPC",
+      "slug": "tll-amazon-high-piece-bin-store-truckload",
+      "basePriceCents": 1690000,
+      "previousPriceCents": 2690000,
+      "priceCents": 1690000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6cjh008zjeg0ejt4sc5l",
+      "externalSku": "TLL-TL-AMZMED2",
+      "slug": "tll-amazon-medium-truckload",
+      "basePriceCents": 1490000,
+      "previousPriceCents": 2490000,
+      "priceCents": 1490000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6db30091jeg0i2yre3nv",
+      "externalSku": "TLL-TL-BGTIN2",
+      "slug": "tll-baby-truckload",
+      "basePriceCents": 1390000,
+      "previousPriceCents": 2390000,
+      "priceCents": 1390000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6e2s0093jeg04p485xyo",
+      "externalSku": "TLL-TL-CVSTK1",
+      "slug": "tll-cvs-hba-truckload",
+      "basePriceCents": 1790000,
+      "previousPriceCents": 2790000,
+      "priceCents": 1790000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6eu80095jeg0e3xpcuzf",
+      "externalSku": "TLL-TL-ELCTK1",
+      "slug": "tll-electronics-truckload-liquidation",
+      "basePriceCents": 1590000,
+      "previousPriceCents": 2590000,
+      "priceCents": 1590000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6flg0097jeg0mvjr6l41",
+      "externalSku": "TLL-TL-HDTURB3",
+      "slug": "tll-home-depot-turbo-truckload",
+      "basePriceCents": 1490000,
+      "previousPriceCents": 2490000,
+      "priceCents": 1490000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6gd50099jeg02duol20e",
+      "externalSku": "TLL-TL-LOWTK1",
+      "slug": "tll-lowes-truckload",
+      "basePriceCents": 990000,
+      "previousPriceCents": 1990000,
+      "priceCents": 990000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6h48009bjeg02we7lxgq",
+      "externalSku": "TLL-TL-TGTCP1",
+      "slug": "tll-target-case-pack-truckload",
+      "basePriceCents": 1490000,
+      "previousPriceCents": 2490000,
+      "priceCents": 1490000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6hwp009djeg0558bhe9d",
+      "externalSku": "TLL-TL-TGTHPC",
+      "slug": "tll-target-bin-store-truckload",
+      "basePriceCents": 1590000,
+      "previousPriceCents": 2590000,
+      "priceCents": 1590000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6ip4009fjeg09cx9pr5p",
+      "externalSku": "TLL-TL-TGTMCL9",
+      "slug": "tll-target-clothing-truckload",
+      "basePriceCents": 3290000,
+      "previousPriceCents": 4290000,
+      "priceCents": 3290000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    },
+    {
+      "id": "cmx9g6jho009hjeg058yint1d",
+      "externalSku": "TLL-TL-TGTPMED1",
+      "slug": "tll-target-medium-truckload",
+      "basePriceCents": 1690000,
+      "previousPriceCents": 2690000,
+      "priceCents": 1690000,
+      "compareAtPriceCents": 0,
+      "qualifies": false
+    }
+  ]
+}

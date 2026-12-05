@@ -88,7 +88,7 @@ export async function LotBrowser({
   const showSold = get("sold") === "1";
 
   const where: Prisma.LotWhereInput = {
-    status: showSold ? { in: ["ACTIVE", "SOLD_OUT"] } : "ACTIVE",
+    status: { in: showSold ? ["ACTIVE", "QUOTE_ONLY", "SOLD_OUT"] : ["ACTIVE", "QUOTE_ONLY"] },
     ...(category ? { category: { slug: category } } : {}),
     ...(condition ? { condition } : {}),
     ...(sub ? { subcategory: { slug: sub } } : {}),

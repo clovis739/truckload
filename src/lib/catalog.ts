@@ -31,8 +31,8 @@ async function loadCatalog() {
         subcategories: { orderBy: SUBCATEGORY_ORDER, select: { id: true, name: true, slug: true } },
       },
     }),
-    db.lot.groupBy({ by: ["categoryId"], where: { status: "ACTIVE" }, _count: { _all: true } }),
-    db.lot.groupBy({ by: ["subcategoryId"], where: { status: "ACTIVE", NOT: { subcategoryId: null } }, _count: { _all: true } }),
+    db.lot.groupBy({ by: ["categoryId"], where: { status: { in: ["ACTIVE", "QUOTE_ONLY"] } }, _count: { _all: true } }),
+    db.lot.groupBy({ by: ["subcategoryId"], where: { status: { in: ["ACTIVE", "QUOTE_ONLY"] }, NOT: { subcategoryId: null } }, _count: { _all: true } }),
   ]);
   const n = new Map(counts.map((c) => [c.categoryId, c._count._all]));
   const sn = new Map(subCounts.map((c) => [c.subcategoryId, c._count._all]));
@@ -64,7 +64,7 @@ const cachedBrandCounts = cachedPublic(async (where: { categoryId?: string; subc
     by: ["brand"],
     where: {
       NOT: { brand: "" },
-      ...(where.activeOnly === false ? {} : { status: "ACTIVE" }),
+      ...(where.activeOnly === false ? {} : { status: { in: ["ACTIVE", "QUOTE_ONLY"] } }),
       ...(where.categoryId ? { categoryId: where.categoryId } : {}),
       ...(where.subcategoryId ? { subcategoryId: where.subcategoryId } : {}),
     },

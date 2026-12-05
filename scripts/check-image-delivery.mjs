@@ -22,9 +22,11 @@ const [local, cdn] = Object.entries(mapping)[0];
 const lot = { slug: "cdn-test", title: "Test product", images: local };
 delete process.env.NEXT_PUBLIC_IMAGE_DELIVERY;
 assert.equal(lotImages(lot)[0].src, local, "Product images use our own domain by default");
-for (const photo of Object.values(PHOTOS)) assert.equal(photoSrc(photo), photo.src, "Stock images use bundled files by default");
+const optOf = (src, w) => src.replace(/^\/images\/(.+)\.(?:jpe?g|png|webp)$/i, `/images/_opt/${w}/$1.webp`);
+for (const photo of Object.values(PHOTOS)) assert.equal(photoSrc(photo), optOf(photo.src, 960), "Stock images use our WebP copies by default");
 const localHtml = renderToStaticMarkup(React.createElement(ProductPhoto, { src: local, width: 320, height: 200, alt: "Local product" }));
-assert.ok(localHtml.includes(`src="${local}"`));
+assert.ok(localHtml.includes(`src="${optOf(local, 480)}"`), "Local images use the smallest WebP copy that fits");
+assert.ok(localHtml.includes(`${optOf(local, 480)} 480w`) && localHtml.includes(`${optOf(local, 960)} 960w`), "Local images offer a WebP srcset");
 assert.ok(!localHtml.includes("res.cloudinary.com"), "Local delivery does not request the CDN");
 process.env.NEXT_PUBLIC_IMAGE_DELIVERY = "cdn";
 assert.equal(lotImages(lot)[0].src, cdn);
@@ -36,7 +38,10 @@ assert.equal(displayImage(sized, 160), displayImage(cdn, 160), "Thumbnails must 
 assert.equal(displayImage(displayImage(cdn, 640), 640), displayImage(cdn, 640));
 assert.ok(displayImage(cdn, 10000).includes("w_2000"));
 assert.ok(!displayImage(cdn, Infinity).includes("w_Infinity"));
-for (const url of ["/images/new.webp", "blob:test", "https://example.com/image.jpg"]) {
+assert.equal(displayImage("/images/new.webp", 320), "/images/_opt/480/new.webp");
+assert.equal(displayImage("/images/_opt/960/new.webp", 200), "/images/_opt/240/new.webp", "A copy can be re-sized to another copy");
+assert.ok(imageSrcSet("/images/_opt/960/new.webp", 960).includes("/images/_opt/480/new.webp 480w"), "Copies still get a srcset");
+for (const url of ["blob:test", "https://example.com/image.jpg"]) {
   assert.equal(displayImage(url, 320), url);
   assert.equal(imageSrcSet(url), undefined);
 }

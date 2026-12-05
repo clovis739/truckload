@@ -18,6 +18,7 @@
     "email:check": "node --env-file=.env --import tsx scripts/test-email.ts",
     "email:provider": "node --env-file=.env --import tsx scripts/test-email.ts --provider",
     "email:test": "node --env-file=.env --import tsx scripts/test-email.ts --send",
+    "prebuild": "node scripts/optimize-images.mjs",
     "build": "next build",
     "start": "next start",
     "db:push": "prisma db push",
@@ -53,6 +54,10 @@
     "emails:logos:check": "node --import tsx scripts/check-payment-emails.mjs",
     "email:preview": "node --import tsx scripts/preview-emails.ts",
     "images:cdn:prepare": "node scripts/prepare-image-cdn.mjs",
+    "images:optimize": "node scripts/optimize-images.mjs",
+    "truckloads:fetch": "node scripts/fetch-all-truckloads.mjs",
+    "truckloads:preview": "node --env-file=.env --import tsx scripts/import-all-truckloads.ts",
+    "truckloads:import": "node --env-file=.env --import tsx scripts/import-all-truckloads.ts --apply",
     "images:check": "node --import tsx scripts/check-image-delivery.mjs"
   },
   "dependencies": {
@@ -76,6 +81,7 @@
     "@types/node": "^22.10.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "cheerio": "^1.2.0",
     "postcss": "^8.5.0",
     "prisma": "^6.16.0",
     "sharp": "^0.35.4",

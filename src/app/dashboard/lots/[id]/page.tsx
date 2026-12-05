@@ -29,7 +29,7 @@ export default async function EditLotPage({ params, searchParams }: { params: Pr
   if (!lot) notFound();
   const sold = await db.orderItem.aggregate({ where: { lotId: lot.id, order: { status: { not: "CANCELLED" } } }, _sum: { quantity: true } });
   const manifest = lot.manifest.map((m) => `${m.name.replace(/,/g, " ")}, ${m.qty}, ${(m.unitMsrpCents / 100).toFixed(2)}, ${m.sku}`).join("\n");
-  const canToggle = lot.status === "ACTIVE" || lot.status === "DRAFT";
+  const canToggle = ["ACTIVE", "DRAFT", "QUOTE_ONLY"].includes(lot.status);
 
   return (
     <>
@@ -53,8 +53,8 @@ export default async function EditLotPage({ params, searchParams }: { params: Pr
             {canToggle && (
               <form action={setLotStatus}>
                 <input type="hidden" name="id" value={lot.id} />
-                <input type="hidden" name="status" value={lot.status === "ACTIVE" ? "DRAFT" : "ACTIVE"} />
-                <SubmitButton className="btn-ghost" pendingText="…">{lot.status === "ACTIVE" ? "Move to draft" : "Publish"}</SubmitButton>
+                <input type="hidden" name="status" value={lot.status === "DRAFT" ? (lot.priceCents > 0 ? "ACTIVE" : "QUOTE_ONLY") : "DRAFT"} />
+                <SubmitButton className="btn-ghost" pendingText="…">{lot.status === "DRAFT" ? "Publish" : "Move to draft"}</SubmitButton>
               </form>
             )}
             <form action={deleteLot}>

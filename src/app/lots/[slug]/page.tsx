@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import LOT_REDIRECTS from "@/content/lot-redirects.json";
+import RETIRED_PATHS from "@/content/retired-product-paths.json";
 
 /** Old lot addresses (renamed, or duplicates merged into another lot) → current slug. Permanent (308) redirects. */
-const movedTo = (slug: string): string | undefined => (LOT_REDIRECTS as Record<string, string>)[slug];
+const movedTo = (slug: string): string | undefined => {
+  const retired = RETIRED_PATHS as Record<string,string>;
+  const next = (LOT_REDIRECTS as Record<string,string>)[slug];
+  return retired[slug] || (next ? retired[next] || `/lots/${next}` : undefined);
+};
 import { db } from "@/lib/db";
 import { cachedPublic } from "@/lib/public-cache";
 
@@ -22,6 +27,7 @@ import { FavoriteButton } from "@/components/FavoriteButton";
 import { Stars } from "@/components/Stars";
 import { ConditionBadge } from "@/components/ConditionBadge";
 import { LotGallery } from "@/components/lot/LotGallery";
+import { SampleCustomerReviews } from "@/components/content/SampleCustomerReviews";
 import { lotImages } from "@/lib/lotImages";
 import { ShippingEstimator } from "@/components/lot/ShippingEstimator";
 import { ManifestTable } from "@/components/lot/ManifestTable";
@@ -39,6 +45,7 @@ import {
   money,
   pctOfRetail,
   purchasePrice,
+  isQuoteOnly,
   timeAgo,
 } from "@/lib/format";
 import { compareAtPrice } from "@/lib/sale";
@@ -50,7 +57,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const { slug } = await params;
   const { t, locale, lh } = await getI18n();
   const moved = movedTo(slug);
-  if (moved) permanentRedirect(lh(`/lots/${moved}`));
+  if (moved) permanentRedirect(lh(moved));
   const lot = await getPublicLot(slug);
   if (!lot || lot.status === "DRAFT") return { title: t("Lot not found"), robots: { index: false } };
   const cond = t(CONDITIONS[lot.condition]?.label ?? lot.condition);
@@ -58,7 +65,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     const room = Math.max(24, 60 - suffix.length);
     return lot.title.length <= room ? lot.title : `${lot.title.slice(0, room - 1).replace(/\s+\S*$/, "")}…`;
   };
-  let suffix = ` — ${cond} · ${money(lot.priceCents)}`;
+  let suffix = ` — ${cond} · ${isQuoteOnly(lot) ? t("Contact for price") : money(lot.priceCents)}`;
   let short = fit(suffix);
   // Lots whose search title would read the same as another lot's (same title, or the same start once shortened)
   // get their lot number added, so each result in Google is distinct.
@@ -67,7 +74,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     suffix += ` · #${lotNumber(lot)}`;
     short = fit(suffix);
   }
-  const priceBit = lot.status === "ACTIVE" ? t("{price}, in stock.", { price: money(lot.priceCents) }) : t("Sold out.");
+  const priceBit = isQuoteOnly(lot) ? t("Contact for price") : lot.status === "ACTIVE" ? t("{price}, in stock.", { price: money(lot.priceCents) }) : t("Sold out.");
   // Lead with this lot's own manifest: the two lines with the highest extended retail (qty × unit MSRP).
   const top = [...lot.manifest]
     .sort((a, b) => b.qty * b.unitMsrpCents - a.qty * a.unitMsrpCents)
@@ -112,7 +119,7 @@ const SECTIONS = [
 export default async function LotPage({ params }: { params: Params }) {
   const { slug } = await params;
   const moved = movedTo(slug);
-  if (moved) permanentRedirect((await getI18n()).lh(`/lots/${moved}`));
+  if (moved) permanentRedirect((await getI18n()).lh(moved));
   const lot = await getPublicLot(slug);
   if (!lot || lot.status === "DRAFT") notFound();
   const { t, lh } = await getI18n();
@@ -126,8 +133,13 @@ export default async function LotPage({ params }: { params: Params }) {
   ]);
 
   const buyPrice = purchasePrice(lot);
+  const quoteOnly = isQuoteOnly(lot);
+  const phone = (business.whatsapp ?? "").replace(/\D/g, "");
+  const quoteHref = /^\d{7,15}$/.test(phone)
+    ? `https://wa.me/${phone}?text=${encodeURIComponent(`${t("Request a quote")}: ${lot.title}\n${siteUrl}/lots/${lot.slug}`)}`
+    : lh(`/contact?lot=${lot.id.slice(-6).toUpperCase()}`);
   const pct = pctOfRetail(lot.priceCents, lot.msrpCents);
-  const perUnit = lot.units > 0 ? Math.round(lot.priceCents / lot.units) : null;
+  const perUnit = lot.units > 0 && lot.priceCents > 0 ? Math.round(lot.priceCents / lot.units) : null;
   const lotNo = lot.id.slice(-6).toUpperCase();
   const top = lot.manifest.slice(0, 3);
   const topShare = lot.msrpCents ? Math.round((top.reduce((a, m) => a + m.qty * m.unitMsrpCents, 0) / lot.msrpCents) * 100) : 0;
@@ -147,7 +159,7 @@ export default async function LotPage({ params }: { params: Params }) {
     [t("Category"), lot.subcategory ? `${t(lot.category.name)} / ${t(lot.subcategory.name)}` : t(lot.category.name)],
     ...(perUnit !== null ? [[t("Price / unit"), money(perUnit, { cents: true })] as [string, string]] : []),
     ...(lot.sourceDelivery ? [[t("Delivery"), lot.sourceDelivery] as [string, string]] : []),
-    [t("In stock"), lot.status === "ACTIVE" ? String(lot.available) : t("Sold out")],
+    [t("In stock"), quoteOnly ? t("Request a quote") : lot.status === "ACTIVE" ? String(lot.available) : t("Sold out")],
   ];
 
   const crumbs = [
@@ -223,18 +235,19 @@ export default async function LotPage({ params }: { params: Params }) {
           <div className="card space-y-4 p-5">
             <div>
               <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-muted">{t("Price")}</p>
-              <p className="mt-1 text-3xl font-bold tracking-[-0.02em] text-ink tabular-nums sm:text-4xl">{money(lot.priceCents)}</p>
+              <p className="mt-1 text-3xl font-bold tracking-[-0.02em] text-ink tabular-nums sm:text-4xl">{quoteOnly ? t("Contact for price") : money(lot.priceCents)}</p>
               {compareAtPrice(lot) > 0 && <p className="mt-1 text-sm text-muted">{t("Original price")} <span className="line-through">{money(compareAtPrice(lot))}</span></p>}
               <p className="break-words text-sm text-muted">
                 {perUnit !== null ? <>{money(perUnit, { cents: true })} {t("per unit")} ·{" "}</> : null}
-                {buyPrice !== null ? <span className="font-semibold text-moss">{lot.available > 1 ? t("{n} in stock", { n: lot.available }) : t("In stock")}</span> : t("Sold out")}
+                {quoteOnly ? t("Confirm the truckload price and availability with our team.") : buyPrice !== null ? <span className="font-semibold text-moss">{lot.available > 1 ? t("{n} in stock", { n: lot.available }) : t("In stock")}</span> : t("Sold out")}
               </p>
             </div>
 
             {buyPrice !== null ? (
               <LotPurchaseActions lot={{ id: lot.id, slug: lot.slug, title: lot.title, available: lot.available, unitCents: buyPrice }} gaItem={gaItem} whatsapp={business.whatsapp} siteUrl={siteUrl} />
             ) : null}
-            {buyPrice === null ? (
+            {quoteOnly ? <a href={quoteHref} className="btn-primary w-full"><MessageCircle aria-hidden className="h-4 w-4" />{t("Request a quote")}</a> : null}
+            {buyPrice === null && !quoteOnly ? (
               <div className="space-y-2">
                 <p className="rounded-lg bg-sand p-3 text-center text-sm font-semibold">{t("This lot has sold out.")}</p>
                 <Link href={lh(`/c/${lot.category.slug}`)} className="btn-ghost w-full py-2.5 text-sm">{t("Shop similar {name}", { name: t(lot.category.name) })}</Link>
@@ -391,6 +404,7 @@ export default async function LotPage({ params }: { params: Params }) {
 
       </div>
 
+      <SampleCustomerReviews className="py-10" />
       {related.length > 0 && (
         <section className="mt-14">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">

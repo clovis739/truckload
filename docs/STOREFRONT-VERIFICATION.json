@@ -1,0 +1,26 @@
+{
+  "pages": 171,
+  "images": 449,
+  "checkoutTests": [
+    "select-20mm-waterproof-flooring",
+    "scandi-6ft-amazon-hpc-truckload-liquidation-pallet",
+    "ssw-target-casepack"
+  ],
+  "quoteTests": 13,
+  "retiredRedirect": 308,
+  "checkedAt": "2026-12-04T23:24:16.462Z",
+  "ordersCreated": 0,
+  "homepage": {
+    "status": 200,
+    "firstPageCards": 8,
+    "lastPage": 22,
+    "lastPageCards": 3
+  },
+  "pricing": {
+    "euroConverted": 31,
+    "eurUsdRate": 1.0801,
+    "rateDate": "2026-12-04",
+    "checkoutReady": 158,
+    "quoteOnly": 13
+  }
+}

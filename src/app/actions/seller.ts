@@ -138,7 +138,7 @@ export async function setLotStatus(formData: FormData) {
   const { seller, user } = await storeFor("/dashboard", "lots");
   const id = String(formData.get("id"));
   const status = String(formData.get("status"));
-  if (!["ACTIVE", "DRAFT"].includes(status)) return;
+  if (!["ACTIVE", "DRAFT", "QUOTE_ONLY"].includes(status)) return;
   await db.lot.updateMany({ where: { id, ...inventoryScope(user.role, seller.id) }, data: { status } });
   await logAudit(user, "lot.status", id, status);
   revalidatePath("/dashboard");
@@ -208,7 +208,7 @@ export async function updateLot(_: FormState, formData: FormData): Promise<FormS
         weightLbs: d.weightLbs,
         available: d.available,
         // Quantity drives stock status: 0 sells a live lot out, restocking a sold-out lot puts it back on sale.
-        status: lot.status === "SOLD_OUT" && d.available > 0 ? "ACTIVE" : lot.status === "ACTIVE" && d.available === 0 ? "SOLD_OUT" : lot.status,
+        status: (lot.status === "SOLD_OUT" || lot.status === "QUOTE_ONLY") && d.available > 0 && d.price > 0 ? "ACTIVE" : lot.status === "ACTIVE" && d.available === 0 ? "SOLD_OUT" : lot.status,
         categoryId: d.categoryId,
         subcategoryId: d.subcategoryId || null,
         msrpCents: manifest.length || d.manifest ? manifest.reduce((a, m) => a + m.qty * m.unitMsrpCents, 0) : lot.msrpCents,
@@ -438,7 +438,7 @@ export async function quickEditLot(_: AdminFormState, formData: FormData): Promi
     const available = num(d.available);
     if (!Number.isFinite(price) || price <= 0) return { error: "Enter a price above 0" };
     if (!Number.isInteger(available) || available < 0 || available > 100) return { error: "Quantity must be 0–100" };
-    const status = available === 0 && lot.status === "ACTIVE" ? "SOLD_OUT" : available > 0 && lot.status === "SOLD_OUT" ? "ACTIVE" : lot.status;
+    const status = available === 0 && lot.status === "ACTIVE" ? "SOLD_OUT" : available > 0 && (lot.status === "SOLD_OUT" || lot.status === "QUOTE_ONLY") ? "ACTIVE" : lot.status;
     await db.lot.update({ where: { id: lot.id }, data: { priceCents: Math.round(price * 100), available, status } });
     await logAudit(user, "lot.quick", lot.title, `price $${price} · qty ${available}${status !== lot.status ? ` · ${lot.status} → ${status}` : ""}`);
   }

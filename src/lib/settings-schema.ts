@@ -12,6 +12,7 @@
  * Text fields may use the tokens {name} (business name) and {location} (store location) where noted.
  */
 import { z } from "zod";
+import { HOME_WAREHOUSE_PHOTO } from "../content/home-hero";
 
 const str = z.string().trim();
 const optStr = z.string().trim().optional();
@@ -450,8 +451,8 @@ export const DEFAULTS: SettingsMap = {
     heroTitle: "Shop returns & overstock by the case, pallet or truckload.",
     heroSubtitle: "Lots from retailers and distributors at fixed prices. Add to cart, check out, and we ship dock to door.",
     heroSearchPlaceholder: "Search lots — try “air fryer”, “power tools”, “truckload”",
-    // Warehouse aisle with pallet racking. Photo: Ruchindra Gunasekara on Unsplash (free under the Unsplash License).
-    heroPhoto: "https://images.unsplash.com/photo-1553413077-190dd305871c",
+    // Pallet-filled warehouse aisle. Photo: Compagnons on Unsplash; optimized and served locally.
+    heroPhoto: HOME_WAREHOUSE_PHOTO,
     heroLinks: [
       { label: "Shop all lots", href: "/lots" },
       { label: "New arrivals", href: "/new" },

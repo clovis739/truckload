@@ -108,7 +108,7 @@ model Subcategory {
 }
 
 // condition: NEW | SHELF_PULL | CUSTOMER_RETURN | MIXED | SALVAGE
-// status: ACTIVE | SOLD_OUT | DRAFT
+// status: ACTIVE | QUOTE_ONLY (public, contact for price) | SOLD_OUT | DRAFT
 // lotSize: CASE | PALLET | TRUCKLOAD
 // Fixed-price listing: priceCents is the price buyers pay per lot; `available` is how many identical lots are in stock.
 model Lot {

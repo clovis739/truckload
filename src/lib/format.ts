@@ -1,9 +1,10 @@
 export function money(cents: number, opts: { cents?: boolean } = {}) {
+  const decimals = opts.cents ?? (cents % 100 !== 0);
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    minimumFractionDigits: opts.cents ? 2 : 0,
-    maximumFractionDigits: opts.cents ? 2 : 0,
+    minimumFractionDigits: decimals ? 2 : 0,
+    maximumFractionDigits: decimals ? 2 : 0,
   }).format(cents / 100);
 }
 
@@ -95,6 +96,10 @@ export function stateOf(shipsFrom: string) {
 }
 
 /** Price a buyer pays for one lot, or null when the lot can't be bought (sold out or draft). */
-export function purchasePrice(lot: { status: string; priceCents: number }): number | null {
-  return lot.status === "ACTIVE" ? lot.priceCents : null;
+export function purchasePrice(lot: { status: string; priceCents: number; available?: number }): number | null {
+  return lot.status === "ACTIVE" && lot.priceCents > 0 && (lot.available ?? 1) > 0 ? lot.priceCents : null;
+}
+
+export function isQuoteOnly(lot: {status:string;priceCents:number}) {
+  return lot.status === "QUOTE_ONLY" || (lot.status === "ACTIVE" && lot.priceCents <= 0);
 }

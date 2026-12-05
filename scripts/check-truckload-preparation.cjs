@@ -15,7 +15,14 @@ vm.runInNewContext(compiled, { exports:moduleFixture.exports,module:moduleFixtur
   return localRequire(name);
 } });
 assert.ok(prepared,'Catalog preparation produced its portable snapshot');
-const source = JSON.parse(fs.readFileSync('prisma/truckload-products.json','utf8'));
+let source = JSON.parse(fs.readFileSync('prisma/truckload-products.json','utf8'));
+if (fs.existsSync('prisma/catalog-selection.json')) {
+  const allowed = new Set(JSON.parse(fs.readFileSync('prisma/catalog-selection.json','utf8')).externalSkus);
+  const full = JSON.parse(fs.readFileSync('prisma/owned-catalog.json','utf8'));
+  source = {products:full.products.filter(p=>allowed.has(p.externalSku)).map(p=>({...p,delivery:p.sourceDelivery})),total:allowed.size};
+  assert.equal(prepared.products.length,allowed.size,'Old products must not return during catalog preparation');
+  assert.ok(prepared.products.every(p=>allowed.has(p.externalSku)));
+}
 for (const product of source.products) {
   const saved = prepared.products.find(row=>row.externalSku===product.externalSku);
   assert.ok(saved,product.externalSku);

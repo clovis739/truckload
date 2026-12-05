@@ -27,7 +27,7 @@ export const metadata = { title: "Lots" };
 const BASE = "/dashboard/lots";
 const PER_PAGE = 25;
 const BULK_FORM_ID = "lots-bulk-form";
-const STATUSES = ["ACTIVE", "DRAFT", "SOLD_OUT"] as const;
+const STATUSES = ["ACTIVE", "QUOTE_ONLY", "DRAFT", "SOLD_OUT"] as const;
 const SORTS = { created: "createdAt", title: "title", price: "priceCents", stock: "available", views: "views" } as const;
 type SP = Record<string, string | undefined>;
 
@@ -52,6 +52,7 @@ export default async function LotsPage({ searchParams }: { searchParams: Promise
 
   const base: Prisma.LotWhereInput = {
     ...inventoryScope(user.role, seller.id),
+    source: { not: "ARCHIVED_ORDER_HISTORY" },
     ...(size ? { lotSize: size } : {}),
     ...(category ? { categoryId: category } : {}),
     ...(sub ? { subcategoryId: sub === "none" ? null : sub } : {}),
@@ -100,6 +101,7 @@ export default async function LotsPage({ searchParams }: { searchParams: Promise
         items={[
           { value: "ALL", label: "All", href: tabHref(""), count: counts.reduce((a, c) => a + c._count._all, 0) },
           { value: "ACTIVE", label: "Active", href: tabHref("ACTIVE"), count: count("ACTIVE") },
+          { value: "QUOTE_ONLY", label: "Quote only", href: tabHref("QUOTE_ONLY"), count: count("QUOTE_ONLY") },
           { value: "DRAFT", label: "Draft", href: tabHref("DRAFT"), count: count("DRAFT") },
           { value: "SOLD_OUT", label: "Sold out", href: tabHref("SOLD_OUT"), count: count("SOLD_OUT") },
         ]}

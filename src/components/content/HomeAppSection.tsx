@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, Bell, Heart, Home, Package, Search, ShoppingCar
 import type { LotCardData } from "@/components/LotCard";
 import { ProductPhoto } from "@/components/lot/ProductPhoto";
 import { lotCover } from "@/lib/lotImages";
-import { money, pctOfRetail } from "@/lib/format";
+import { money, pctOfRetail, isQuoteOnly } from "@/lib/format";
 import { getI18n } from "@/i18n/server";
 
 type Category = { id: string; slug: string; name: string; lotCount: number };
@@ -24,14 +24,14 @@ export async function HomeAppSection({ lots, categories, brand }: { lots: LotCar
   const features: [typeof Tag, string][] = [
     [Tag, t("Fixed prices")],
     [BadgeCheck, t("Condition graded")],
-    [Package, t("Manifest on every lot")],
+    [Package, t("Load details & photos")],
     [Truck, t("$100 flat shipping")],
     [Heart, t("Save favorites")],
     [Bell, t("New lots weekly")],
   ];
 
   return (
-    <section className="relative overflow-hidden bg-sand/60">
+    <section id="shop-on-your-phone" className="relative overflow-hidden bg-sand/60">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_60%_at_15%_50%,rgba(63,114,229,0.14),transparent_70%)]" />
       <div className="container-pp relative grid grid-cols-1 items-center gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         {/* Phone mockup */}
@@ -68,7 +68,7 @@ export async function HomeAppSection({ lots, categories, brand }: { lots: LotCar
                 <div className="p-2.5">
                   <p className="line-clamp-1 text-[11px] font-semibold text-ink">{hero.title}</p>
                   <div className="mt-1 flex items-center justify-between">
-                    <span className="text-[13px] font-bold text-ink tabular-nums">{money(hero.priceCents)}</span>
+                    <span className="text-[13px] font-bold text-ink tabular-nums">{isQuoteOnly(hero) ? t("Contact for price") : money(hero.priceCents)}</span>
                     {pctOfRetail(hero.priceCents, hero.msrpCents) > 0 && <span className="rounded-full bg-tint px-1.5 py-0.5 text-[8px] font-semibold text-signal-dark">{t("{n}% of retail", { n: pctOfRetail(hero.priceCents, hero.msrpCents) })}</span>}
                   </div>
                 </div>
@@ -81,7 +81,7 @@ export async function HomeAppSection({ lots, categories, brand }: { lots: LotCar
                     <li key={l.slug} className="flex items-center gap-2 rounded-lg border border-line p-1.5">
                       <span className="h-8 w-8 shrink-0 overflow-hidden rounded-md bg-sand"><ProductPhoto src={c.src} sourceSrc={c.sourceSrc} alt="" width={64} height={64} className="h-8 w-8" /></span>
                       <span className="min-w-0 flex-1 truncate text-[10px] text-ink">{l.title}</span>
-                      <span className="shrink-0 text-[10px] font-bold text-ink tabular-nums">{money(l.priceCents)}</span>
+                      <span className="shrink-0 text-[10px] font-bold text-ink tabular-nums">{isQuoteOnly(l) ? t("Contact for price") : money(l.priceCents)}</span>
                     </li>
                   );
                 })}

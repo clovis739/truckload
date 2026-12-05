@@ -5,7 +5,19 @@ import { cleanProductPhotos } from '../src/lib/product-photos';
 import { WAREHOUSE_ADDRESS, withWarehouseAddress } from '../src/lib/warehouse';
 import { isJaxInventory } from '../src/lib/jax-inventory';
 
+function main() {
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
+// Once the owner selects a replacement catalog, rebuilding must not restore old suppliers/products.
+if (existsSync('prisma/catalog-selection.json')) {
+  const allowed = new Set<string>(read('prisma/catalog-selection.json').externalSkus);
+  const catalog = read('prisma/owned-catalog.json');
+  catalog.products = catalog.products.filter((p: any) => allowed.has(p.externalSku));
+  if (catalog.products.length !== allowed.size || new Set(catalog.products.map((p: any) => p.externalSku)).size !== allowed.size) throw Error('Selected catalog is incomplete');
+  for (const p of catalog.products) for (const image of p.images) if (!image.startsWith('/') || image.includes('..') || !existsSync(`public${image}`)) throw Error(`Missing selected product image: ${p.slug}`);
+  writeFileSync('prisma/fresh-catalog.json', JSON.stringify(catalog, null, 2) + '\n');
+  console.log(`Prepared the owner's selected ${catalog.products.length}-product catalog. Old inventory was not restored.`);
+  return;
+}
 const old = read('prisma/export.json');
 const previous = existsSync('prisma/fresh-catalog.json') ? read('prisma/fresh-catalog.json') : { products: [] };
 const skus = new Map<string, string>(previous.products.map((p: any) => [p.slug, p.sku]));
@@ -55,8 +67,9 @@ for (const file of ['prisma/supplier-products.json', 'prisma/goldstack-products.
     manifest: [],
   });
 }
-if (existsSync('prisma/truckload-products.json')) {
-  const truckloads = read('prisma/truckload-products.json');
+for (const file of ['prisma/truckload-products.json', 'prisma/six-source-truckloads.json']) {
+  if (!existsSync(file)) continue;
+  const truckloads = read(file);
   if (truckloads.products.length !== truckloads.total) throw new Error('Incomplete truckload snapshot');
   for (const p of truckloads.products) {
     if (products.some(existing => existing.externalSku === p.externalSku)) continue;
@@ -72,7 +85,7 @@ for (const p of products) {
   p.sku = skus.get(p.slug) || p.sku || `PP-${randomBytes(6).toString('hex').toUpperCase()}`;
   const saved = savedPrices.get(p.slug);
   if (saved) { p.priceCents = saved.priceCents; p.compareAtPriceCents = saved.compareAtPriceCents; }
-  if (!/^(?:L4S-TL-|OROTEX-TL-|SELECT-TL-)/.test(p.externalSku || '')) p.shipsFrom = WAREHOUSE_ADDRESS;
+  if (!/^(?:L4S-TL-|OROTEX-TL-|SELECT-TL-|REMEX-TL-|SCANDI-TL-|TLL-TL-|SSW-TL-)/.test(p.externalSku || '')) p.shipsFrom = WAREHOUSE_ADDRESS;
   if (!p.title || !p.description || !p.categorySlug || (p.priceCents <= 0 && p.status !== 'DRAFT')) throw new Error(`Incomplete product: ${p.slug}`);
   for (const image of p.images) if (!image.startsWith('/') || image.includes('..') || !existsSync(`public${image}`)) throw new Error(`Unverified local photo: ${p.slug}`);
 }
@@ -85,3 +98,5 @@ const categories = old.Category.map(({ name, slug, blurb, hue, group, position, 
 const subcategories = old.Subcategory.map(({ name, slug, position, categoryId }: any) => ({ name, slug, position, categorySlug: categoryById.get(categoryId) }));
 writeFileSync('prisma/fresh-catalog.json', JSON.stringify({ version: 1, categories, subcategories, products }, null, 2) + '\n');
 console.log(`Prepared ${products.length} products; ${products.filter(p => !p.images.length).length} retain category fallback photos. No customer data included.`);
+}
+main();

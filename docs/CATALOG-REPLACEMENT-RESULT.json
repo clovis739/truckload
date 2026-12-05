@@ -1,0 +1,1037 @@
+{
+  "completedAt": "2026-12-04T22:46:11.793Z",
+  "removed": 368,
+  "archivedForOrderHistory": 1,
+  "retained": 171,
+  "retainedProductsUnchanged": true,
+  "orderReferencesPreserved": 1,
+  "backup": "tmp/catalog-replacement-1796424365733",
+  "keptProducts": [
+    {
+      "id": "cmx9g2naa0001jeg0r9bjhh0y",
+      "slug": "l4s-ecom-undeliverables-monster-truckload",
+      "externalSku": "L4S-TL-10",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2o270003jeg01chnp9yq",
+      "slug": "l4s-ecom-undeliverables-smalls-tall-truckload",
+      "externalSku": "L4S-TL-11",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2oto0005jeg0z5trjwzr",
+      "slug": "l4s-ecom-undeliverables-mediums-truckload",
+      "externalSku": "L4S-TL-12",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2pld0007jeg0xmqre7b6",
+      "slug": "l4s-ecom-undeliverables-apparel-truckload",
+      "externalSku": "L4S-TL-13",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2qd70009jeg0b9h5mwqx",
+      "slug": "l4s-ecom-undeliverables-usps-truckload",
+      "externalSku": "L4S-TL-14",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2r50000bjeg0rcunqf78",
+      "slug": "l4s-amazon-salvage-truckload",
+      "externalSku": "L4S-TL-15",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2rwo000djeg085s3clfv",
+      "slug": "l4s-amazon-lpn-hpc-truckload",
+      "externalSku": "L4S-TL-16",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2soe000fjeg0wtgbbcoy",
+      "slug": "l4s-target-gm-xl-truckload",
+      "externalSku": "L4S-TL-17",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2tfr000hjeg087nc6mam",
+      "slug": "l4s-amazon-mediums-monster-truckload",
+      "externalSku": "L4S-TL-18",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2u82000jjeg0zwms58qr",
+      "slug": "l4s-donations-apparel-truckload",
+      "externalSku": "L4S-TL-20",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2uzz000ljeg055t9w9om",
+      "slug": "l4s-amazon-lpn-apparel-truckload",
+      "externalSku": "L4S-TL-21",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2vrw000njeg0k4akbh73",
+      "slug": "l4s-target-apparel-undergarments-truckload",
+      "externalSku": "L4S-TL-23",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2wp5000pjeg0xx5lpbvf",
+      "slug": "l4s-target-shoes-truckload",
+      "externalSku": "L4S-TL-24",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2xwk000rjeg0b63dcjeg",
+      "slug": "l4s-small-appliances-baby-merchandise-truckload",
+      "externalSku": "L4S-TL-25",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2yoc000tjeg011e82uk8",
+      "slug": "l4s-off-price-gm-truckload",
+      "externalSku": "L4S-TL-27",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g2zgk000vjeg08jemrgdn",
+      "slug": "l4s-amazon-lpn-electronics-manifested-truckload",
+      "externalSku": "L4S-TL-28",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3082000xjeg0dovjik03",
+      "slug": "l4s-target-gm-hpc-truckload",
+      "externalSku": "L4S-TL-4",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g30zh000zjeg09gsk1113",
+      "slug": "l4s-target-apparel-truckload",
+      "externalSku": "L4S-TL-5",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g31rp0011jeg0ut29bt4k",
+      "slug": "l4s-target-gm-premium-truckload",
+      "externalSku": "L4S-TL-6",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g32rt0013jeg0nwfqtrnq",
+      "slug": "l4s-amazon-fc-hpc-truckload",
+      "externalSku": "L4S-TL-9",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g33ji0015jeg0exrbefgp",
+      "slug": "remex-electric-bike-wholesale-lot-manifested-untested-inventory",
+      "externalSku": "REMEX-TL-10138979107128",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g34bb0017jeg0gb12pr4b",
+      "slug": "remex-refurbished-a-c-units-lg-other-trusted-brands",
+      "externalSku": "REMEX-TL-10138981269816",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g352q0019jeg0apl3ofvv",
+      "slug": "remex-target-electronics-high-value-p4",
+      "externalSku": "REMEX-TL-10329667141944",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g35ud001bjeg0r4jxdogo",
+      "slug": "remex-target-electronics-high-value-p2",
+      "externalSku": "REMEX-TL-10329667371320",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g36lt001djeg0dh6kub6m",
+      "slug": "remex-target-electronics-high-value-p6",
+      "externalSku": "REMEX-TL-10329667567928",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g37d5001fjeg0g67j7lyg",
+      "slug": "remex-target-electronics-high-value-p12",
+      "externalSku": "REMEX-TL-10329668354360",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g38pz001hjeg08wls4u3p",
+      "slug": "remex-amazon-home-goods-electronics-mixed",
+      "externalSku": "REMEX-TL-10329668583736",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g39ii001jjeg0ju4plgew",
+      "slug": "remex-mixed-amazon-half-pallet",
+      "externalSku": "REMEX-TL-10329668845880",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3aad001ljeg0yb5num2m",
+      "slug": "remex-amazon-premium-lpn",
+      "externalSku": "REMEX-TL-10762099851576",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3b2k001njeg0j10w950o",
+      "slug": "remex-target-mixed-electronics-truckloads-etl-29",
+      "externalSku": "REMEX-TL-10762974396728",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3bul001pjeg0e0v4oqgp",
+      "slug": "remex-itad-laptop-computer-tablet-ssd",
+      "externalSku": "REMEX-TL-10799992275256",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3clo001rjeg092rqqjuh",
+      "slug": "remex-amazon-medium-merchandise-truckload-4ft-heigh-unmanifested-dallas-tx",
+      "externalSku": "REMEX-TL-10820904649016",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3dd4001tjeg0rbvgwlem",
+      "slug": "remex-target-toys-truckload-dallas-tx",
+      "externalSku": "REMEX-TL-10823956922680",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3e6a001vjeg0qfxzkd5g",
+      "slug": "remex-hpc-loadout-14970",
+      "externalSku": "REMEX-TL-9972298580280",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3fd2001xjeg0mi1bzcsx",
+      "slug": "scandi-nike-elite-socks-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-162",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3g8m001zjeg05ephcn86",
+      "slug": "scandi-home-essentials-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-165",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3h6v0021jeg0nhi1okhx",
+      "slug": "scandi-amazon-shoes-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-171",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3i4x0023jeg0xyx3kvdj",
+      "slug": "scandi-amazon-clothing-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-173",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3j980025jeg07d6x35vb",
+      "slug": "scandi-amazon-mystery-box-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-174",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3k170027jeg0eqbupr03",
+      "slug": "scandi-amazon-high-piece-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-177",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3l1n0029jeg0rx3d1jj8",
+      "slug": "scandi-amazon-medium-general-merchandise-truckloads-liquidation-pallet",
+      "externalSku": "SCANDI-TL-181",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3lyf002bjeg0cejb4jg3",
+      "slug": "scandi-target-premium-truckloads-liquidation-pallet",
+      "externalSku": "SCANDI-TL-182",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3mr7002djeg0bdzom5bd",
+      "slug": "scandi-whatnot-truckloads-liquidation-pallet",
+      "externalSku": "SCANDI-TL-185",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3nky002fjeg0rt6k9yqb",
+      "slug": "scandi-mystery-box-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-188",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3oig002hjeg0ghihgaer",
+      "slug": "scandi-amazon-mediums-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-191",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3pca002jjeg0y68aqwk7",
+      "slug": "scandi-6ft-amazon-hpc-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-193",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3q5h002ljeg0r2mcf04v",
+      "slug": "scandi-buy-manifested-lowes-load-liquidation-pallet",
+      "externalSku": "SCANDI-TL-194",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3r08002njeg0ufgns0ob",
+      "slug": "scandi-tv-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-197",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3rtv002pjeg07a09moq9",
+      "slug": "scandi-harbor-freight-generators-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-198",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3smi002rjeg078bfy1gl",
+      "slug": "scandi-target-toy-pallet-loads-liquidation-pallet",
+      "externalSku": "SCANDI-TL-205",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3tfx002tjeg0quntf7lh",
+      "slug": "scandi-amazon-fc-clothing-liquidation-pallet",
+      "externalSku": "SCANDI-TL-210",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3u91002vjeg0082gw9df",
+      "slug": "scandi-target-high-piece-count-liquidation-pallet",
+      "externalSku": "SCANDI-TL-212",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3v11002xjeg01mzjgua5",
+      "slug": "scandi-mixed-frigidaire-appliance-truckloads-liquidation-pallet",
+      "externalSku": "SCANDI-TL-214",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3vu4002zjeg066i8pxit",
+      "slug": "scandi-walmart-general-merchandise-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-217",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3wm00031jeg0cyau17zn",
+      "slug": "scandi-premium-shoe-load-liquidation-pallet",
+      "externalSku": "SCANDI-TL-218",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3xj70033jeg0c6yex0qw",
+      "slug": "scandi-amazon-lpn-clean-load-liquidation-pallet",
+      "externalSku": "SCANDI-TL-220",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3yav0035jeg0i1wj953d",
+      "slug": "scandi-wholesale-liquidation-deal-amz-fc-hpc-manifested-load-liquidation-pallet",
+      "externalSku": "SCANDI-TL-223",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3z2k0037jeg0w3nra8px",
+      "slug": "scandi-amazon-lpn-clean-load-liquidation-pallet-2",
+      "externalSku": "SCANDI-TL-226",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g3zu20039jeg0usr0oic5",
+      "slug": "scandi-shark-ninja-appliance-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-79",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g40m9003bjeg0o4rtrhcy",
+      "slug": "scandi-baby-merchandise-truckloads-liquidation-pallet",
+      "externalSku": "SCANDI-TL-80",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g41fn003djeg0bitd3615",
+      "slug": "scandi-target-general-merchandise-truckloads-liquidation-pallet",
+      "externalSku": "SCANDI-TL-84",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4280003fjeg0ej540qop",
+      "slug": "scandi-lowes-tools-general-merchandise-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-85",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g430r003hjeg04uzgty9c",
+      "slug": "scandi-target-high-piece-count-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-91",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g43t2003jjeg0bqwd1rtt",
+      "slug": "scandi-target-general-merchandise-truckloads-liquidation-pallet-2",
+      "externalSku": "SCANDI-TL-95",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g44mx003ljeg0wjtdzx9k",
+      "slug": "scandi-tools-truckload-liquidation-pallet",
+      "externalSku": "SCANDI-TL-97",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g45el003njeg0ba79e40j",
+      "slug": "select-home-depot-turbo",
+      "externalSku": "SELECT-TL-8781339656468",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4675003pjeg08ypwzlj9",
+      "slug": "select-sams-club-general-merchandise-truckload",
+      "externalSku": "SELECT-TL-8781341229332",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g46zp003rjeg0jssg8xb8",
+      "slug": "select-lowes-tools",
+      "externalSku": "SELECT-TL-8781344604436",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g47rq003tjeg0udmxe7d9",
+      "slug": "select-mixed-retailer-gm",
+      "externalSku": "SELECT-TL-8781999964436",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g48je003vjeg0u470r5zu",
+      "slug": "select-banana-box",
+      "externalSku": "SELECT-TL-8784947020052",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g49g8003xjeg0finljafb",
+      "slug": "select-walmart-turbo",
+      "externalSku": "SELECT-TL-8785319723284",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4a7x003zjeg0fe3eq8fa",
+      "slug": "select-dollar-general",
+      "externalSku": "SELECT-TL-8785438507284",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4azu0041jeg0hqaw0kn4",
+      "slug": "select-walmart-electronics-truckload",
+      "externalSku": "SELECT-TL-8785936810260",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4brx0043jeg0q7qoi8q4",
+      "slug": "select-walmart-toys",
+      "externalSku": "SELECT-TL-8785937432852",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4cjy0045jeg0282pezl5",
+      "slug": "select-amazon-premium",
+      "externalSku": "SELECT-TL-8785938383124",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4dbr0047jeg0v7l8d6g2",
+      "slug": "select-costway-general-merchandise-truckload",
+      "externalSku": "SELECT-TL-8785938678036",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4e3f0049jeg0s0qhb6gw",
+      "slug": "select-amazon-new",
+      "externalSku": "SELECT-TL-8787088113940",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4eve004bjeg02ch0v359",
+      "slug": "select-amazon-returns",
+      "externalSku": "SELECT-TL-8787089195284",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4fna004djeg0vp3686bg",
+      "slug": "select-target-casepack",
+      "externalSku": "SELECT-TL-8793363218708",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4gf6004fjeg0tgem7fl9",
+      "slug": "select-amazon-mediums",
+      "externalSku": "SELECT-TL-8793363546388",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4h7c004hjeg02ytwwnfn",
+      "slug": "select-amazon-monsters",
+      "externalSku": "SELECT-TL-8793364136212",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4hzm004jjeg0g0i0qnas",
+      "slug": "select-walmart-sporting-goods",
+      "externalSku": "SELECT-TL-8793364758804",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4irx004ljeg0qvjegxe8",
+      "slug": "select-lowes-tier-2",
+      "externalSku": "SELECT-TL-8793364955412",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4jjo004njeg001zo0a4w",
+      "slug": "select-amazon-mediums-1",
+      "externalSku": "SELECT-TL-8793365250324",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4kbt004pjeg098gbbea6",
+      "slug": "select-mystery-box",
+      "externalSku": "SELECT-TL-8816782803220",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4la0004rjeg0iakqq7m1",
+      "slug": "select-hd-tier-1",
+      "externalSku": "SELECT-TL-8816786440468",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4m20004tjeg0oui5c3gp",
+      "slug": "select-home-depot-ope",
+      "externalSku": "SELECT-TL-8816788865300",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4mtx004vjeg0duqt9kii",
+      "slug": "select-hd-tier-2",
+      "externalSku": "SELECT-TL-8816792502548",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4nls004xjeg0a0q9rhe0",
+      "slug": "select-kohls-appliances",
+      "externalSku": "SELECT-TL-8816797352212",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4odc004zjeg0eemczxtj",
+      "slug": "select-home-depot-turbo-2",
+      "externalSku": "SELECT-TL-8816799088916",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4p590051jeg0o7qp12oy",
+      "slug": "select-kohls-premium-pallets",
+      "externalSku": "SELECT-TL-8816800989460",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4px10053jeg00x3hs7wr",
+      "slug": "select-target-raw-general-merchandise",
+      "externalSku": "SELECT-TL-8840062304532",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4qot0055jeg0kufmzxup",
+      "slug": "select-target-monsters",
+      "externalSku": "SELECT-TL-8840074920212",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4rgq0057jeg05w87g59n",
+      "slug": "select-costco-drinks",
+      "externalSku": "SELECT-TL-8842112532756",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4s890059jeg09oll4tev",
+      "slug": "select-costco-general-merchandise",
+      "externalSku": "SELECT-TL-8842185933076",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4t05005bjeg0vyk5sibl",
+      "slug": "select-target-general-merchandise-truckloads",
+      "externalSku": "SELECT-TL-8843112644884",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4trr005djeg0qp55hxro",
+      "slug": "select-best-buy-appliances",
+      "externalSku": "SELECT-TL-8843116511508",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4und005fjeg0aw0xwbpf",
+      "slug": "select-tv-truckload",
+      "externalSku": "SELECT-TL-8843147477268",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4vo0005hjeg06frzawo8",
+      "slug": "select-target-high-piece-count",
+      "externalSku": "SELECT-TL-8843165171988",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4wnc005jjeg05p78qvvg",
+      "slug": "select-cvs-hba",
+      "externalSku": "SELECT-TL-8843175723284",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4xuf005ljeg0wgk73xsq",
+      "slug": "select-target-bin-store-truckload",
+      "externalSku": "SELECT-TL-8843177754900",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4yur005njeg0wq2g0mij",
+      "slug": "select-mcys-store-stock",
+      "externalSku": "SELECT-TL-8843207868692",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g4zuu005pjeg0u7fbbqjk",
+      "slug": "select-walmart-premium-gm",
+      "externalSku": "SELECT-TL-8843255480596",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g50uq005rjeg0k4m95yy9",
+      "slug": "select-costco-snacks",
+      "externalSku": "SELECT-TL-8843381178644",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g51ug005tjeg0b74nzmcz",
+      "slug": "select-6ft-amazon-hpc",
+      "externalSku": "SELECT-TL-8938711810324",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g52uc005vjeg0lps7vskc",
+      "slug": "select-target-premium-bins",
+      "externalSku": "SELECT-TL-8938731176212",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g53u8005xjeg08cyfvmxm",
+      "slug": "select-20mm-waterproof-flooring",
+      "externalSku": "SELECT-TL-8942580334868",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g54ue005zjeg01c2qpqun",
+      "slug": "select-8mm-click-lock-flooring",
+      "externalSku": "SELECT-TL-8942581350676",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g55ut0061jeg0lxwxzhw2",
+      "slug": "select-8mm-lvp",
+      "externalSku": "SELECT-TL-8942586757396",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g56os0063jeg0t2g1y2oe",
+      "slug": "select-diapers",
+      "externalSku": "SELECT-TL-8952054874388",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g57k80065jeg0f4amxe8b",
+      "slug": "ssw-online-returns",
+      "externalSku": "SSW-TL-1106",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g58eq0067jeg0l0clck5e",
+      "slug": "ssw-amazon-cha1-lpn",
+      "externalSku": "SSW-TL-1113",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g597z0069jeg0vqkd5trn",
+      "slug": "ssw-amazon-fc",
+      "externalSku": "SSW-TL-1131",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5a7k006bjeg0hcfzc787",
+      "slug": "ssw-manifested-amazon-lpn",
+      "externalSku": "SSW-TL-1135",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5b1p006djeg0vb4ae1rm",
+      "slug": "ssw-target-fc-clothing",
+      "externalSku": "SSW-TL-1137",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5bv0006fjeg0fqd1sk0f",
+      "slug": "ssw-kohls-manifested-general-merchandise",
+      "externalSku": "SSW-TL-1154",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5cpi006hjeg0cg0ibswt",
+      "slug": "ssw-amazon-sdf9-lpn",
+      "externalSku": "SSW-TL-1163",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5dkg006jjeg0la0p09fv",
+      "slug": "ssw-amazon-fc-ft-payne-alabama",
+      "externalSku": "SSW-TL-1181",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5eeo006ljeg0qr75cdiz",
+      "slug": "ssw-build-a-custom-load-florida",
+      "externalSku": "SSW-TL-1208",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5fhg006njeg0d0uo1o41",
+      "slug": "ssw-rug-truckloads",
+      "externalSku": "SSW-TL-1215",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5gbk006pjeg04mo7h813",
+      "slug": "ssw-cvs-manifested",
+      "externalSku": "SSW-TL-1218",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5h64006rjeg06bn6gs2f",
+      "slug": "ssw-lowes-truckloads",
+      "externalSku": "SSW-TL-1224",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5i0s006tjeg0c3a8vrqj",
+      "slug": "ssw-grocery-truckloads",
+      "externalSku": "SSW-TL-1226",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5iry006vjeg0q6jgd577",
+      "slug": "ssw-clothing-truckloads",
+      "externalSku": "SSW-TL-1232",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5jj7006xjeg0bjvs6obz",
+      "slug": "ssw-target-general-merchandise",
+      "externalSku": "SSW-TL-1249",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5ka9006zjeg0uc17qy33",
+      "slug": "ssw-shein-clothing",
+      "externalSku": "SSW-TL-1264",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5l0z0071jeg0d130alpy",
+      "slug": "ssw-raw-lex1-lpn-raw-fc",
+      "externalSku": "SSW-TL-1271",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5lxm0073jeg00v6drv5m",
+      "slug": "ssw-high-value-shoes",
+      "externalSku": "SSW-TL-1453",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5moj0075jeg00viccxxn",
+      "slug": "ssw-amazon-fc-2",
+      "externalSku": "SSW-TL-1625",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5ng70077jeg020xn2jg9",
+      "slug": "ssw-cvs-and-amazon-hba",
+      "externalSku": "SSW-TL-1812",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5o710079jeg0z2rgdtoc",
+      "slug": "ssw-ashley-furniture",
+      "externalSku": "SSW-TL-1860",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5oxu007bjeg0xtnpweji",
+      "slug": "ssw-baby-truck-load",
+      "externalSku": "SSW-TL-1862",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5ppc007djeg0e9sslhzl",
+      "slug": "ssw-amazon-coffinbox",
+      "externalSku": "SSW-TL-1867",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5qgo007fjeg0kp74owtp",
+      "slug": "ssw-walmart-high-piece-count",
+      "externalSku": "SSW-TL-2077",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5r7i007hjeg0msk0x3zj",
+      "slug": "ssw-dollar-general",
+      "externalSku": "SSW-TL-336",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5ryw007jjeg02vrmutsb",
+      "slug": "ssw-grocery-mixed-truckloads",
+      "externalSku": "SSW-TL-356",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5sq7007ljeg0na8n6e8g",
+      "slug": "ssw-home-depot-turbo",
+      "externalSku": "SSW-TL-360",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5tip007njeg01j7jvw21",
+      "slug": "ssw-target-raw-gm",
+      "externalSku": "SSW-TL-392",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5uap007pjeg0qezetnnp",
+      "slug": "ssw-beverage-load",
+      "externalSku": "SSW-TL-500",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5v2y007rjeg0ee99u93e",
+      "slug": "ssw-target-casepack",
+      "externalSku": "SSW-TL-518",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5vuh007tjeg0vt96h4ha",
+      "slug": "ssw-amazon-high-piece-count",
+      "externalSku": "SSW-TL-552",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5wm0007vjeg0tb1jo12y",
+      "slug": "ssw-cvs-hba",
+      "externalSku": "SSW-TL-580",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5xdi007xjeg0oruvah0t",
+      "slug": "ssw-amazon-lpn-clothing",
+      "externalSku": "SSW-TL-644",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5ybh007zjeg00glisw9c",
+      "slug": "ssw-target-raw-gm-2",
+      "externalSku": "SSW-TL-650",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5z390081jeg0t9xmlgpr",
+      "slug": "ssw-amazon-lpn-3",
+      "externalSku": "SSW-TL-660",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g5zuz0083jeg0n4uc4wwb",
+      "slug": "ssw-mail-truck-loads",
+      "externalSku": "SSW-TL-665",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g60mq0085jeg0ic1nml58",
+      "slug": "ssw-amazon-mystery-boxes",
+      "externalSku": "SSW-TL-668",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g61eb0087jeg03feg8a7q",
+      "slug": "ssw-walmart-gm",
+      "externalSku": "SSW-TL-702",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g625t0089jeg0usuwf1tl",
+      "slug": "ssw-target-hpc",
+      "externalSku": "SSW-TL-743",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g635y008bjeg0h44nftn1",
+      "slug": "ssw-trget-mix-undergarments",
+      "externalSku": "SSW-TL-813",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g63yb008djeg05v48itqa",
+      "slug": "ssw-trget-mix-apparel",
+      "externalSku": "SSW-TL-817",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g64qc008fjeg007udszto",
+      "slug": "ssw-trget-case-pack-apparel",
+      "externalSku": "SSW-TL-821",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g65hm008hjeg0ontsm40g",
+      "slug": "ssw-trget-mix-shoes",
+      "externalSku": "SSW-TL-824",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6693008jjeg07jli563g",
+      "slug": "ssw-amazon-casepack",
+      "externalSku": "SSW-TL-838",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g670e008ljeg0rbvejbec",
+      "slug": "ssw-amazon-monster-mediums",
+      "externalSku": "SSW-TL-871",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g67t8008njeg0riyky716",
+      "slug": "ssw-amazon-lpn",
+      "externalSku": "SSW-TL-875",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g68kr008pjeg0qpcg275l",
+      "slug": "ssw-amazon-food-loads",
+      "externalSku": "SSW-TL-881",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g69cj008rjeg0615cv605",
+      "slug": "ssw-online-returns-truckload",
+      "externalSku": "SSW-TL-888",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6a92008tjeg0vhcecyh4",
+      "slug": "ssw-frito-truckload",
+      "externalSku": "SSW-TL-891",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6b0o008vjeg0klv3qwge",
+      "slug": "tll-amazon-bulk-returns-truckload",
+      "externalSku": "TLL-TL-AMZBK2",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6bs7008xjeg03tww2ms6",
+      "slug": "tll-amazon-high-piece-bin-store-truckload",
+      "externalSku": "TLL-TL-AMZHPC",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6cjh008zjeg0ejt4sc5l",
+      "slug": "tll-amazon-medium-truckload",
+      "externalSku": "TLL-TL-AMZMED2",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6db30091jeg0i2yre3nv",
+      "slug": "tll-baby-truckload",
+      "externalSku": "TLL-TL-BGTIN2",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6e2s0093jeg04p485xyo",
+      "slug": "tll-cvs-hba-truckload",
+      "externalSku": "TLL-TL-CVSTK1",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6eu80095jeg0e3xpcuzf",
+      "slug": "tll-electronics-truckload-liquidation",
+      "externalSku": "TLL-TL-ELCTK1",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6flg0097jeg0mvjr6l41",
+      "slug": "tll-home-depot-turbo-truckload",
+      "externalSku": "TLL-TL-HDTURB3",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6gd50099jeg02duol20e",
+      "slug": "tll-lowes-truckload",
+      "externalSku": "TLL-TL-LOWTK1",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6h48009bjeg02we7lxgq",
+      "slug": "tll-target-case-pack-truckload",
+      "externalSku": "TLL-TL-TGTCP1",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6hwp009djeg0558bhe9d",
+      "slug": "tll-target-bin-store-truckload",
+      "externalSku": "TLL-TL-TGTHPC",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6ip4009fjeg09cx9pr5p",
+      "slug": "tll-target-clothing-truckload",
+      "externalSku": "TLL-TL-TGTMCL9",
+      "status": "DRAFT"
+    },
+    {
+      "id": "cmx9g6jho009hjeg058yint1d",
+      "slug": "tll-target-medium-truckload",
+      "externalSku": "TLL-TL-TGTPMED1",
+      "status": "DRAFT"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 node_modules
+*.log
+public/images/_opt/
 .next
 .next-verify
 tsconfig.tsbuildinfo

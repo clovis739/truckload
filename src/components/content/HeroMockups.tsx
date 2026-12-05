@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { LotCardData } from "@/components/LotCard";
 import { ProductPhoto } from "@/components/lot/ProductPhoto";
 import { lotCover } from "@/lib/lotImages";
-import { CONDITIONS, money, pctOfRetail } from "@/lib/format";
+import { CONDITIONS, money, pctOfRetail, isQuoteOnly } from "@/lib/format";
 import { getI18n } from "@/i18n/server";
 
 const FLOAT_SHADOW = "shadow-[0_10px_30px_rgba(0,55,112,0.14),0_2px_6px_rgba(0,55,112,0.06)]";
@@ -42,7 +42,7 @@ export async function HeroMockups({ lots, inStock, newThisWeek }: { lots: LotCar
           <div className="min-w-0">
             <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{first.title}</p>
             <p className="mt-1 flex items-baseline gap-1.5 tabular-nums">
-              <span className="text-[15px] font-bold text-ink">{money(first.priceCents)}</span>
+              <span className="text-[15px] font-bold text-ink">{isQuoteOnly(first) ? t("Contact for price") : money(first.priceCents)}</span>
               {first.msrpCents > first.priceCents && <span className="text-[11px] text-muted line-through">{money(first.msrpCents)}</span>}
             </p>
           </div>
@@ -78,7 +78,7 @@ export async function HeroMockups({ lots, inStock, newThisWeek }: { lots: LotCar
                   <Link href={lh(`/lots/${l.slug}`)} className="group/row flex items-center gap-2.5 py-2">
                     <span className="h-8 w-8 shrink-0 overflow-hidden rounded-md bg-sand"><ProductPhoto src={c.src} sourceSrc={c.sourceSrc} alt="" width={64} height={64} className="h-8 w-8" /></span>
                     <span className="min-w-0 flex-1 truncate text-[12px] text-ink group-hover/row:text-signal-dark">{l.title}</span>
-                    <span className="shrink-0 text-[12px] font-semibold text-ink tabular-nums">{money(l.priceCents)}</span>
+                    <span className="shrink-0 text-[12px] font-semibold text-ink tabular-nums">{isQuoteOnly(l) ? t("Contact for price") : money(l.priceCents)}</span>
                   </Link>
                 </li>
               );

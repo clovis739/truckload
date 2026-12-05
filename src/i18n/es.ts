@@ -17,6 +17,17 @@ import { ES_SEO } from "./es-seo";
  * Text containing "PalletPort" follows a business rename automatically.
  */
 export const ES: Dictionary = {
+  "Sample customer reviews": "Ejemplos de opiniones de clientes",
+  "Sample review": "Opinión de ejemplo",
+  "Fictional examples for development only. These are not real customer reviews, verified purchases, delivery promises or refund guarantees.": "Ejemplos ficticios solo para desarrollo. No son opiniones reales, compras verificadas, promesas de entrega ni garantías de reembolso.",
+  "Liquidation community feedback": "Opiniones de la comunidad de liquidación",
+  "Review carousel": "Carrusel de opiniones",
+  "Not rated": "Sin calificación",
+  "Summaries of liquidation buying experiences, shared for reference. These reviews do not describe purchases from our store.": "Resúmenes de experiencias de compra de liquidación, compartidos como referencia. Estas opiniones no describen compras en nuestra tienda.",
+  "Load details & photos": "Detalles y fotos del lote",
+  "Contact for price": "Consultar precio",
+  "Request a quote": "Solicitar cotización",
+  "Confirm the truckload price and availability with our team.": "Confirma el precio y la disponibilidad del camión con nuestro equipo.",
   ...ES_CATALOG,
   ...ES_SHOP,
   ...ES_CHECKOUT,
@@ -120,6 +131,8 @@ export const ES: Dictionary = {
   "lots in stock": "lotes disponibles",
   "new this week": "nuevos esta semana",
   "Just listed": "Recién publicado",
+  "View more": "Ver más",
+  "View less": "Ver menos",
   // Checkout: international addresses and wire transfer.
   "State / province / region": "Estado / provincia / región",
   "ZIP / postal code": "Código postal",

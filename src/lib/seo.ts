@@ -292,7 +292,7 @@ export function lotSoldAt(lot: SoldLotLike): Date {
 
 /** ACTIVE lots are indexable; SOLD_OUT only within SOLD_INDEX_DAYS of the sale; DRAFT never. */
 export function lotIndexable(lot: SoldLotLike & { status: string }, now = Date.now()): boolean {
-  if (lot.status === "ACTIVE") return true;
+  if (lot.status === "ACTIVE" || lot.status === "QUOTE_ONLY") return true;
   if (lot.status !== "SOLD_OUT") return false;
   return now - lotSoldAt(lot).getTime() <= SOLD_INDEX_DAYS * 86400000;
 }
@@ -527,7 +527,7 @@ export function productJsonLd(lot: LotForSchema, sellerName = SITE_NAME): Json |
     image: images.length ? images : undefined,
     weight: lot.weightLbs ? { "@type": "QuantitativeValue", value: lot.weightLbs, unitCode: "LBR" } : undefined,
     additionalProperty: props,
-    offers: {
+    offers: lot.priceCents > 0 && lot.status !== "QUOTE_ONLY" ? {
       "@type": "Offer",
       url,
       priceCurrency: "USD",
@@ -547,7 +547,7 @@ export function productJsonLd(lot: LotForSchema, sellerName = SITE_NAME): Json |
       },
       hasMerchantReturnPolicy: { "@id": absoluteUrl("/legal/returns-and-disputes#policy") },
       ...(lot.status === "ACTIVE" && lot.available ? { inventoryLevel: { "@type": "QuantitativeValue", value: lot.available } } : {}),
-    },
+    } : undefined,
   };
 }
 

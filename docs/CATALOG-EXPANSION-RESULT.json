@@ -1,0 +1,246 @@
+{
+  "mode": "apply",
+  "existingSelection": 171,
+  "additions": 38,
+  "checkoutReady": 38,
+  "quoteOnly": 0,
+  "galleriesEnriched": 1,
+  "extraExistingPhotos": 11,
+  "newPriceAdjustments": 1,
+  "added": 38,
+  "totalSelected": 209,
+  "existingPricesPreserved": true,
+  "customerReviewCountUnchanged": true,
+  "appliedAt": "2026-12-05T03:03:42.996Z",
+  "backup": "tmp/catalog-expansion/backup-1796439814728",
+  "products": [
+    {
+      "id": "cmx9tvu9l0000jedovozbln61",
+      "externalSku": "L4S-TL-1",
+      "slug": "l4s-premium-bin-store-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9m0001jedosx6jpowd",
+      "externalSku": "L4S-TL-19",
+      "slug": "l4s-amazon-lpn-hpc-tall-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9m0002jedom0pdfdsp",
+      "externalSku": "L4S-TL-2",
+      "slug": "l4s-target-electronics-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9m0003jedoyqjflk9a",
+      "externalSku": "L4S-TL-22",
+      "slug": "l4s-amazon-lpn-shoes-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9m0004jedox0pni7st",
+      "externalSku": "L4S-TL-26",
+      "slug": "l4s-best-buy-electronics-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9n0005jedo7fgk2vv8",
+      "externalSku": "L4S-TL-3",
+      "slug": "l4s-ecom-undeliverables-smalls-short-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9n0006jedouv9b1jlc",
+      "externalSku": "L4S-TL-7",
+      "slug": "l4s-amazon-mediums-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9n0007jedo2bier5qr",
+      "externalSku": "L4S-TL-8",
+      "slug": "l4s-lowes-gm-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9n0008jedob0roq2zc",
+      "externalSku": "SELECT-TL-8785399808276",
+      "slug": "select-walmart-appliances",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9n0009jedocneed91t",
+      "externalSku": "SELECT-TL-8816794730772",
+      "slug": "select-kohls-apparel",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9n000ajedoltmp271o",
+      "externalSku": "SELECT-TL-8816802726164",
+      "slug": "select-wen-tools",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9o000bjedozkk0enwo",
+      "externalSku": "SELECT-TL-8842201628948",
+      "slug": "select-wayfair-furniture",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9o000cjedog7rkm3oo",
+      "externalSku": "SELECT-TL-8842231218452",
+      "slug": "select-baby-merchandise",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9o000djedolfq8ytfr",
+      "externalSku": "SELECT-TL-8844501549332",
+      "slug": "select-walmart-bicycles",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9o000ejedopcxp9r6s",
+      "externalSku": "SELECT-TL-9091592552724",
+      "slug": "select-mixed-grocery",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9o000fjedol0fr47nb",
+      "externalSku": "SELECT-TL-9774541963540",
+      "slug": "select-whatnot-truckloads",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9p000gjedo74xdoiha",
+      "externalSku": "TLL-TL-AMZBLKY2",
+      "slug": "tll-amazon-blue-wrap-premium-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9p000hjedozwv88ll1",
+      "externalSku": "TLL-TL-AMZCLFL1",
+      "slug": "tll-amazon-clothing-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9p000ijedon2ixwdty",
+      "externalSku": "TLL-TL-AMZGR7",
+      "slug": "tll-amazon-grocery-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9p000jjedosyzqp7pk",
+      "externalSku": "TLL-TL-AMZHP7",
+      "slug": "tll-amazon-7-foot-high-piece-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9p000kjedo9bkzz959",
+      "externalSku": "TLL-TL-AMZMYS1",
+      "slug": "tll-amazon-mystery-truckload-liquidation",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9p000ljedojq99v8rk",
+      "externalSku": "TLL-TL-AMZSH3",
+      "slug": "tll-amazon-shoes-truckloads",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9q000mjedoi3x13qlk",
+      "externalSku": "TLL-TL-BBBTK2",
+      "slug": "tll-bed-bath-beyond-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9q000njedoyrwijn0n",
+      "externalSku": "TLL-TL-BPSTK",
+      "slug": "tll-sporting-goods-truckload-liquidation",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9q000ojedoeejsej18",
+      "externalSku": "TLL-TL-DGHPC2",
+      "slug": "tll-dollar-general-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9q000pjedoveo43fq0",
+      "externalSku": "TLL-TL-HD1A",
+      "slug": "tll-home-depot-general-merchandise-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9q000qjedotqiapsn6",
+      "externalSku": "TLL-TL-HFTLSC1",
+      "slug": "tll-harbor-freight-tools",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9q000rjedoq7vpdfyw",
+      "externalSku": "TLL-TL-KLHW1",
+      "slug": "tll-kohls-housewares-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9r000sjedoyf86303y",
+      "externalSku": "TLL-TL-NEWBEDTK",
+      "slug": "tll-new-bedding-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9r000tjedowxw9emu3",
+      "externalSku": "TLL-TL-NEWFUR2",
+      "slug": "tll-new-furniture-truckload-overstock",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9r000ujedou1mbtu3o",
+      "externalSku": "TLL-TL-PPDTK3",
+      "slug": "tll-paper-products-diapers-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9r000vjedo77sv6vbw",
+      "externalSku": "TLL-TL-SAMGM6",
+      "slug": "tll-sams-club-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9r000wjedoqjx4hf0f",
+      "externalSku": "TLL-TL-TGTCPCL2",
+      "slug": "tll-target-casepack-clothing-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9r000xjedo0r6se0yz",
+      "externalSku": "TLL-TL-TGTDOM2",
+      "slug": "tll-target-bedding-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9r000yjedomwc1pvgf",
+      "externalSku": "TLL-TL-TGTRW1",
+      "slug": "tll-target-general-merchandise-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9s000zjedo1mp13yw8",
+      "externalSku": "TLL-TL-TGTTOY",
+      "slug": "tll-wholesale-toys-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9s0010jedooh4ge2r5",
+      "externalSku": "TLL-TL-WFRT1",
+      "slug": "tll-wayfair-surplus-merchandise-truckload",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "cmx9tvu9s0011jedoukid3jga",
+      "externalSku": "TLL-TL-WMTGM1",
+      "slug": "tll-walmart-general-merchandise-truckload",
+      "status": "ACTIVE"
+    }
+  ]
+}

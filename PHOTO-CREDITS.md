@@ -1,5 +1,16 @@
 # Photo sources
 
+## Homepage warehouse hero
+
+- Photograph: warehouse aisle with pallet racking and boxed inventory, by [Compagnons (@sigmund)](https://unsplash.com/@sigmund).
+- Source: [A large warehouse filled with lots of boxes](https://unsplash.com/photos/a-large-warehouse-filled-with-lots-of-boxes-j8C0xOCuX0U).
+- Original: https://images.unsplash.com/photo-1699549196390-e31bfc88536d
+- License: [Unsplash License](https://unsplash.com/license); the source page marks this photograph as free to use.
+- Local optimized copy: `/images/marketing/warehouse-aisle.webp`; responsive copies are generated during prebuild.
+- Representative stock photography; no claim that the photographed premises belong to this store.
+
+## Supplier images
+
 Representative supplier imagery imported on 2026-10-02 and served locally from `public/images/catalog/`.
 Source credits record provenance; they do not assert a free-stock license or supplier affiliation.
 

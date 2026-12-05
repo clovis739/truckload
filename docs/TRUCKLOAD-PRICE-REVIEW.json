@@ -1,0 +1,203 @@
+{
+  "total": 13,
+  "reason": "No fixed full-truckload total is publicly specified. These are already USD prices; conversion cannot determine missing allocation quantities.",
+  "products": [
+    {
+      "externalSku": "SSW-TL-1135",
+      "title": "Manifested Amazon LPN",
+      "sourcePrice": "$21,000",
+      "priceBasis": "multiple configurations / quote required",
+      "specifications": {
+        "Program": "Amazon LPN - Manifested",
+        "Load Type": "Truckload",
+        "Pallet Count": "24",
+        "Ships From": "Kentucky",
+        "Availability": "Weekly",
+        "Piece per Load": "7000",
+        "Pallet Height": "5ft"
+      },
+      "sourceDescription": "$21,000 to $26,000\nNew manifests are available every week. These are sold on percent of retail. Please contact us for info and available manifests."
+    },
+    {
+      "externalSku": "SSW-TL-1154",
+      "title": "Kohls Manifested General Merchandise",
+      "sourcePrice": "$10,000",
+      "priceBasis": "multiple configurations / quote required",
+      "specifications": {
+        "Program": "General Merchandise",
+        "Load Type": "Truckload",
+        "Pallet Count": "24",
+        "Ships From": "Texas, Georgia, Indiana, and Pennsylvania",
+        "Availability": "Weekly",
+        "Piece per Load": "Contact for details",
+        "Pallet Height": "Contact for details"
+      },
+      "sourceDescription": "Pallet Count can range from 22 pallets to 30 pallets depending on the individual truckload.\nPricing depends on manifest and can range from $10,000 to $15,000 per load."
+    },
+    {
+      "externalSku": "SSW-TL-1208",
+      "title": "Build A Custom Load Florida",
+      "sourcePrice": "$304.16",
+      "priceBasis": "multiple configurations / quote required",
+      "specifications": {
+        "Program": "Custom Load",
+        "Load Type": "Truckload",
+        "Ships From": "Florida",
+        "Availability": "Weekly",
+        "Pallet Height": "4ft"
+      },
+      "sourceDescription": "Choose from any of the 7 load programs below and build your own truck load. You can pick any pallet amounts you want in any mix and match combination. This has a been a great way for a lot of customer to get the variety they need for their stores. We can even do a FaceTime or video chat so you can see the product before you order!\n4ft LPN $695\n4ft FC $530\nMixed Retail $615 (Walmart, TJ Maxx, DG, Tgt)\nToy $765\nWalmart HPC $865\nElectronics $1,250\nFood $395"
+    },
+    {
+      "externalSku": "SSW-TL-1218",
+      "title": "CVS Manifested",
+      "sourcePrice": "$17,000",
+      "priceBasis": "variable / quote required",
+      "specifications": {
+        "Program": "CVS",
+        "Load Type": "Truckload",
+        "Ships From": "Georgia, California, Indy, Texas, and Pennsylvania",
+        "Availability": "Weekly",
+        "Pallet Height": "4ft"
+      },
+      "sourceDescription": "Our manifested CVS truckloads ship from Georgia, California, Indy, Texas, Pennsylvania. Please contact us for manifests and availability.\nPrice varies depending on manifest."
+    },
+    {
+      "externalSku": "SSW-TL-1224",
+      "title": "Lowe’s Truckloads",
+      "sourcePrice": "$7,500",
+      "priceBasis": "variable / quote required",
+      "specifications": {
+        "Program": "Lowe's",
+        "Load Type": "Truckload",
+        "Ships From": "Florida, California, Indiana, North Carolina, and Texas",
+        "Availability": "Weekly",
+        "Piece per Load": "Call for details",
+        "Pallet Height": "4ft"
+      },
+      "sourceDescription": "Our Lowe's truckloads ship from Florida, California, Indiana, North Carolina, Texas. Please contact us for manifests and availability. Price varies depending on manifest. The pallet height can be 4ft to 5ft on average."
+    },
+    {
+      "externalSku": "SSW-TL-1232",
+      "title": "Clothing Truckloads",
+      "sourcePrice": "$15,985",
+      "priceBasis": "multiple configurations / quote required",
+      "specifications": {
+        "Program": "Clothing",
+        "Load Type": "Truckload",
+        "Ships From": "Ohio",
+        "Availability": "Weekly",
+        "Pallet Height": "4ft"
+      },
+      "sourceDescription": "These clothing pallets contain Sam's, Amazon and Target clothing mixed in gaylord pallets.\nWe also have QVC and Kohls mixed clothing. Prices range from $1.95 to $2.30 a unit depending on mix. Please contact us for pricing and availability."
+    },
+    {
+      "externalSku": "SSW-TL-1264",
+      "title": "Shein Clothing",
+      "sourcePrice": "$1.99",
+      "priceBasis": "multiple configurations / quote required",
+      "specifications": {
+        "Program": "SHEIN Clothing",
+        "Load Type": "By the pallet and Full Load",
+        "Ships From": "Southeast",
+        "Availability": "Call for details",
+        "Piece per Load": "Call for details",
+        "Pallet Height": "Call for details"
+      },
+      "sourceDescription": "Very popular program for retail stores and clothing stores. Always in stock and ready to ship. $1.99 to $2.10 per piece depending on purchase size."
+    },
+    {
+      "externalSku": "SSW-TL-1453",
+      "title": "High Value Shoes",
+      "sourcePrice": "$13",
+      "priceBasis": "per pallet",
+      "specifications": {
+        "Program": "High Value Shoes",
+        "Load Type": "Truckload",
+        "Pallet Count": "24",
+        "Ships From": "North Carolina"
+      },
+      "sourceDescription": "Shoes are a great addition to any retail operation! Our shoe loads are $13.00 a pair, and 40 to 80 pairs per pallet. These come as 24 and 26 pallet load options. We will give you an exact count of how many pairs will be on your load."
+    },
+    {
+      "externalSku": "SSW-TL-336",
+      "title": "Dollar General",
+      "sourcePrice": "$8,995",
+      "priceBasis": "multiple configurations / quote required",
+      "specifications": {
+        "Program": "General Merchandise",
+        "Load Type": "Truckload",
+        "Pallet Count": "26",
+        "Ships From": "Multiple Locations",
+        "Availability": "Call for details",
+        "Piece per Load": "Call for details",
+        "Pallet Height": "Call for details"
+      },
+      "sourceDescription": "We offer truckloads from 17 Dollar General distribution locations nationwide, with pricing ranging from $8,995 to $9,995, depending on the pickup location. You’re welcome to arrange pickup, or we can coordinate shipping directly to your facility.\nNebraska (68008), Missouri (65251), Oklahoma (73401), Colorado (80010)\nIndiana (46592), South Carolina (29353), Georgia (30233), Florida (32615)\nOhio (43701), New York (12010), Pennsylvania (19507), Virginia (24592)\nCalifornia (93243), Wisconsin (53546), Mississippi (38751), Arkansas (72117)\nTexas (75605)"
+    },
+    {
+      "externalSku": "SSW-TL-500",
+      "title": "Beverage Load",
+      "sourcePrice": "$6,725",
+      "priceBasis": "multiple configurations / quote required",
+      "specifications": {
+        "Program": "Beverage Load",
+        "Load Type": "Truckload",
+        "Pallet Count": "24",
+        "Ships From": "Texas",
+        "Availability": "Weekly",
+        "Piece per Load": "Call for details",
+        "Pallet Height": "5 ft."
+      },
+      "sourceDescription": "Each Beverage load is different and can contain a mix of Soda, Gatorade, Teas and energy drinks. You will know the contents of the load before you buy.\n$6,725 - $7,500"
+    },
+    {
+      "externalSku": "SSW-TL-644",
+      "title": "Amazon Apparel",
+      "sourcePrice": "$1.30",
+      "priceBasis": "per item",
+      "specifications": {
+        "Program": "Clothing",
+        "Load Type": "Truckload",
+        "Pallet Count": "26",
+        "Ships From": "North Carolina",
+        "Availability": "Weekly",
+        "Piece per Load": "23,000+",
+        "Pallet Height": "6ft."
+      },
+      "sourceDescription": "$1.30 a piece.\nAll clothing in these loads are in poly bags (green stripe). Great for resellers, discount stores, and pallet sales.\nAmazon SDF9 facility."
+    },
+    {
+      "externalSku": "SSW-TL-817",
+      "title": "Target Mix Apparel",
+      "sourcePrice": "$1.29",
+      "priceBasis": "per item",
+      "specifications": {
+        "Program": "T@rget Mix Apparel",
+        "Load Type": "Truckload",
+        "Pallet Count": "24",
+        "Ships From": "North Carolina",
+        "Availability": "Weekly",
+        "Piece per Load": "Varies",
+        "Pallet Height": "Varies"
+      },
+      "sourceDescription": "Mixed Apparel at $1.29 per piece\n24 - 60 Pallets"
+    },
+    {
+      "externalSku": "SSW-TL-824",
+      "title": "Target Mix Shoes",
+      "sourcePrice": "$2.20",
+      "priceBasis": "per item",
+      "specifications": {
+        "Program": "T@rget Mixed Shoes",
+        "Load Type": "Truckload",
+        "Pallet Count": "24",
+        "Ships From": "North Carolina",
+        "Availability": "Weekly",
+        "Piece per Load": "Varies",
+        "Pallet Height": "Varies"
+      },
+      "sourceDescription": "$2.20 per piece\n24-60 Pallets"
+    }
+  ]
+}

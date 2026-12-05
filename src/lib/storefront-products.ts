@@ -14,13 +14,13 @@ export const CARD_SELECT = {
 } as const;
 
 export const getHomeInventory = cachedPublic(() => db.lot.findMany({
-  where: { status: "ACTIVE" },
-  select: { id: true, priceCents: true, msrpCents: true, createdAt: true, lotSize: true },
+  where: { status: { in: ["ACTIVE", "QUOTE_ONLY"] } },
+  select: { id: true, status: true, priceCents: true, msrpCents: true, createdAt: true, lotSize: true },
   orderBy: [{ createdAt: "desc" }, { id: "desc" }],
 }), "home-inventory", 60);
 
 export const getPublicCards = cachedPublic((ids: string[]) => db.lot.findMany({
-  where: { id: { in: ids }, status: { in: ["ACTIVE", "SOLD_OUT"] } }, select: CARD_SELECT,
+  where: { id: { in: ids }, status: { in: ["ACTIVE", "QUOTE_ONLY", "SOLD_OUT"] } }, select: CARD_SELECT,
 }), "product-cards", 60);
 
 export const getRecentlySoldCards = cachedPublic(() => db.lot.findMany({
@@ -28,7 +28,7 @@ export const getRecentlySoldCards = cachedPublic(() => db.lot.findMany({
 }), "recently-sold", 60);
 
 export const getRelatedCards = cachedPublic((categoryId: string, lotId: string) => db.lot.findMany({
-  where: { categoryId, status: "ACTIVE", NOT: { id: lotId } }, select: CARD_SELECT,
+  where: { categoryId, status: { in: ["ACTIVE", "QUOTE_ONLY"] }, NOT: { id: lotId } }, select: CARD_SELECT,
   orderBy: [{ featured: "desc" }, { createdAt: "desc" }, { id: "desc" }], take: 4,
 }), "related-products", 60);
 
@@ -63,7 +63,7 @@ export const getBrowseProducts = cachedPublic(async (where: Prisma.LotWhereInput
 
 /** Shared by product HTML and metadata; personalized queries stay outside this cache. */
 export const getPublicLot = cache(cachedPublic((slug: string) => db.lot.findUnique({
-  where: { slug, status: { not: "DRAFT" } },
+  where: { slug, status: { in: ["ACTIVE", "QUOTE_ONLY", "SOLD_OUT"] } },
   include: {
     category: true, subcategory: true,
     seller: { include: { _count: { select: { lots: { where: { status: "ACTIVE" } }, reviews: true } } } },

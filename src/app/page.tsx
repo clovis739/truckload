@@ -5,6 +5,7 @@ import { getPublicStore as getStore } from "@/lib/store";
 import { LotCard } from "@/components/LotCard";
 import { Photo } from "@/components/Photo";
 import { PHOTOS, LOT_SIZE_PHOTOS } from "@/content/photos";
+import { homeHeroPhoto } from "@/content/home-hero";
 import { SiteImage } from "@/components/content/SiteImage";
 import { HeroBackground } from "@/components/content/HeroBackground";
 import { HeroMockups } from "@/components/content/HeroMockups";
@@ -24,7 +25,9 @@ import { pageMetadata } from "@/lib/seo";
 import { getI18n } from "@/i18n/server";
 import { SiteFaq } from "@/components/content/SiteFaq";
 import { GoogleReviews } from "@/components/content/GoogleReviews";
+import { SampleCustomerReviews } from "@/components/content/SampleCustomerReviews";
 import { Pager, pageCount, pageParam } from "@/components/ui/Pager";
+import { RevealGrid } from "@/components/browse/RevealGrid";
 
 export const dynamic = "force-dynamic";
 
@@ -80,7 +83,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
     getPublishedGuides(),
   ]);
   // Small cached summaries drive statistics and selection; full cards are fetched only for the displayed lots.
-  const inStock = active.length;
+  const listed = active.length;
+  const inStock = active.filter(lot => lot.status === "ACTIVE" && lot.priceCents > 0).length;
   const newThisWeek = active.filter(lot => lot.createdAt >= weekAgo).length;
   const retailValue = active.reduce((sum, lot) => sum + lot.msrpCents, 0);
   const home = settings.home;
@@ -89,17 +93,25 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
   const visit = [[biz.addressStreet, biz.addressCity, biz.addressRegion].filter(Boolean).join(", "), biz.hours].filter(Boolean).join(" · ");
   const sec = home.sections;
   // "Recently added": every in-stock lot, newest first, paginated with ?recent=.
-  const recentPage = pageParam(sp.recent, pageCount(inStock, HOME_PER_PAGE));
+  const recentPage = pageParam(sp.recent, pageCount(listed, HOME_PER_PAGE));
   const recentSummaries = active.slice((recentPage - 1) * HOME_PER_PAGE, recentPage * HOME_PER_PAGE);
-  // "Best value": in-stock lots priced lowest against their manifest retail (not the first page of new ones), paginated with ?value=.
+  // "Best value": published, priced truckloads, excluding the first recently-added page.
   const newest = new Set(active.slice(0, HOME_PER_PAGE).map((l) => l.id));
-  const valueAll = active.filter((l) => !newest.has(l.id)).sort((a, b) => a.priceCents / a.msrpCents - b.priceCents / b.msrpCents);
+  const valueAll = active.filter((l) => l.status === "ACTIVE" && l.lotSize === "TRUCKLOAD" && l.priceCents > 0 && !newest.has(l.id)).sort((a, b) => (a.priceCents / a.msrpCents - b.priceCents / b.msrpCents) || a.priceCents - b.priceCents);
   const valuePage = pageParam(sp.value, pageCount(valueAll.length, HOME_PER_PAGE));
   const valueSummaries = valueAll.slice((valuePage - 1) * HOME_PER_PAGE, valuePage * HOME_PER_PAGE);
-  const cards = await getPublicCards([...new Set([...recentSummaries, ...valueSummaries].map(l => l.id))]);
+  // Hero/phone previews stay populated with the newest purchasable products, independent of grid pagination.
+  const showcaseSummaries = active.filter(lot => lot.status === "ACTIVE" && lot.priceCents > 0).slice(0, 4);
+  const cards = await getPublicCards([...new Set([...recentSummaries, ...valueSummaries, ...showcaseSummaries].map(l => l.id))]);
   const cardById = new Map(cards.map(l => [l.id, l]));
   const recent = recentSummaries.flatMap(l => { const card = cardById.get(l.id); return card ? [card] : []; });
   const bestValue = valueSummaries.flatMap(l => { const card = cardById.get(l.id); return card ? [card] : []; });
+  const showcase = showcaseSummaries.flatMap(l => { const card = cardById.get(l.id); return card ? [card] : []; });
+  const populatedCategories = categories.filter(category => category.lotCount > 0).sort((a, b) => b.lotCount - a.lotCount);
+  const heroLinks = [...new Map([
+    ...home.heroLinks.filter(link => !["/pallets", "/case-packs"].includes(link.href)),
+    ...populatedCategories.slice(0, 4).map(category => ({ label: t(category.name), href: `/c/${category.slug}` })),
+  ].map(link => [link.href, link])).values()];
   // Each section's pager keeps the other section's page.
   const keep = { recent: recentPage > 1 ? recentPage : undefined, value: valuePage > 1 ? valuePage : undefined };
   const sizeCount = (k: string) => active.filter(lot => lot.lotSize === k).length;
@@ -170,7 +182,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
             ) : (
               <p className="card p-6 text-center text-muted">{t("No lots in stock right now. New pallets are listed every week.")}</p>
             )}
-            <Pager base="/" params={keep} param="recent" hash="recently-added" page={recentPage} perPage={HOME_PER_PAGE} total={inStock} className="mt-8" />
+            <Pager base="/" params={keep} param="recent" hash="recently-added" page={recentPage} perPage={HOME_PER_PAGE} total={listed} className="mt-8" />
           </section>
         );
       case "lotSizes":
@@ -197,7 +209,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
           <section key={key} >
             <div className="container-pp py-12">
               <Head title={s.title} subtitle={s.subtitle} link={<Link href={lh("/categories")} className="text-sm font-semibold text-signal-dark hover:underline">{t("All categories")}<NextIcon /></Link>} />
-              <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+              <RevealGrid className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
                 {categories.map((c) => (
                   <Link key={c.id} href={lh(`/c/${c.slug}`)} className="group card flex items-center gap-3 p-3 transition">
                     <div className="pp-img h-14 w-14 shrink-0 rounded-xl"><SiteImage src={categoryImage(c)} alt="" width={56} ratio={1} sizes="56px" className="h-full w-full" /></div>
@@ -207,7 +219,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
                     </div>
                   </Link>
                 ))}
-              </div>
+              </RevealGrid>
             </div>
           </section>
         );
@@ -348,23 +360,25 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
             )}
           </div>
           <div className="relative min-w-0">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-navy shadow-[0_8px_24px_rgba(0,55,112,0.08),0_24px_60px_rgba(0,55,112,0.12)]">
-              <HeroBackground refStr={home.heroPhoto} sizes="(max-width: 1023px) 100vw, 640px" />
-              <div aria-hidden className="absolute inset-0 bg-linear-to-t from-navy/40 via-transparent to-transparent" />
-              {recent[0] && (
-                <Link href={lh(`/lots/${recent[0].slug}`)} className="absolute bottom-4 right-4 inline-flex sm:hidden max-w-[calc(100%-2rem)] items-center gap-2 rounded-full bg-white/95 px-4 py-2.5 text-sm text-ink shadow-[0_8px_24px_rgba(0,55,112,0.12)] hover:text-signal-dark">
-                  <span className="truncate">{recent[0].title}</span>
-                  <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
-                </Link>
-              )}
+            <div className="relative" data-hero-products>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-navy shadow-[0_8px_24px_rgba(0,55,112,0.08),0_24px_60px_rgba(0,55,112,0.12)]">
+                <HeroBackground refStr={homeHeroPhoto(home.heroPhoto)} sizes="(max-width: 1023px) 100vw, 640px" />
+                <div aria-hidden className="pointer-events-none absolute inset-0 bg-navy/30" />
+                {showcase[0] && (
+                  <Link href={lh(`/lots/${showcase[0].slug}`)} className="absolute bottom-4 right-4 inline-flex sm:hidden max-w-[calc(100%-2rem)] items-center gap-2 rounded-full bg-white/95 px-4 py-2.5 text-sm text-ink shadow-[0_8px_24px_rgba(0,55,112,0.12)] hover:text-signal-dark">
+                    <span className="truncate">{showcase[0].title}</span>
+                    <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
+                  </Link>
+                )}
+              </div>
+              <HeroMockups lots={showcase} inStock={inStock} newThisWeek={newThisWeek} />
             </div>
-            <HeroMockups lots={recent} inStock={inStock} newThisWeek={newThisWeek} />
-            {home.heroLinks.length > 0 && (
-              <div className={`mt-4 flex flex-wrap gap-2 text-sm ${recent.length > 1 ? "sm:mt-14 sm:max-w-[calc(100%-300px)] lg:max-w-[calc(100%-310px)]" : ""}`}>
-                {home.heroLinks.map((l, i) => (
+            {heroLinks.length > 0 && (
+              <nav aria-label={t("Browse inventory")} data-hero-chips className={`mt-5 flex flex-wrap gap-2 text-sm ${showcase.length > 1 ? "sm:mt-14" : ""}`}>
+                {heroLinks.map((l, i) => (
                   <SmartLink key={`${l.href}-${i}`} href={l.href} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-ink hover:border-signal hover:text-signal-dark">{l.label}</SmartLink>
                 ))}
-              </div>
+              </nav>
             )}
           </div>
         </div>
@@ -373,6 +387,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
       {units.map(renderUnit)}
 
       <GoogleReviews business={settings.business} />
+      <SampleCustomerReviews />
 
       {/* Navy "talk to a person" band, the reference site's closing call to action. */}
       <section className="container-pp py-12">
@@ -396,7 +411,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ r
           </div>
         </div>
       </section>
-      <HomeAppSection lots={recent} categories={categories} brand={biz.name || store.name} />
+      <HomeAppSection lots={showcase} categories={populatedCategories} brand={biz.name || store.name} />
       <SiteFaq page="home" />
     </>
   );

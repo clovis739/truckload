@@ -24,6 +24,7 @@ const STATUS: Record<string, [Tone, string]> = {
   DRAFT: ["muted", "Draft"],
   // lots
   ACTIVE: ["moss", "Active"],
+  QUOTE_ONLY: ["amber", "Quote only"],
   SOLD_OUT: ["ink", "Sold out"],
   // orders
   PENDING: ["signal", "Pending"],
