@@ -8,7 +8,7 @@ async function main() {
   if(!key||!secret||!cloud)throw Error('Cloudinary credentials are incomplete');
   const folder=(process.env.CLOUDINARY_FOLDER||'truckload').replace(/^\/+|\/+$/g,'');
   if(!/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/.test(folder))throw Error('Invalid project folder');
-  console.log(JSON.stringify({credentialsConfigured:true,projectFolder:folder,localCatalogDelivery:process.env.NEXT_PUBLIC_IMAGE_DELIVERY!=='cdn'}));
+  console.log(JSON.stringify({credentialsConfigured:true,projectFolder:folder,localCatalogDelivery:true}));
   if(!process.argv.includes('--test-upload'))return;
   const sign=params=>createHash('sha1').update(Object.keys(params).sort().map(name=>`${name}=${params[name]}`).join('&')+secret).digest('hex');
   const leaf=`connection-check-${randomUUID()}`;

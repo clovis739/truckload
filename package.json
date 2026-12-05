@@ -53,7 +53,6 @@
     "pricing:check": "node --import tsx scripts/check-product-pricing.ts",
     "emails:logos:check": "node --import tsx scripts/check-payment-emails.mjs",
     "email:preview": "node --import tsx scripts/preview-emails.ts",
-    "images:cdn:prepare": "node scripts/prepare-image-cdn.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
     "truckloads:fetch": "node scripts/fetch-all-truckloads.mjs",
     "truckloads:preview": "node --env-file=.env --import tsx scripts/import-all-truckloads.ts",

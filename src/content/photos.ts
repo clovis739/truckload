@@ -7,8 +7,6 @@ import { displayImage } from "@/lib/mediaUrls";
 export type StockPhoto = {
   id: string;
   src: string;
-  /** Verified Cloudinary copy; original local path stays available for audits. */
-  cdnSrc?: string;
   sourceUrl: string;
   alt: string;
   by: string;
@@ -382,6 +380,5 @@ export function photoKeyFor(key: string, map?: Record<string, PhotoKey>): PhotoK
 
 /** Local representative image. Layout cropping is handled by the image component. */
 export function photoSrc(photo: StockPhoto, _width = 800, _ratio?: number) {
-  const source = process.env.NEXT_PUBLIC_IMAGE_DELIVERY === "cdn" ? photo.cdnSrc ?? photo.src : photo.src;
-  return displayImage(source, _width);
+  return displayImage(photo.src, _width);
 }

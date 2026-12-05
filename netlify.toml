@@ -10,7 +10,6 @@
   # Don't let Netlify's default telemetry prompt or cache issues block the build.
   NEXT_TELEMETRY_DISABLED = "1"
   APP_URL = "https://primesourceliquidators.com"
-  NEXT_PUBLIC_IMAGE_DELIVERY = "local"
   CLOUDINARY_FOLDER = "truckload"
   # The site URL is public in canonical links, feeds and emails. Keep credential scanning enabled.
   SECRETS_SCAN_OMIT_KEYS = "APP_URL"

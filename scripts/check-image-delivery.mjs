@@ -17,8 +17,9 @@ const React = require("react");
 globalThis.React = React;
 const { renderToStaticMarkup } = require("react-dom/server");
 Module._load = original;
-const mapping = JSON.parse(await readFile(new URL("../src/content/project-image-cdn.json", import.meta.url), "utf8"));
-const [local, cdn] = Object.entries(mapping)[0];
+const local = PHOTOS.heroWarehouse.src;
+// Admin-uploaded CDN photos remain supported independently of the bundled catalog.
+const cdn = 'https://res.cloudinary.com/example/image/upload/v1/truckload/lots/uploaded.jpg';
 const lot = { slug: "cdn-test", title: "Test product", images: local };
 delete process.env.NEXT_PUBLIC_IMAGE_DELIVERY;
 assert.equal(lotImages(lot)[0].src, local, "Product images use our own domain by default");
@@ -29,7 +30,7 @@ assert.ok(localHtml.includes(`src="${optOf(local, 480)}"`), "Local images use th
 assert.ok(localHtml.includes(`${optOf(local, 480)} 480w`) && localHtml.includes(`${optOf(local, 960)} 960w`), "Local images offer a WebP srcset");
 assert.ok(!localHtml.includes("res.cloudinary.com"), "Local delivery does not request the CDN");
 process.env.NEXT_PUBLIC_IMAGE_DELIVERY = "cdn";
-assert.equal(lotImages(lot)[0].src, cdn);
+assert.equal(lotImages(lot)[0].src, local, "Obsolete deployment flags cannot redirect bundled products to Cloudinary");
 assert.equal(lotImages(lot)[0].sourceSrc, local);
 assert.deepEqual(parseImages(local), [local], "Admin storage and Merchant image validation retain original paths");
 assert.equal(lotImages({ ...lot, images: "/images/new-unmapped.webp" })[0].src, "/images/new-unmapped.webp");
@@ -55,13 +56,19 @@ assert.ok(html.includes('sizes="320px"'));
 assert.ok(html.includes('loading="lazy"'));
 assert.ok(!html.includes("/_next/image"));
 const stock = renderToStaticMarkup(React.createElement(Photo, { photo: PHOTOS.heroWarehouse, width: 800 }));
-assert.ok(stock.includes("https://res.cloudinary.com/"));
+assert.ok(!stock.includes("https://res.cloudinary.com/"));
 assert.ok(!stock.includes("/_next/image"));
-for (const photo of Object.values(PHOTOS)) assert.ok(photoSrc(photo).startsWith("https://res.cloudinary.com/"), "Every stock image has a CDN copy");
+for (const photo of Object.values(PHOTOS)) assert.ok(photoSrc(photo).startsWith("/images/"), "Stock images stay local even when a legacy CDN flag is set");
+const catalog = JSON.parse(await readFile(new URL('../prisma/owned-catalog.json',import.meta.url),'utf8'));
+for(const product of catalog.products){
+  const gallery=lotImages(product);
+  assert.ok(gallery.length>0);
+  for(const photo of gallery)assert.ok(photo.src.startsWith('/images/'),`Nonlocal catalog image: ${product.slug}`);
+}
 const lighting = JSON.parse(await readFile(new URL("../src/content/photo-lighting.json", import.meta.url), "utf8"));
-const corrected = Object.keys(lighting).find(path => mapping[path]);
-if (corrected) assert.ok(renderToStaticMarkup(React.createElement(ProductPhoto, { src: mapping[corrected], sourceSrc: corrected })).includes("brightness("), "Preserve existing brightness corrections");
+const corrected = Object.keys(lighting)[0];
+if (corrected) assert.ok(renderToStaticMarkup(React.createElement(ProductPhoto, { src: corrected, sourceSrc: corrected })).includes("brightness("), "Preserve existing brightness corrections");
 const card = await readFile(new URL("../src/components/LotCard.tsx", import.meta.url), "utf8");
 assert.equal((card.match(/<Link/g) ?? []).length, (card.match(/<Link prefetch=\{false\}/g) ?? []).length);
 delete process.env.NEXT_PUBLIC_IMAGE_DELIVERY;
-console.log(`Image delivery checks passed: local product and stock delivery by default, ${Object.keys(mapping).length} optional CDN paths, responsive HTML, bounded/idempotent transforms, local fallback, brightness and disabled card prefetch.`);
+console.log(`Image delivery checks passed: all ${catalog.products.length} catalog products and stock images stay local despite legacy CDN flags; responsive HTML, independent admin uploads, transforms, brightness and disabled card prefetch preserved.`);

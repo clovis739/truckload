@@ -4,7 +4,7 @@ The 369 retained products are stored in the application's own database. The stor
 
 All current product photographs are bundled under `public/images/`. The last two Cloudinary image references were copied, validated and replaced with local paths. Static files are included in the deployment, so `/images/products/<file>` becomes `https://primesourceliquidators.com/images/products/<file>` on the connected domain.
 
-Image delivery defaults to these local files. `NEXT_PUBLIC_IMAGE_DELIVERY=cdn` explicitly opts into the pre-existing verified Cloudinary copies; the deployment configuration uses `local`. Future admin uploads still use the configured upload storage service; this migration covers the current catalog.
+Catalog and stock images always use local files on our domain. The former CDN switch and mappings were removed; even a leftover `NEXT_PUBLIC_IMAGE_DELIVERY=cdn` hosting setting cannot reactivate the shared Cloudinary copies. Future admin uploads still use their configured persistent storage service; this migration covers bundled images. See `LOCAL-IMAGE-DELIVERY.md` for the shared-folder audit.
 
 `prisma/owned-catalog.json` is a portable export containing product descriptions, prices, quantities, SKUs, classifications, image paths and manifests. It contains no customer accounts or order history. The prepared `prisma/fresh-catalog.json` snapshot is synchronized to it. Database update rollback information is retained under ignored `tmp/product-localization-1796266048548.json`.
 

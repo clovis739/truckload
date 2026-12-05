@@ -1,5 +1,7 @@
 # Hosting usage reduction
 
+Historical record: the CDN mapping described below has been retired. Bundled product and stock images now always use same-domain local files and generated WebP sizes; the CDN-map preparation command was removed. Follow `LOCAL-IMAGE-DELIVERY.md` for current behavior. Cloudinary remains available only for separately configured admin uploads.
+
 Implemented on 2026-10-10:
 
 - 2,845 hash-verified local image paths resolve to their previously uploaded Cloudinary copies for product cards, galleries, cart/checkout covers and order thumbnails. No database image values were changed.
