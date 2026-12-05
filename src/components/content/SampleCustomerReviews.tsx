@@ -6,7 +6,7 @@ import {ReviewScroller} from './ReviewScroller';
 
 
 export async function SampleCustomerReviews({className='container-pp py-10'}:{className?:string}){
-  if(process.env.NODE_ENV!=='development')return null;
+  // if(process.env.NODE_ENV!=='development')return null;
   const t=await getT();
   return <section data-sample-reviews className={className}>
     <h2 className="text-balance text-2xl font-bold text-ink">{t(' Customer reviews')}</h2>
