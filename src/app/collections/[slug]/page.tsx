@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     title: c.seoTitle ?? c.title,
     description: c.seoDescription ?? `${t(c.tagline)} ${t("A curated collection of manifested liquidation lots, updated as new pallets are listed.")}`,
     path: `/collections/${slug}`,
+    noIndex: (await collectionTotal(slug)) === 0,
   });
 }
 

@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     title: t("{name} liquidation pallets for sale", { name: t(c.name) }),
     description: `${t(c.blurb)} ${t("{n} {name} lots available now — manifested pallets, truckloads and case packs at fixed prices.", { n: c._count.lots, name: t(c.name).toLowerCase() })}`,
     path: `/c/${slug}`,
+    noIndex: c.hidden || c._count.lots === 0,
   });
 }
 
@@ -33,7 +34,7 @@ const lotInclude = { category: true, seller: true } as const;
 
 // Public catalogue reads, cached 5 minutes and cleared whenever lots or categories change (see src/lib/public-cache.ts).
 const categoryMeta = cachedPublic((slug: string) =>
-  db.category.findUnique({ where: { slug }, select: { name: true, blurb: true, _count: { select: { lots: { where: { status: "ACTIVE" } } } } } }), "category-meta");
+  db.category.findUnique({ where: { slug }, select: { name: true, blurb: true, hidden: true, _count: { select: { lots: { where: { status: "ACTIVE" } } } } } }), "category-meta");
 const categoryBySlug = cachedPublic((slug: string) =>
   db.category.findUnique({
     where: { slug },

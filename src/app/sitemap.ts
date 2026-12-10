@@ -9,6 +9,8 @@ import { blogCategories, categorySlug } from "@/lib/blog";
 import { getHelpArticles, getLegalPages, getPublishedGuides, getPublishedPages, getPublishedPosts, type ContentArticle } from "@/lib/content";
 import { LATEST_ORDER_SELECT, SOLD_INDEX_DAYS, lotIndexable } from "@/lib/seo";
 import { requestSiteUrl } from "@/lib/site-url";
+import { isSitemapPath } from "@/lib/sitemap-policy";
+import retiredProductPaths from '@/content/retired-product-paths.json';
 
 export const dynamic = "force-dynamic";
 
@@ -60,7 +62,7 @@ const later = (a: Date, b?: Date | null) => (b && b > a ? b : a);
 /** Assigned product photos only (stock/fallback photos are never listed). */
 const uploadedPhotos = (images: string, base: string) =>
   cleanProductPhotos(images)
-    .filter((s) => isLotPhotoUrl(s) || /^\/images\/products\/(?:clean-)?[a-f0-9]{16}\.(?:webp|png)$/i.test(s))
+    .filter((s) => isLotPhotoUrl(s) || /^\/images\/products\/(?:clean-)?[a-f0-9]{16,64}\.(?:jpe?g|webp|png|avif)$/i.test(s))
     .map((s) => (s.startsWith("/") ? `${base}${s}` : s));
 
 const getSitemapInventory = cachedPublic(async () => {
@@ -114,12 +116,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [candidates, categories, listingDates, collectionDates] = await getSitemapInventory();
 
   const now = Date.now();
-  const lots = candidates.filter((l) => lotIndexable(l, now));
+  const lots = candidates.filter((l) => lotIndexable(l, now) && !Object.hasOwn(retiredProductPaths,l.slug));
 
   // Category pages list active lots: lastModified = newest active lot in the category.
   const catUpdated = new Map<string, Date>();
   for (const l of lots) {
-    if (l.status !== "ACTIVE" && l.status !== "QUOTE_ONLY") continue;
+    if (l.status !== "ACTIVE") continue;
     const prev = catUpdated.get(l.category.slug);
     if (!prev || prev < l.createdAt) catUpdated.set(l.category.slug, l.createdAt);
   }
@@ -135,12 +137,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
 
   const translated: Entry[] = [
-    ...STATIC.map((s, i) => ({
+    ...STATIC.flatMap((s, i) => s.path && s.listing && !listingDates[i] ? [] : [{
       url: `${base}${s.path || "/"}`,
       lastModified: s.listing ? listingDates[i]?.createdAt : s.path === "/blog" ? date(latestPost) : undefined,
-    })),
-    ...categories.map((c) => ({ url: `${base}/c/${c.slug}`, lastModified: catUpdated.get(c.slug) })),
-    ...COLLECTIONS.map((c, i) => ({ url: `${base}/collections/${c.slug}`, lastModified: collectionDates[i]?.createdAt })),
+    }]),
+    ...categories.filter(c=>catUpdated.has(c.slug)).map((c) => ({ url: `${base}/c/${c.slug}`, lastModified: catUpdated.get(c.slug) })),
+    ...COLLECTIONS.flatMap((c, i) => collectionDates[i] ? [{ url: `${base}/collections/${c.slug}`, lastModified: collectionDates[i]?.createdAt }] : []),
   ].flatMap(bilingual);
 
   // Lot pages are English only in the sitemap: their titles and descriptions are not translated, so the /es copies
@@ -158,11 +160,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...translated,
     ...lotEntries,
     ...posts.map((p) => ({ url: `${base}/blog/${p.slug}`, lastModified: date(p.updated ?? p.date) })),
-    ...blogCats.map((c) => ({ url: `${base}/blog/category/${categorySlug(c)}` })),
+    ...blogCats.filter(c=>posts.some(p=>p.category===c)).map((c) => ({ url: `${base}/blog/category/${categorySlug(c)}` })),
     ...help.map((h) => ({ url: `${base}/help/${h.slug}`, lastModified: date(h.updated ?? h.date) })),
     ...guides.map((g) => ({ url: `${base}/guides/${g.slug}`, lastModified: date(g.updated ?? g.date) })),
     ...legal.map((l) => ({ url: `${base}/legal/${l.slug}`, lastModified: date(l.updated ?? l.date) })),
     ...pages.map((pg) => ({ url: `${base}/p/${pg.slug}`, lastModified: date(pg.updated ?? pg.date) })),
   ];
-  return [...new Map(out.map((entry) => [entry.url, entry])).values()];
+  const canonical=out.filter(entry=>{const url=new URL(entry.url);return url.origin===new URL(base).origin&&isSitemapPath(url.pathname+url.search+url.hash);});
+  return [...new Map(canonical.map((entry) => [entry.url, entry])).values()];
 }
