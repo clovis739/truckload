@@ -57,7 +57,9 @@
     "truckloads:fetch": "node scripts/fetch-all-truckloads.mjs",
     "truckloads:preview": "node --env-file=.env --import tsx scripts/import-all-truckloads.ts",
     "truckloads:import": "node --env-file=.env --import tsx scripts/import-all-truckloads.ts --apply",
-    "images:check": "node --import tsx scripts/check-image-delivery.mjs"
+    "images:check": "node --import tsx scripts/check-image-delivery.mjs",
+    "seo:indexnow": "node --env-file=.env scripts/indexnow-submit.mjs",
+    "seo:check": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

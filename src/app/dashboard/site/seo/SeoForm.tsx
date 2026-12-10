@@ -62,7 +62,12 @@ export function SeoForm({ initial, host, aiAllowed }: { initial: SeoSettings; ho
             <FormSection title="Description" description="The snippet under your title in search results. Aim for 120–160 characters.">
               <Text f={f} path="defaultDescription" label="Default description" rows={3} max={200} ideal={[120, 160]} />
               <Text f={f} path="googleVerification" label="Google Search Console verification" placeholder="e.g. AbC123…" max={100} hint="In Search Console choose the “HTML tag” method and paste only the content value. Leave empty if you verify by DNS." />
+              <Text f={f} path="bingVerification" label="Bing Webmaster Tools verification (Microsoft)" placeholder="e.g. 1A2B3C4D5E…" max={100} hint="In Bing Webmaster Tools choose “HTML Meta Tag” and paste only the content value of msvalidate.01. Bing also powers Copilot, ChatGPT search and DuckDuckGo. Or import the site from Google Search Console instead." />
+              <Text f={f} path="yandexVerification" label="Yandex Webmaster verification" placeholder="Optional" max={100} hint="Only the content value of the yandex-verification meta tag." />
               <Text f={f} path="gaMeasurementId" label="Google Analytics Measurement ID" placeholder="G-AB12CD34EF" max={24} hint="In Google Analytics: Admin → Data streams → your web stream → Measurement ID. Leave empty to turn analytics off. Signed-in staff are never tracked." />
+            </FormSection>
+            <FormSection title="Keywords" description="Search phrases your buyers use. Bing reads these; Google ranks on the words in your page text, so use the same phrases in your lot titles, category blurbs and posts.">
+              <Text f={f} path="keywords" label="Keywords (comma-separated)" rows={3} max={1200} placeholder="liquidation pallets, amazon return pallets, wholesale truckloads, …" hint="Leave empty to use the built-in list (liquidation pallets, Amazon/Target/Walmart return pallets, truckloads, bin store inventory and more)." />
             </FormSection>
             <FormSection title="Social image" description="Shown when a link to your site is shared (Facebook, LinkedIn, WhatsApp, X). Best at 1200×630.">
               <MediaField f={f} path="ogImage" label="Default social image" hint="Leave empty to use the generated image with your logo." />

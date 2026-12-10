@@ -4,7 +4,7 @@ import { cachedPublic } from "@/lib/public-cache";
 import { LotCard } from "@/components/LotCard";
 import { COLLECTIONS } from "@/lib/collections";
 import { TrendingUp } from "lucide-react";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, listPageJsonLd, pageMetadata } from "@/lib/seo";
 import { NextIcon } from "@/components/Icons";
 import { Pager, pageCount, pageParam } from "@/components/ui/Pager";
 import { getBrand } from "@/lib/brand";
@@ -42,6 +42,7 @@ export default async function Trending({ searchParams }: { searchParams: Promise
 
   return (
     <>
+      <JsonLd data={listPageJsonLd(t("Trending lots"), lh("/trending"), mostViewed.map((l) => ({ name: l.title, path: lh(`/lots/${l.slug}`) })))} />
     <PageHero bg="warehouseBig" size="sm" title={t("Trending on {brand}", { brand })} subtitle={t("What resellers are looking at, saving and searching for this week.")} />
     <div className="container-pp space-y-14 py-10">
 

@@ -1,0 +1,61 @@
+{
+  "mode": "apply",
+  "clothingListings": 28,
+  "updates": 5,
+  "unknownQuantitiesPreserved": 18,
+  "changes": [
+    {
+      "id": "cmxe6ucam0000jez4uzut9cm1",
+      "externalSku": "TLD-PL-15448756715795",
+      "title": "500 PC Lot - Women's Brand New Fashion Jeans – Assorted Styles & Sizes – Wholesale Pallet",
+      "units": 500,
+      "previousPriceCents": 1390000,
+      "previousUnitPriceCents": 2780,
+      "unitPriceCents": 1600,
+      "priceCents": 800000
+    },
+    {
+      "id": "cmxe6ucaq001gjez4tgcc5clz",
+      "externalSku": "TLL-TL-MDS3",
+      "title": "MEN'S DRESS SHIRTS PALLET",
+      "units": 300,
+      "previousPriceCents": 1270000,
+      "previousUnitPriceCents": 4233.333333333333,
+      "unitPriceCents": 1700,
+      "priceCents": 510000
+    },
+    {
+      "id": "cmxe6ucaq001hjez4by1s3mew",
+      "externalSku": "TLL-TL-MJN3",
+      "title": "NEW MEN'S JEANS PALLET",
+      "units": 360,
+      "previousPriceCents": 1468000,
+      "previousUnitPriceCents": 4077.777777777778,
+      "unitPriceCents": 1700,
+      "priceCents": 612000
+    },
+    {
+      "id": "cmxe6ucaq001ijez4dwj7q35r",
+      "externalSku": "TLL-TL-MPOL3",
+      "title": "MEN'S POLO SHIRT PALLET",
+      "units": 500,
+      "previousPriceCents": 1450000,
+      "previousUnitPriceCents": 2900,
+      "unitPriceCents": 1700,
+      "priceCents": 850000
+    },
+    {
+      "id": "cmxe6ucaq001jjez4usiigheg",
+      "externalSku": "TLL-TL-MST3",
+      "title": "NEW MEN'S SUITS PALLET",
+      "units": 100,
+      "previousPriceCents": 1540000,
+      "previousUnitPriceCents": 15400,
+      "unitPriceCents": 2000,
+      "priceCents": 200000
+    }
+  ],
+  "updatedAt": "2026-12-08T05:54:12.784Z",
+  "backup": "tmp/clothing-cleanup/unit-price-1796709249324",
+  "onlyPricesAndDescriptionsChanged": true
+}

@@ -5,8 +5,9 @@ import { cachedPublic } from "@/lib/public-cache";
 import { COLLECTIONS, getCollection } from "@/lib/collections";
 import { LotCard } from "@/components/LotCard";
 import { Pager, pageCount, pageParam } from "@/components/ui/Pager";
-import { JsonLd, breadcrumbJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd, faqJsonLd, itemListJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { getI18n } from "@/i18n/server";
+import { getBrand } from "@/lib/brand";
 
 type Params = Promise<{ slug: string }>;
 const PER_PAGE = 24;
@@ -17,8 +18,8 @@ export async function generateMetadata({ params }: { params: Params }) {
   const { t } = await getI18n();
   if (!c) return { title: t("Collection not found"), robots: { index: false } };
   return pageMetadata({
-    title: c.title,
-    description: `${t(c.tagline)} ${t("A curated collection of manifested liquidation lots, updated as new pallets are listed.")}`,
+    title: c.seoTitle ?? c.title,
+    description: c.seoDescription ?? `${t(c.tagline)} ${t("A curated collection of manifested liquidation lots, updated as new pallets are listed.")}`,
     path: `/collections/${slug}`,
   });
 }
@@ -40,19 +41,22 @@ export default async function CollectionPage({ params, searchParams }: { params:
   const { slug } = await params;
   const c = getCollection(slug);
   if (!c) notFound();
-  const { t, lh } = await getI18n();
+  const [{ t, lh }, brand] = await Promise.all([getI18n(), getBrand()]);
   const total = await collectionTotal(c.slug);
   const page = pageParam((await searchParams).page, pageCount(total, PER_PAGE));
   const lots = await collectionLots(c.slug, page);
   const others = COLLECTIONS.filter((x) => x.slug !== c.slug).slice(0, 4);
+  const faq = (c.faq ?? []).map((f) => ({ q: t(f.q), a: t(f.a) }));
 
   return (
     <>
       <JsonLd
         data={[
-          breadcrumbJsonLd([{ name: "Collections", path: "/collections" }, { name: c.title, path: `/collections/${c.slug}` }]),
-          itemListJsonLd(c.title, lots),
-        ]}
+          webPageJsonLd("CollectionPage", t(c.seoTitle ?? c.title), lh(`/collections/${c.slug}`), t(c.seoDescription ?? c.tagline)),
+          breadcrumbJsonLd([{ name: t("Collections"), path: lh("/collections") }, { name: t(c.title), path: lh(`/collections/${c.slug}`) }]),
+          itemListJsonLd(t(c.title), lots),
+          ...(faq.length ? [faqJsonLd(faq)] : []),
+        ].filter((x) => x !== null)}
       />
       <section style={{ background: `hsl(${c.hue} 45% 92%)` }}>
         <div className="container-pp py-12">
@@ -71,6 +75,37 @@ export default async function CollectionPage({ params, searchParams }: { params:
         ) : (
           <p className="card p-6 sm:p-10 text-center text-muted">{t("No lots in this collection right now.")}</p>
         )}
+        {(c.intro?.length || faq.length) ? (
+          <section className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+            {c.intro?.length ? (
+              <div className="min-w-0">
+                <h2 className="font-display text-xl font-bold">{t("About these lots")}</h2>
+                {c.intro.map((para) => <p key={para} className="mt-3 text-pretty leading-relaxed text-ink/80">{t(para)}</p>)}
+                {c.retailer && (
+                  <p className="mt-4 text-xs text-muted">
+                    {t("{brand} is an independent liquidation seller and is not affiliated with or endorsed by {retailer}. Retailer names describe where the goods came from.", { brand, retailer: c.retailer })}
+                  </p>
+                )}
+              </div>
+            ) : null}
+            {faq.length ? (
+              <div className="min-w-0">
+                <h2 className="font-display text-xl font-bold">{t("Common questions")}</h2>
+                <div className="mt-3 divide-y divide-line rounded-2xl border border-line bg-white">
+                  {faq.map((f) => (
+                    <details key={f.q} className="group p-4 [&_summary::-webkit-details-marker]:hidden">
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-3 font-semibold">
+                        <h3 className="min-w-0 text-[15px]">{f.q}</h3>
+                        <span aria-hidden className="mt-0.5 shrink-0 text-muted transition-transform group-open:rotate-45">+</span>
+                      </summary>
+                      <p className="mt-2 text-sm leading-relaxed text-ink/80">{f.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
         <h2 className="mb-4 mt-14 font-display text-xl font-bold">{t("More collections")}</h2>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {others.map((o) => (

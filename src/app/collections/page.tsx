@@ -5,7 +5,7 @@ import { COLLECTIONS } from "@/lib/collections";
 import { Photo } from "@/components/Photo";
 import { COLLECTION_PHOTOS, photoFor } from "@/content/photos";
 import { NextIcon } from "@/components/Icons";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, listPageJsonLd, pageMetadata } from "@/lib/seo";
 import { getI18n } from "@/i18n/server";
 import { PageHero } from "@/components/content/PageHero";
 
@@ -25,6 +25,7 @@ export default async function CollectionsPage() {
   const counts = await collectionCounts();
   return (
     <>
+      <JsonLd data={listPageJsonLd(t("Collections"), lh("/collections"), COLLECTIONS.map((c) => ({ name: t(c.title), path: lh(`/collections/${c.slug}`) })))} />
     <PageHero bg="storeShelf" size="sm" title={t("Collections")} subtitle={t("Curated groups of lots for specific store types, budgets and seasons.")} />
     <div className="container-pp py-10">
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

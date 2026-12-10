@@ -48,7 +48,7 @@ async function main() {
       for (const data of catalog.categories) { const c = await tx.category.create({ data }); categories.set(c.slug, c.id); }
       for (const { categorySlug, ...data } of catalog.subcategories) { const s = await tx.subcategory.create({ data: { ...data, categoryId: categories.get(categorySlug)! } }); subs.set(s.slug, s.id); }
       const manifests: Prisma.ManifestItemCreateManyInput[] = [];
-      const products: Prisma.LotCreateManyInput[] = catalog.products.map(({ categorySlug, subcategorySlug, manifest, images, ...data }: any) => {
+      const products: Prisma.LotCreateManyInput[] = catalog.products.map(({ categorySlug, subcategorySlug, manifest, images, tags, sourceMetadata, sourceVariants, ...data }: any) => {
         const id = randomUUID();
         for (const item of manifest) manifests.push({ ...item, lotId: id });
         return { ...data, id, source: '', views: 0, images: images.join('\n'), sellerId: seller.id, categoryId: categories.get(categorySlug)!, subcategoryId: subcategorySlug ? subs.get(subcategorySlug) : null };

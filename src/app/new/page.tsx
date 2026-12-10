@@ -2,7 +2,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { cachedPublic } from "@/lib/public-cache";
 import { LotCard } from "@/components/LotCard";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, listPageJsonLd, pageMetadata } from "@/lib/seo";
 import { Pager, pageCount, pageParam } from "@/components/ui/Pager";
 import { getI18n } from "@/i18n/server";
 import { PageHero } from "@/components/content/PageHero";
@@ -43,6 +43,7 @@ export default async function NewArrivals({ searchParams }: { searchParams: Prom
 
   return (
     <>
+      <JsonLd data={listPageJsonLd(t("New arrivals"), lh("/new"), lots.map((l) => ({ name: l.title, path: lh(`/lots/${l.slug}`) })))} />
     <PageHero bg="boxesOnPallets" size="sm" title={t("New arrivals")} subtitle={t("{n} lots listed in the last 14 days. Fresh lots sell fastest — check back daily.", { n: total })} />
     <div className="container-pp py-10">
 

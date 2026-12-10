@@ -323,6 +323,12 @@ export const seoSchema = z.object({
   ogImage: optStr,
   /** Google Search Console "HTML tag" verification code (only the content="…" value). */
   googleVerification: optStr,
+  /** Bing Webmaster Tools "HTML meta tag" code (msvalidate.01). Bing also feeds Copilot, ChatGPT search and DuckDuckGo. */
+  bingVerification: optStr,
+  /** Yandex Webmaster verification code. */
+  yandexVerification: optStr,
+  /** Comma-separated search phrases for the keywords meta tag (Bing reads it; Google ignores it). Empty = built-in list. */
+  keywords: optStr,
   /** Google Analytics 4 Measurement ID ("G-XXXXXXXXXX"). Empty = analytics off (unless NEXT_PUBLIC_GA_MEASUREMENT_ID is set). */
   gaMeasurementId: optStr.refine((v) => !v || /^G-[A-Z0-9]{4,20}$/i.test(v.trim()), "Use the Measurement ID, e.g. G-AB12CD34EF"),
 });
@@ -693,10 +699,10 @@ export const DEFAULTS: SettingsMap = {
     ],
   },
   seo: {
-    defaultTitle: "PalletPort — Wholesale liquidation pallets & truckloads",
+    defaultTitle: "Liquidation Pallets & Truckloads | PalletPort",
     titleTemplate: "%s · PalletPort",
     defaultDescription:
-      "Buy manifested liquidation pallets, truckloads and case packs at fixed prices — customer returns, shelf pulls and overstock shipped across the US.",
+      "Buy wholesale liquidation pallets and truckloads at fixed prices: Amazon, Target and Walmart returns and overstock for resellers, shipped from the US.",
     ogImage: "",
   },
 };

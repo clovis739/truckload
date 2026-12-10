@@ -31,12 +31,11 @@ import { RevealGrid } from "@/components/browse/RevealGrid";
 
 export const dynamic = "force-dynamic";
 
-const HOME_TITLE = "PalletPort — Truckload & Pallet Liquidation Deals";
-
 export async function generateMetadata() {
   const { seo } = await getSettings();
   return pageMetadata({
-    title: HOME_TITLE,
+    // Admin → SEO → Default title (keyword first, brand last), e.g. "Liquidation Pallets & Truckloads | Prime Source Liquidators".
+    title: seo.defaultTitle,
     absoluteTitle: true,
     description: seo.defaultDescription || undefined,
     path: "/",

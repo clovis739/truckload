@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-08T06:32:00.170Z",
+  "appliance": {
+    "externalSku": "REMEX-TL-10138979107128",
+    "units": 30,
+    "unitPriceCents": 30000,
+    "priceCents": 900000
+  },
+  "bulk": {
+    "externalSku": "TLL-TL-AMZBK2",
+    "incorrectUnitCountRemoved": true,
+    "unitPriceTargetCents": 15000,
+    "actualItemCountRequired": true,
+    "existingLotPriceCents": 1190000
+  },
+  "otherFieldsPreserved": true,
+  "backup": "tmp/clothing-cleanup/appliance-bulk-1796711517211"
+}

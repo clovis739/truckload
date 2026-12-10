@@ -53,6 +53,9 @@ import { JsonLd, breadcrumbJsonLd, lotIndexable, lotNumber, pageMetadata, produc
 
 type Params = Promise<{ slug: string }>;
 
+/** Snippets under ~110 characters waste search space: add a line saying what kind of lot this is. */
+const fillDescription = (text: string, more: string) => (text.length < 110 ? `${text} ${more}` : text);
+
 export async function generateMetadata({ params }: { params: Params }) {
   const { slug } = await params;
   const { t, locale, lh } = await getI18n();
@@ -95,7 +98,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   return pageMetadata({
     title: `${short}${suffix}`,
     absoluteTitle: true,
-    description: `${lead} ${cond}${retailBit} · ${priceBit} ${t("Ships from {place}.", { place: lot.shipsFrom })}`,
+    description: fillDescription(`${lead} ${cond}${retailBit} · ${priceBit} ${t("Ships from {place}.", { place: lot.shipsFrom })}`, t("Wholesale {category} liquidation lot for resellers, sold at one fixed price.", { category: lot.category ? t(lot.category.name).toLowerCase() : t("general merchandise") })),
     path: `/lots/${slug}`,
     image: `/lots/${slug}/opengraph-image`,
     imageAlt: lot.title,
@@ -147,7 +150,6 @@ export default async function LotPage({ params }: { params: Params }) {
   const facts: [string, string][] = [
     [t("Lot #"), lotNo],
     [t("SKU"), lot.sku],
-    ...(lot.sourceOriginalPriceCents ? [[t("Previous listed price"), money(lot.sourceOriginalPriceCents)] as [string, string]] : []),
     ...(lot.msrpCents > 0 ? [[t("Est. retail"), money(lot.msrpCents)] as [string, string]] : []),
     ...(lot.units > 0 ? [[t("Units"), lot.units.toLocaleString()] as [string, string]] : []),
     [t("Condition"), lot.sourceCondition || t(CONDITIONS[lot.condition]?.label || lot.condition)],

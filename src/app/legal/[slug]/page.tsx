@@ -7,16 +7,24 @@ import { canPreview, PREVIEW_ROBOTS } from "@/lib/preview";
 import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { getI18n } from "@/i18n/server";
 import { LOCALE_TAG } from "@/i18n/config";
+import { blocksText } from "@/lib/blocks";
 
 type Params = Promise<{ slug: string }>;
 type Search = Promise<Record<string, string | string[] | undefined>>;
+
+/** One-line policy excerpts are too short for a search snippet: continue them with the policy's opening text. */
+function fullerDescription(excerpt: string, body: string) {
+  const lead = excerpt.trim();
+  if (lead.length >= 110 || !body.trim()) return lead || body;
+  return `${lead}${/[.!?]$/.test(lead) ? "" : "."} ${body.trim()}`;
+}
 
 export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: Search }) {
   const { slug } = await params;
   const preview = await canPreview(searchParams);
   const doc = await getLegalPage(slug, { preview });
   if (!doc) return { title: (await getI18n()).t("Policy not found"), robots: { index: false } };
-  const md = await pageMetadata({ title: doc.meta.seoTitle || doc.title, description: doc.meta.seoDescription || doc.excerpt, path: `/legal/${slug}`, noIndex: !!doc.meta.noindex });
+  const md = await pageMetadata({ title: doc.meta.seoTitle || doc.title, description: doc.meta.seoDescription || ((await getI18n()).locale === "en" ? fullerDescription(doc.excerpt, blocksText(doc.blocks)) : doc.excerpt), path: `/legal/${slug}`, noIndex: !!doc.meta.noindex });
   return preview ? { ...md, robots: PREVIEW_ROBOTS } : md;
 }
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getPublishedGuides } from "@/lib/content";
 import { SiteImage } from "@/components/content/SiteImage";
 import { GUIDE_PHOTOS } from "@/content/photos";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, listPageJsonLd, pageMetadata } from "@/lib/seo";
 import { getI18n } from "@/i18n/server";
 import { PageHero } from "@/components/content/PageHero";
 
@@ -18,6 +18,7 @@ export default async function GuidesIndex() {
   const { t, lh } = await getI18n();
   return (
     <>
+      <JsonLd data={listPageJsonLd(t("Buying guides by store type"), lh("/guides"), guides.map((g) => ({ name: g.title, path: lh(`/guides/${g.slug}`) })))} />
     <PageHero bg="storeDisplay" size="sm" title={t("Buying guides by store type")} subtitle={t("What to buy — and what to skip — for the way you sell.")} />
     <div className="container-pp py-10">
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

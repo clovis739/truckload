@@ -6,6 +6,8 @@ import { getHelpArticles, getLegalPages, getPublishedGuides, getPublishedPages, 
 import { absoluteUrl } from "@/lib/seo";
 import { getSetting } from "@/lib/settings";
 import { formatAddress } from "@/components/ContactDetails";
+import { COUNTRY_REGIONS } from "@/lib/countries";
+import { FLAT_SHIPPING_CENTS } from "@/lib/shipping-policy";
 
 // llms.txt (https://llmstxt.org): a plain-language map of the site, generated from live data.
 // Every fact here is already published elsewhere on the site; nothing is written only for machines.
@@ -26,7 +28,12 @@ export async function GET() {
     db.lot.groupBy({ by: ["lotSize"], where: { status: "ACTIVE" }, _count: true }),
   ]);
   const link = (title: string, path: string, note?: string) => `- [${title}](${absoluteUrl(path)})${note ? `: ${note}` : ""}`;
-  const business = await getSetting("business");
+  const [business, checkout] = await Promise.all([getSetting("business"), getSetting("checkout")]);
+  const payments = (checkout.paymentMethods ?? []).filter((m) => m.enabled).map((m) => m.name);
+  const listJoin = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0] ?? "");
+  const regions = listJoin(COUNTRY_REGIONS.map((r) => r.region));
+  const shipping = money(FLAT_SHIPPING_CENTS);
+  const retailerCollections = COLLECTIONS.filter((c) => c.retailer);
   const count = (k: string) => sizes.find((s) => s.lotSize === k)?._count ?? 0;
 
   const lines = [
@@ -34,7 +41,19 @@ export async function GET() {
     "",
     `> ${store.bio}`,
     "",
-    `${store.name} specialises in truckload and pallet liquidation deals. ${store.name} is a single seller: every lot is owned and sold by us, and ships to buyers across the United States. Buyers are businesses that resell goods — bin stores, discount shops, online resellers, flea-market vendors, refurbishers and exporters.`,
+    `${store.name} is a wholesale liquidation supplier selling truckloads and pallets of retailer customer returns, shelf pulls and overstock at fixed prices. ${store.name} is a single seller: every lot is owned and sold by us. Loads come from major US retail supply chains, including Amazon, Target, Walmart, Home Depot and Lowe's, and ship from the United States to buyers in the US and in ${COUNTRY_REGIONS.reduce((n, r) => n + r.countries.length, 0) - 1} other countries across ${regions}. Buyers are businesses that resell goods: bin stores, discount and dollar stores, online and marketplace sellers (Amazon, eBay, Whatnot, TikTok Shop), flea-market vendors, refurbishers and exporters. The website is available in English and Spanish.`,
+    "",
+    `${store.name} is an independent reseller and is not affiliated with or endorsed by any of the retailers named here; retailer names describe where the goods came from.`,
+    "",
+    "## Quick facts",
+    "",
+    "- Business type: wholesale liquidation supplier (B2B), single seller",
+    "- Sells: liquidation truckloads, pallets and case packs of general merchandise, clothing, shoes, electronics, appliances, tools, toys, home goods, health and beauty",
+    "- Pricing: one fixed price per lot (no auctions or bidding)",
+    `- Shipping: ${shipping} flat per order`,
+    ...(payments.length ? [`- Payment: ${listJoin(payments)}`] : []),
+    `- Ships to: the United States and ${regions}`,
+    "- Languages: English and Spanish",
     "",
     "## What we sell",
     "",
@@ -50,8 +69,8 @@ export async function GET() {
     "",
     "- Every lot has one fixed price (no auctions or bidding). Add lots to the cart and check out; freight is added at checkout.",
     "- Every lot page shows its manifest (SKUs, quantities and retail values), condition grade, units, percent of retail and price per unit.",
-    "- Payment: Zelle and Chime. Follow the payment instructions sent after ordering. We confirm payment before shipping. You can also contact our team to order on WhatsApp.",
-    "- Shipping: $100 per order for pallets, truckloads and case packs. No additional liftgate or residential delivery fees. Every order ships to the buyer; there is no pickup. Transit estimates vary by destination.",
+    `- Payment: ${payments.length ? listJoin(payments) : "see checkout"}. Follow the payment instructions sent after ordering. We confirm payment before shipping. You can also contact our team to order on WhatsApp.`,
+    `- Shipping: ${shipping} per order for pallets, truckloads and case packs. No additional liftgate or residential delivery fees. Every order ships to the buyer; there is no pickup. Transit estimates vary by destination; international buyers should confirm freight and import details with our team before ordering.`,
     "- Returns: requests within 15 days of pickup or delivery (60 days for orders placed November 1 through December 31 each year), approved in writing before anything is sent back; buyer pays return freight unless the error is ours. See the Return & Refund Policy (/legal/returns-and-disputes).",
     "",
     "## Contact",
@@ -79,9 +98,18 @@ export async function GET() {
     link("About us", "/about"),
     link("Volume & enterprise buyers", "/volume-buyers"),
     "",
+    "## Shop by retailer",
+    "",
+    ...retailerCollections.map((c) => link(c.title, `/collections/${c.slug}`, c.tagline)),
+    "",
+    "## Frequently asked questions",
+    "",
+    ...retailerCollections.flatMap((c) => (c.faq ?? []).slice(0, 2)).concat(COLLECTIONS.find((c) => c.faq)?.faq?.slice(-2) ?? [])
+      .filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i)
+      .flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
     "## Collections",
     "",
-    ...COLLECTIONS.map((c) => link(c.title, `/collections/${c.slug}`, c.tagline)),
+    ...COLLECTIONS.filter((c) => !c.retailer).map((c) => link(c.title, `/collections/${c.slug}`, c.tagline)),
     "",
     "## Buying guides",
     "",

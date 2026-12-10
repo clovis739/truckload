@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HELP_TOPICS } from "@/content/help";
 import { getHelpArticles } from "@/lib/content";
 import { blocksText } from "@/lib/blocks";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, listPageJsonLd, pageMetadata } from "@/lib/seo";
 import { getI18n } from "@/i18n/server";
 import { PageHero } from "@/components/content/PageHero";
 
@@ -32,6 +32,7 @@ export default async function HelpCenter({ searchParams }: { searchParams: Promi
   ];
   return (
     <>
+      <JsonLd data={listPageJsonLd(t("Help center"), lh("/help"), articles.map((a) => ({ name: a.title, path: lh(`/help/${a.slug}`) })))} />
       <PageHero bg="aisleTeam" align="center" eyebrow={t("Help center")} title={t("How can we help?")}>
         <form className="mx-auto max-w-xl">
           <input name="q" type="search" aria-label={t("Search help articles")} defaultValue={q} placeholder={t("Search: shipping, payments, promo codes…")} className="input rounded-full border-white/40 py-3.5 text-base text-ink shadow-[0_10px_30px_rgba(0,0,0,0.18)]" />

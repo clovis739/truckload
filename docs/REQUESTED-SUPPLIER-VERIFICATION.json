@@ -1,0 +1,32 @@
+{
+  "pages": 6,
+  "images": 55,
+  "checkoutTests": [
+    "tld-amazon-7-foot-hpc-truckload",
+    "tld-wholesale-womens-jeans-pallet",
+    "tll-overstock-housewares-pallets"
+  ],
+  "quoteTests": 1,
+  "retiredRedirect": 308,
+  "checkedAt": "2026-12-08T04:30:43.265Z",
+  "ordersCreated": 0,
+  "capturedSourceOffers": 92,
+  "newProducts": 58,
+  "refreshedExistingProducts": 34,
+  "totalSelectedProducts": 267,
+  "truckloads": 258,
+  "palletLots": 9,
+  "capturedUniqueImages": 531,
+  "totalCatalogUniqueImages": 937,
+  "totalCatalogGalleryEntries": 1004,
+  "allSourceMetadataAndTagsVerified": true,
+  "repeatImportAdditions": 0,
+  "existingPricesAndStockPreserved": true,
+  "notes": [
+    "Six representative detail pages plus earlier browsing-route checks; all 92 source records and original image files validated.",
+    "Fifty-five representative responsive image URLs returned HTTP 200.",
+    "Guest checkout samples cover a new truckload, a single-pallet order and a three-pallet minimum order.",
+    "No orders, payments or emails submitted. Temporary guest cart removed.",
+    "Local code and source images still require Git push and deployment."
+  ]
+}
